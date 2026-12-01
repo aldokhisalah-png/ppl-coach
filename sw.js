@@ -18,6 +18,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // crev/ is a separate site (CreV brake-warning demo): never cache it as the app's page.
+  if (url.pathname.includes('/crev/') || (req.referrer || '').includes('/crev/')) return;
   if (url.hostname.endsWith('supabase.co') || url.hostname.endsWith('supabase.in')) return;   // data: always live
   const sameOrigin = url.origin === self.location.origin;
   const fonts = url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com';

@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CreV Secure Brake Warning</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an engineering showcase, exact and plain, like a road-safety test report
+   IDEA: a test track at night: two cars on asphalt, each with its Arduino serial monitor
+   PICTURE: the live road scene, frames flying between Car A and Car B, B buzzing on a real warning
+   COLOUR and TYPE: asphalt, lane-paint white, brake-light red, Arduino teal; Overpass (Highway Gothic's heir) + Overpass Mono
+   LAYOUT: asphalt band with title, scene, controls and monitors; light sections for steps, checks, code, tests, paper */
+:root{color-scheme:light dark;--bg:light-dark(#f4f5f3,#0f1113);--ink:light-dark(#15181b,#e7ebe9);--mute:light-dark(#57606a,#9ba4ac);--line:light-dark(#d8dcd9,#2a2f35);--card:light-dark(#ffffff,#171a1e);--red:#ff3b2f;--redInk:light-dark(#c4241a,#ff7067);--teal:light-dark(#00808a,#2bbcc2);--asph:#1a1d21;--paint:#eef0ec;--mono:"Overpass Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere;font-family:var(--mono)}html{scroll-padding-top:72px}
+h1,h2,h3{line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:800;margin-bottom:14px}
+h3{font-size:20px;font-weight:800;line-height:1.2}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--teal)}
+button{font:600 15px/1 Overpass,sans-serif;min-height:44px;padding:12px 16px;border-radius:10px;cursor:pointer;border:1.5px solid rgba(238,240,236,.45);background:transparent;color:var(--paint)}
+button:hover{border-color:var(--paint)}
+button:focus-visible,a:focus-visible{outline:3px solid #7fd8dc;outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+
+/* top bar + section links */
+.top{position:sticky;top:0;z-index:5;background:var(--asph);color:var(--paint);border-bottom:1px solid #2b3036}
+.top .wrap{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px)}
+.top b{font-weight:800;white-space:nowrap;flex:none}
+.top nav{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none}
+.top nav a{color:#c9d0cd;text-decoration:none;font-size:14px;white-space:nowrap;padding:6px 0}
+.top nav a:hover{color:#fff}
+
+/* asphalt band with the demo */
+.hero{background:var(--asph);color:var(--paint)}
+.hero .lede{font-size:17px;color:#d5dbd8;margin-top:14px}
+.hero .small{font-size:14px;color:#a8b1ad}
+.scene{aspect-ratio:900/272;position:relative;margin:22px 0 14px;border-radius:14px;overflow:hidden;background:#141619}
+.scene svg{display:block;width:100%;height:100%}
+.ov{position:absolute;left:0;top:0;white-space:nowrap;pointer-events:none}
+.lab{font:700 13px/1 Overpass,sans-serif;color:#fff;background:rgba(10,12,14,.66);padding:5px 8px;border-radius:6px}
+.badge{font:800 14px/1.2 Overpass,sans-serif;padding:8px 11px;border-radius:8px;opacity:0;transition:opacity .25s}
+.badge.show{opacity:1}.badge.ok{background:var(--red);color:#fff;box-shadow:0 0 0 3px rgba(255,59,47,.3)}
+.badge.no{background:#e9ecea;color:#22262a}
+.pkt{font:600 12px/1 var(--mono);padding:6px 8px;border-radius:6px;background:#fff;color:#16191c;box-shadow:0 2px 10px rgba(0,0,0,.5);opacity:0}
+.pkt.enc{background:#00979c;color:#fff}.pkt.bad{background:#2a2d31;color:#ff8f87;outline:2px dashed #ff8f87}
+.atkl{font:700 12px/1 Overpass,sans-serif;color:#ff9a92;opacity:0;transition:opacity .2s}.atkl.show{opacity:1}
+#tailGlow{opacity:0;transition:opacity .12s}#tailGlow.on{opacity:1}
+#atkDev{opacity:.35;transition:opacity .2s}#atkDev.on{opacity:1}
+#carB.shake{animation:shake .1s linear 6}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(-3px,1px)}75%{transform:translate(3px,-1px)}}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.controls .grp{font-size:14px;color:#a8b1ad;margin:0 4px 0 10px}
+#brake{background:var(--red);border-color:var(--red);color:#fff;font-weight:800;padding-inline:22px}
+#brake:hover{background:#ff5247}
+.atk{border-style:dashed;border-color:rgba(255,143,135,.6);color:#ffd9d6}
+.status{margin:16px 0 18px;padding:12px 14px;border-left:3px solid #00979c;background:#22262b;border-radius:0 8px 8px 0;font-size:16px;color:#e6ebe8;max-width:none}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mon{background:#0e1012;border:1px solid #2c3137;border-radius:10px;overflow:hidden}
+.monh{display:flex;justify-content:space-between;gap:8px;font:600 13px/1 Overpass,sans-serif;color:#aeb7b3;padding:10px 12px;border-bottom:1px solid #2c3137;background:#16191c}
+.mon pre{margin:0;height:230px;overflow:auto;padding:10px 12px;font:13px/1.5 var(--mono);color:#cbd3cf;white-space:pre-wrap;overflow-wrap:anywhere}
+.mon .ok{color:#5fd6db;font-weight:600}.mon .no{color:#ff8f87;font-weight:600}.mon .dim{color:#7e8984}
+.panel{background:#202428;border-radius:10px;padding:14px}
+.panel h3{font-size:16px;margin-bottom:10px}
+.keys{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:6px 14px;font-size:13px;align-items:baseline}
+.keys .h{font-weight:800;color:#fff}.keys .k{color:#a8b1ad}.keys code{font-size:12.5px;color:#dfe6e2}
+.match{margin-top:10px;font-size:14px;color:#5fd6db;font-weight:600}
+.air{display:grid;gap:10px;max-height:330px;overflow:auto}
+.fr{font-size:12px}.frh{font:600 13px/1.3 Overpass,sans-serif;color:#e6ebe8;margin-bottom:4px}.frh i{font-style:normal;color:#ff9a92}
+.bytes{font:12px/1.7 var(--mono);color:#16191c;display:flex;flex-wrap:wrap;gap:3px}
+.bytes span{padding:0 4px;border-radius:3px;overflow-wrap:anywhere}
+.f-type{background:#eef0ec}.f-rand{background:#ffd34d}.f-ans{background:#9fd8ff}.f-id{background:#c8cfd6}.f-time{background:#ffe8b0}.f-sid{background:#b6e9c9}.f-iv{background:#d7d0ff}.f-ct{background:#00979c;color:#fff}.f-tag{background:#8fe0e3}.f-flip{background:#ff8f87}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:#b9c1bd;margin-top:10px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.empty{color:#8e9894;font-size:14px}
+
+/* light sections */
+.sec{border-top:1px solid var(--line)}
+.kicker{color:var(--mute);font-size:15px;margin-bottom:22px}
+.steps{display:grid;gap:18px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px}
+.num{font:800 15px/1 Overpass,sans-serif;color:var(--teal);margin-bottom:8px}
+.lane{display:flex;align-items:center;gap:10px;margin:2px 0 10px;font:700 14px/1 Overpass,sans-serif}
+.lane .car{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.lane .arr{flex:1;position:relative;height:2px;background:var(--ink)}
+.lane .arr::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--ink);border-right:0}
+.lane.back .arr::after{right:auto;left:-1px;border-left:0;border-right:9px solid var(--ink)}
+.lane .nm{position:absolute;left:50%;transform:translate(-50%,-150%);font:600 12.5px/1 var(--mono);background:var(--card);padding:0 6px;white-space:nowrap}
+.bar{display:flex;border-radius:6px;overflow:hidden;font:600 12px/1.2 var(--mono);color:#16191c;margin-bottom:6px}
+.bar div{padding:8px 4px;text-align:center;border-right:1px solid rgba(0,0,0,.18);min-width:2.6em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar div:last-child{border-right:0}
+.cap{font-size:13px;color:var(--mute);margin-bottom:14px}
+.eq.wide{grid-column:1/-1;margin:0}.eq{font:13.5px/1.6 var(--mono);background:light-dark(#eef1ef,#1d2125);border-radius:8px;padding:10px 12px;margin:8px 0 12px;overflow-x:auto;white-space:pre}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td:first-child{font-weight:700;width:30%}
+.tag{display:inline-block;font:600 12.5px/1 var(--mono);padding:5px 7px;border-radius:5px;background:light-dark(#e7f4f4,#173336);color:var(--teal);white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+ul.clean{padding-left:18px;margin:0}ul.clean li{margin-bottom:8px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:18px 0 0}
+.tabs button{color:var(--ink);border-color:var(--line);background:var(--card);font-family:var(--mono);font-size:14px}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs .sp{flex:1}
+#copy{color:var(--ink);border-color:var(--ink)}
+.codebox{margin-top:10px;background:#121417;border-radius:12px;max-height:640px;overflow:auto}
+.codebox pre{margin:0;padding:16px 18px;font:13.5px/1.6 var(--mono);color:#dce3e0;tab-size:2}
+.c-com{color:#7f8b94;font-style:italic}.c-kw{color:#8fd8db}.c-str{color:#ffb3a7}.c-num{color:#a9c8ff}.c-pre{color:#ff8f85}
+.out{font:13px/1.55 var(--mono);background:#121417;color:#cbd3cf;border-radius:10px;padding:14px;white-space:pre;overflow-x:auto}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:6px 0 22px}
+.fact{border-top:2px solid var(--ink);padding-top:10px}
+.fact b{display:block;font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.1}
+.fact span{font-size:14px;color:var(--mute)}
+footer{background:var(--asph);color:#a8b1ad;font-size:14px}
+@media(max-width:900px){.step,.cols{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.duo{grid-template-columns:minmax(0,1fr)}.controls .grp{flex-basis:100%;margin:6px 0 0}.mon pre{height:190px}.badge{font-size:13px;padding:6px 9px}.lab{font-size:12px;padding:4px 6px}table{font-size:13px}td:first-child{width:auto}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){#carB.shake{animation:none}.badge,.atkl{transition:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap"><b>CreV brake warning</b>
+<nav class="scroll" aria-label="Sections"><a href="#demo">Live demo</a><a href="#how">How it works</a><a href="#checks">Car B's checks</a><a href="#code">Arduino code</a><a href="#tested">Testing</a><a href="#paper">The paper</a></nav></div></header>
+
+<section class="hero band" id="demo"><div class="wrap">
+<h1>A brake warning that can't be faked</h1>
+<p class="lede">Two Arduino cars share a secret key. Car A proves it knows the key with the CreV challenge–response handshake, encrypts its braking warning with a fresh session key, and Car B only buzzes its driver if every check passes.</p>
+<p class="small">Everything below runs live in your browser with the same algorithms (HMAC-SHA256, HKDF-SHA256, AES-256-GCM), the same frame bytes and the same Serial Monitor messages as the Arduino code.</p>
+
+<div class="scene" id="scene">
+<svg id="road" viewBox="0 0 900 300" role="img" aria-label="Car B driving behind Car A on a two-lane road">
+<defs>
+<linearGradient id="tar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f35"/><stop offset="1" stop-color="#1f2227"/></linearGradient>
+<filter id="blur" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+<g id="car">
+<ellipse cx="94" cy="86" rx="96" ry="10" fill="#000" opacity=".45"/>
+<rect x="104" y="-5" width="12" height="7" rx="2" fill="#3a4047"/><rect x="104" y="78" width="12" height="7" rx="2" fill="#3a4047"/>
+<rect width="180" height="80" rx="24"/>
+<rect x="10" y="4" width="160" height="9" rx="4.5" fill="#fff" opacity=".28"/>
+<rect x="10" y="68" width="160" height="7" rx="3.5" fill="#000" opacity=".14"/>
+<path d="M120 11 L144 18 L144 62 L120 69 Z" fill="#1c2833"/>
+<path d="M34 15 L50 20 L50 60 L34 65 Z" fill="#1c2833"/>
+<rect x="56" y="16" width="60" height="48" rx="8" fill="#000" opacity=".1"/>
+<rect x="66" y="27" width="34" height="26" rx="3" fill="#00979c"/>
+<rect x="70" y="30" width="26" height="3" fill="#0b3b3e"/><rect x="78" y="38" width="12" height="9" rx="1" fill="#10292b"/>
+<line x1="98" y1="31" x2="112" y2="22" stroke="#cfd6d3" stroke-width="2"/>
+<rect x="172" y="10" width="7" height="15" rx="2" fill="#fff4c8"/><rect x="172" y="55" width="7" height="15" rx="2" fill="#fff4c8"/>
+<rect x="1" y="10" width="6" height="15" rx="2" fill="#6e1913"/><rect x="1" y="55" width="6" height="15" rx="2" fill="#6e1913"/>
+</g>
+</defs>
+<rect x="-300" y="-100" width="1500" height="500" fill="#121417"/>
+<rect x="-300" y="40" width="1500" height="224" fill="url(#tar)"/>
+<line x1="-300" x2="1200" y1="47" y2="47" stroke="#eef0ec" stroke-width="4"/>
+<line x1="-300" x2="1200" y1="257" y2="257" stroke="#eef0ec" stroke-width="4"/>
+<line x1="-300" x2="1200" y1="152" y2="152" stroke="#eef0ec" stroke-width="4" stroke-dasharray="42 34" opacity=".75"/>
+<g id="atkG"><g id="atkDev"><rect x="432" y="6" width="38" height="24" rx="4" fill="#3b2a2a" stroke="#ff8f87" stroke-width="2"/><circle cx="444" cy="18" r="5" fill="#ff8f87"/><rect x="452" y="13" width="12" height="3" fill="#ff8f87"/><rect x="452" y="20" width="12" height="3" fill="#ff8f87"/><line x1="466" y1="6" x2="474" y2="-6" stroke="#ff8f87" stroke-width="2"/></g></g>
+<g id="carB"><g transform="translate(110,166)"><use href="#car" fill="#8ea3b6"/></g></g>
+<g id="carAg" transform="translate(560,166)"><use href="#car" fill="#e3e7ea"/>
+<g id="tailGlow"><rect x="-10" y="4" width="26" height="27" rx="8" fill="#ff3b2f" filter="url(#blur)"/><rect x="-10" y="49" width="26" height="27" rx="8" fill="#ff3b2f" filter="url(#blur)"/><rect x="1" y="10" width="6" height="15" rx="2" fill="#ff5a4f"/><rect x="1" y="55" width="6" height="15" rx="2" fill="#ff5a4f"/></g></g>
+</svg>
+<div class="ov lab" id="labA">Car A · braking car</div>
+<div class="ov lab" id="labB">Car B · car behind</div>
+<div class="ov badge" id="badge"></div>
+<div class="ov atkl" id="atkL">attacker</div>
+<div class="ov pkt" id="pkt"></div>
+</div>
+
+<div class="controls" role="group" aria-label="Demo controls">
+<button id="brake" type="button">Brake — Car A</button>
+<button id="rekey" type="button">New handshake</button>
+<span class="grp">Try to fool Car B:</span>
+<button class="atk" id="aReplay" type="button">Replay at once</button>
+<button class="atk" id="aHold" type="button">Hold 1.5 s</button>
+<button class="atk" id="aFlip" type="button">Flip one bit</button>
+<button class="atk" id="aOld" type="button">Old session</button>
+<button class="atk" id="aImp" type="button">Impostor car</button>
+<button id="reset" type="button">Reset</button>
+</div>
+<p class="status" id="status" aria-live="polite">Car A runs its first handshake as soon as it powers on…</p>
+
+<div class="duo">
+<div class="mon"><div class="monh"><span>Car A · Serial Monitor</span><span>115200 baud</span></div><pre id="monA"></pre></div>
+<div class="mon"><div class="monh"><span>Car B · Serial Monitor</span><span>115200 baud</span></div><pre id="monB"></pre></div>
+</div>
+
+<div class="duo" style="margin-top:14px">
+<div class="panel"><h3>Same session key on both cars, never sent</h3>
+<div class="keys" id="keys"></div><div class="match" id="match"></div></div>
+<div class="panel"><h3>On the air: what anyone nearby can record</h3>
+<div class="air" id="air"><p class="empty">No frames yet.</p></div>
+<div class="legend"><span style="--c:#eef0ec">MSG_TYPE</span><span style="--c:#ffd34d">random challenge</span><span style="--c:#9fd8ff">HMAC answer</span><span style="--c:#c8cfd6">pseudonym</span><span style="--c:#ffe8b0">timestamp</span><span style="--c:#b6e9c9">session ID</span><span style="--c:#d7d0ff">IV</span><span style="--c:#00979c">ciphertext</span><span style="--c:#8fe0e3">GCM tag</span></div>
+<p class="small" style="margin:8px 0 0">"BRAKING", the sequence number and the time only exist inside the 9 ciphertext bytes.</p></div>
+</div>
+</div></section>
+
+<section class="band sec" id="how"><div class="wrap">
+<h2>How it works: four frames, one secret</h2>
+<p class="kicker">Both cars are flashed with the same 32-byte key K. It is never transmitted. Pseudonyms PID_A and PID_B identify the cars, as in the CreV paper.</p>
+<div class="steps">
+
+<article class="step"><div>
+<div class="num">Step 1</div><h3>Car A challenges Car B</h3>
+<p>Car A draws a fresh 16-byte random number C_A and sends it with its clock reading T_A and its pseudonym. This is the paper's challenge request frame, unchanged.</p>
+</div>
+<div><div class="lane"><span class="car">A</span><span class="arr"><span class="nm">CHAL_REQ · 25 B</span></span><span class="car">B</span></div>
+<div class="bar"><div class="f-type" style="flex:1">01</div><div class="f-rand" style="flex:16">C_A · 16</div><div class="f-time" style="flex:4">T_A · 4</div><div class="f-id" style="flex:4">PID_A · 4</div></div>
+<p class="cap">1 + 16 + 4 + 4 = 25 bytes</p></div><div class="eq wide">CHAL_REQ = MSG_TYPE ‖ C_A ‖ T_A ‖ PID_A</div></article>
+
+<article class="step"><div>
+<div class="num">Step 2</div><h3>The cars verify each other</h3>
+<p>Car B answers with an HMAC-SHA256 over both random numbers, both pseudonyms and Γ_AB, and adds its own random number C_B. Car A checks it, then sends a different answer (labelled "RA" instead of "RB") for Car B to check. Each car proves it knows K without sending K.</p>
+</div>
+<div><div class="lane back"><span class="car">A</span><span class="arr"><span class="nm">CHAL_RESP · 37 B</span></span><span class="car">B</span></div>
+<div class="bar"><div class="f-type" style="flex:1">02</div><div class="f-ans" style="flex:16">R_B · 16</div><div class="f-id" style="flex:4">PID_B</div><div class="f-rand" style="flex:16">C_B · 16</div></div>
+<p class="cap">1 + 16 + 4 + 16 = 37 bytes</p>
+<div class="lane"><span class="car">A</span><span class="arr"><span class="nm">CHAL_CONF · 21 B</span></span><span class="car">B</span></div>
+<div class="bar"><div class="f-type" style="flex:1">03</div><div class="f-ans" style="flex:16">R_A · 16</div><div class="f-id" style="flex:4">PID_A</div></div>
+<p class="cap">1 + 16 + 4 = 21 bytes</p></div><div class="eq wide">R_B = HMAC-SHA256(K, "RB" ‖ C_A ‖ C_B ‖ PID_A ‖ PID_B ‖ Γ_AB)[0..15]
+R_A = HMAC-SHA256(K, "RA" ‖ C_A ‖ C_B ‖ PID_A ‖ PID_B ‖ Γ_AB)[0..15]
+Γ_AB = T_A ⊕ Δ_AB      (Δ_AB = handshakes completed so far)</div></article>
+
+<article class="step"><div>
+<div class="num">Step 3</div><h3>Car A encrypts the warning with a key made for this session</h3>
+<p>Both cars feed K and the two random numbers into HKDF-SHA256 and get the same new AES-256 key and an 8-byte session ID, without sending either. Car A encrypts the sequence number, its session time and the event code with AES-256-GCM. The IV is built from the sequence number, so it never repeats under one key.</p>
+</div>
+<div><div class="lane"><span class="car">A</span><span class="arr"><span class="nm">SECURE_MSG · 46 B</span></span><span class="car">B</span></div>
+<div class="bar"><div class="f-type" style="flex:1">04</div><div class="f-sid" style="flex:8">SID · 8</div><div class="f-iv" style="flex:12">IV · 12</div><div class="f-ct" style="flex:9">cipher · 9</div><div class="f-tag" style="flex:16">tag · 16</div></div>
+<p class="cap">1 + 8 + 12 + 9 + 16 = 46 bytes. The GCM tag also covers MSG_TYPE and SID.</p></div><div class="eq wide">key = HKDF-SHA256(K, salt = C_A ‖ C_B, info = "CreV key" ‖ PID_A ‖ PID_B)
+SID = HKDF-SHA256(K, salt = C_A ‖ C_B, info = "CreV sid" ‖ PID_A ‖ PID_B)[0..7]
+plaintext = SEQ(4) ‖ TS(4) ‖ EVENT(1)      EVENT 0x01 = BRAKING</div></article>
+
+<article class="step"><div>
+<div class="num">Step 4</div><h3>Car B decides whether to alert the driver</h3>
+<p>Car B checks that the warning belongs to the current session, decrypts it (which verifies the tag), and checks that it is recent and has a new sequence number. Only then does it print the acceptance and drive the vibration motor.</p></div>
+<div><div class="out">B decrypted and accepted: BRAKING
+Driver feedback: VIBRATE</div>
+<p class="cap" style="margin-top:8px">The browser demo adds "(simulated)"; on the Arduino, pin 6 switches the motor on for 0.6 s.</p></div></article>
+</div></div></section>
+
+<section class="band sec" id="checks"><div class="wrap">
+<h2>Car B's checks, and what each one stops</h2>
+<p class="kicker">Car B runs them in this order and stops at the first failure. Every attack button in the demo trips exactly one of them.</p>
+<table class="stack"><thead><tr><th>Check</th><th>Stops</th><th>Try it</th></tr></thead><tbody>
+<tr><td>Session ID matches the current session</td><td>Warnings recorded in an earlier session and played back later</td><td><span class="tag">Old session</span></td></tr>
+<tr><td>AES-GCM tag verifies</td><td>Changed bits, forged warnings, and any car that doesn't know K</td><td><span class="tag">Flip one bit</span> <span class="tag">Impostor car</span></td></tr>
+<tr><td>Age is 1 s or less</td><td>Real warnings that an attacker holds back and releases later</td><td><span class="tag">Hold 1.5 s</span></td></tr>
+<tr><td>Sequence number is new</td><td>Copies of a real warning sent again within the same second</td><td><span class="tag">Replay at once</span></td></tr>
+</tbody></table>
+<p class="cap" style="margin-top:14px">The handshake adds one more: a car without K can't produce R_A or R_B, so it never gets a session at all.</p>
+</div></section>
+
+<section class="band sec" id="code"><div class="wrap">
+<h2>The Arduino code</h2>
+<p class="kicker">Three files. crev.h holds everything both cars share; each sketch folder gets its own copy of it.</p>
+<div class="cols">
+<div><h3 style="margin-bottom:10px">What you need</h3><ul class="clean">
+<li>Two Arduino Uno or Nano boards. An ESP32 also works: it uses its hardware random number generator and Serial2.</li>
+<li>The <b>Crypto</b> library by Rhys Weatherley, from the Library Manager.</li>
+<li>A link between the cars on pins 10 (RX) and 11 (TX): a wire (A11→B10, B11→A10, GND to GND), a pair of HC-12 radios, or HC-05 Bluetooth modules. 9600 baud.</li>
+<li>Car A: a brake switch between pin 2 and GND.</li>
+<li>Car B: a vibration motor on pin 6 through an NPN transistor with a flyback diode, or an LED to test.</li>
+</ul></div>
+<div><h3 style="margin-bottom:10px">How to run it</h3><ul class="clean">
+<li>Make folders <code>CarA/</code> (CarA.ino + crev.h) and <code>CarB/</code> (CarB.ino + crev.h) and upload one to each board.</li>
+<li>Replace the demo key in crev.h with your own 32 random bytes, the same on both cars.</li>
+<li>Open both Serial Monitors at 115200. On Car A, press the brake switch or type <code>b</code>. Type <code>r</code> to replay the last frame or <code>t</code> to send it with one bit flipped.</li>
+<li>Car A runs a new handshake every 10 s, so each session key is short-lived.</li>
+</ul></div></div>
+<div class="tabs" role="tablist" aria-label="Source files" id="tabs"></div>
+<div class="codebox"><pre><code id="codeView"></code></pre></div>
+</div></section>
+
+<section class="band sec" id="tested"><div class="wrap">
+<h2>Tested before it reaches the cars</h2>
+<p class="kicker">Compiled for an Arduino Uno with the real Arduino AVR core and Crypto library, then both sketches were run against each other on a PC through a relay that could drop, copy and change frames.</p>
+<div class="facts">
+<div class="fact"><b>19.2 KB</b><span>Car A flash, 58% of the Uno's 32 KB</span></div>
+<div class="fact"><b>703 B</b><span>Car A RAM, 34% of 2 KB (Car B: 649 B)</span></div>
+<div class="fact"><b>≈0.6 KB</b><span>estimated deepest stack use, during AES-GCM</span></div>
+<div class="fact"><b>Byte-exact</b><span>same R_A, R_B, key, SID and frame as an independent Python version and this page</span></div>
+</div>
+<div class="cols">
+<div><h3 style="margin-bottom:10px">Car B's output in that run</h3>
+<div class="out">B -> CHAL_RESP  answer + C_B
+B verified A    session ready, SID=A823A97B8111EC84
+B decrypted and accepted: BRAKING
+Driver feedback: VIBRATE
+B decrypted and accepted: BRAKING
+Driver feedback: VIBRATE
+B rejected: sequence number already used, seq = 2
+B rejected: tag check failed (changed or forged)
+B rejected: too old, age ms = 1800</div></div>
+<div><h3 style="margin-bottom:10px">Also checked</h3><ul class="clean">
+<li>A Car B flashed with a different key: Car A refuses it ("Car B gave a wrong answer").</li>
+<li>The relay dropped CHAL_CONF: Car B rejected warnings as "not from the current session" until the next handshake, where Car A's Δ fallback put the counters back in step.</li>
+<li>Sessions rolling over repeatedly, each with a new key and session ID.</li>
+<li>Not yet run on physical boards and radios: that is the next step.</li>
+</ul></div></div>
+</div></section>
+
+<section class="band sec" id="paper"><div class="wrap">
+<h2>Built on the CreV paper</h2>
+<p class="kicker">H. O. Ahmed, H. ElKanawati, M. Moataz, A. Y. Abdelhamid, Y. H. Shafie and R. Hussein, "CreV: A Lightweight Challenge–Response Exchange Protocol and Frame Design for Secure V2V Communications."</p>
+<div class="cols">
+<div><h3 style="margin-bottom:10px">Taken from the paper</h3><ul class="clean">
+<li>128-bit random challenges and pseudonym identities in a compact challenge request frame (Eq. 2, Fig. 1).</li>
+<li>HMAC-SHA256 answers truncated to 128 bits, bound to both pseudonyms and Γ_AB = T_A ⊕ Δ_AB (Eq. 3–4, Algorithm 1).</li>
+<li>Symmetric checks instead of ECDSA or SM2 signatures. In the paper's benchmark at 50 vehicles, CreV's checks took 12.6 ms against 135.7 ms for ECDSA-P256.</li>
+</ul>
+<h3 style="margin:18px 0 10px">Added for this project</h3><ul class="clean">
+<li>Mutual verification: Car B sends its own challenge and Car A answers it.</li>
+<li>A per-session AES-256-GCM key from HKDF, for the encryption requirement.</li>
+<li>Session ID, age and sequence-number checks on every warning.</li>
+</ul></div>
+<div><h3 style="margin-bottom:10px">Honest limits</h3><ul class="clean">
+<li>The demo key is written into both sketches, so anyone with the firmware has it. Real cars need per-pair keys in secure storage; the paper also leaves key management out of scope.</li>
+<li>The Uno's random numbers come from ADC noise and timing jitter: fine for a demo, not for production. The ESP32 uses its hardware generator, and the paper's next milestone is a hardware TRNG.</li>
+<li>Arduinos have no shared clock, so Car B can't check T_A against its own clock as the paper does. Car B's own challenge makes old handshake frames useless, and warning age is measured from the start of the session.</li>
+<li>If CHAL_CONF is lost, Car B ignores warnings until Car A's next handshake, at most 10 s later. A production version needs an acknowledgement.</li>
+<li>One pair of cars. More cars need a session and Δ per neighbour.</li>
+</ul></div></div>
+</div></section>
+
+<footer class="band"><div class="wrap">Demo key is public: generate your own before flashing real cars. Built on CreV by Ahmed et al.</div></footer>
+
+<script type="application/json" id="src">{"crev.h": "// crev.h - CreV secure brake warning, shared by Car A and Car B.\n// Put an identical copy of this file in both sketch folders.\n//\n// Handshake: CreV challenge-response (Ahmed et al., \"CreV: A Lightweight\n// Challenge-Response Exchange Protocol and Frame Design for Secure V2V\n// Communications\"), made mutual. Then HKDF-SHA256 session key + AES-256-GCM.\n// Library: \"Crypto\" by Rhys Weatherley (Arduino Library Manager).\n#pragma once\n#include <Arduino.h>\n#include <Crypto.h>\n#include <SHA256.h>\n#include <HKDF.h>\n#include <AES.h>\n#include <GCM.h>\n#if defined(ESP32)\n#include <esp_random.h>\n#endif\n\n// ---------- Settings both cars must share ----------\n// DEMO KEY: replace with your own 32 random bytes, the same on both cars.\nstatic const uint8_t PSK[32] = {\n  0x8E, 0x33, 0xA1, 0xE0, 0x8F, 0x61, 0x0D, 0x4B, 0x82, 0x0A, 0x37, 0xD9, 0x72, 0x2F, 0x0E, 0x62,\n  0x90, 0x1C, 0xB0, 0x00, 0xE3, 0x61, 0xE8, 0xD9, 0x24, 0x52, 0x24, 0x11, 0xE7, 0x1B, 0xF0, 0x8E };\nstatic const uint8_t PID_A[4] = { 0xA0, 0x00, 0x00, 0x01 };  // pseudonym of Car A\nstatic const uint8_t PID_B[4] = { 0xB0, 0x00, 0x00, 0x02 };  // pseudonym of Car B\n\nconst uint32_t FRESH_MS   = 1000;   // B rejects a warning older than this\nconst uint32_t SESSION_MS = 10000;  // A runs a new handshake (new key) this often\nconst uint32_t LINK_BAUD  = 9600;\n\n// MSG_TYPE values and frame sizes (bytes)\nconst uint8_t CHAL_REQ = 0x01, CHAL_RESP = 0x02, CHAL_CONF = 0x03, SECURE_MSG = 0x04;\nconst uint8_t LEN_REQ = 25, LEN_RESP = 37, LEN_CONF = 21, LEN_MSG = 46;\nconst uint8_t EVT_BRAKING = 0x01;\n\nstruct Session {\n  bool     up;\n  uint8_t  key[32];   // AES-256 key for this session only\n  uint8_t  sid[8];    // session ID, sent in clear so B can spot old sessions\n  uint32_t t0;        // millis() when this car started the session\n  uint32_t seq;       // A: last number sent. B: last number accepted.\n};\n\n// ---------- Small helpers ----------\ninline void put32(uint8_t *p, uint32_t v) { p[0] = v >> 24; p[1] = v >> 16; p[2] = v >> 8; p[3] = v; }\ninline uint32_t get32(const uint8_t *p) {\n  return ((uint32_t)p[0] << 24) | ((uint32_t)p[1] << 16) | ((uint32_t)p[2] << 8) | p[3];\n}\nvoid printHex(const __FlashStringHelper *label, const uint8_t *p, uint8_t n) {\n  Serial.print(label);\n  for (uint8_t i = 0; i < n; i++) { if (p[i] < 16) Serial.print('0'); Serial.print(p[i], HEX); }\n  Serial.println();\n}\n\n// Random challenges. ESP32: hardware RNG. Uno/Nano: ADC noise on a floating\n// pin plus timing jitter, mixed with SHA-256 (demo grade - the paper's next\n// step is a hardware TRNG).\nvoid crevRandom(uint8_t *out, uint8_t len) {\n#if defined(ESP32)\n  esp_fill_random(out, len);\n#else\n  static uint8_t pool[32];\n  static uint32_t counter = 0;\n  SHA256 h;\n  h.reset();\n  h.update(pool, 32);\n  for (uint8_t i = 0; i < 32; i++) {\n    uint16_t a = analogRead(A0);\n    uint32_t t = micros();\n    h.update(&a, 2);\n    h.update(&t, 4);\n  }\n  h.finalize(pool, 32);\n  while (len) {\n    uint8_t block[32];\n    h.reset();\n    h.update(pool, 32);\n    h.update(&counter, 4);\n    counter++;\n    h.finalize(block, 32);\n    uint8_t n = len < 32 ? len : 32;\n    memcpy(out, block, n);\n    out += n;\n    len -= n;\n  }\n#endif\n}\n\n// ---------- Step 2: the handshake answers ----------\n// R = first 16 bytes of HMAC-SHA256(K, \"R\"+who | C_A | C_B | PID_A | PID_B | Gamma)\n// Gamma = T_A XOR Delta (paper Eq. 4), Delta = handshakes completed so far.\n// who = 'B' for B's answer, 'A' for A's answer, so the two answers differ.\nvoid crevAnswer(uint8_t out[16], char who, const uint8_t cA[16], const uint8_t cB[16],\n                uint32_t tA, uint32_t delta) {\n  uint8_t label[2] = { 'R', (uint8_t)who };\n  uint8_t gamma[4];\n  put32(gamma, tA ^ delta);\n  uint8_t full[32];\n  SHA256 h;\n  h.resetHMAC(PSK, 32);\n  h.update(label, 2);\n  h.update(cA, 16);\n  h.update(cB, 16);\n  h.update(PID_A, 4);\n  h.update(PID_B, 4);\n  h.update(gamma, 4);\n  h.finalizeHMAC(PSK, 32, full, 32);\n  memcpy(out, full, 16);  // truncated to 128 bits, as in the paper\n}\n\n// ---------- Step 3: a new key for this session ----------\n// key = HKDF-SHA256(K, salt = C_A | C_B, info = \"CreV key\" | PID_A | PID_B)\n// sid = HKDF-SHA256(K, salt = C_A | C_B, info = \"CreV sid\" | PID_A | PID_B), 8 bytes\nvoid crevStartSession(Session &s, const uint8_t cA[16], const uint8_t cB[16]) {\n  uint8_t salt[32], info[16];\n  memcpy(salt, cA, 16);\n  memcpy(salt + 16, cB, 16);\n  memcpy(info, \"CreV key\", 8);\n  memcpy(info + 8, PID_A, 4);\n  memcpy(info + 12, PID_B, 4);\n  hkdf<SHA256>(s.key, 32, PSK, 32, salt, 32, info, 16);\n  memcpy(info, \"CreV sid\", 8);\n  hkdf<SHA256>(s.sid, 8, PSK, 32, salt, 32, info, 16);\n  s.seq = 0;\n  s.t0 = millis();\n  s.up = true;\n}\n\n// SECURE_MSG = MSG_TYPE | SID(8) | IV(12) | ciphertext(9) | tag(16) = 46 bytes\n// plaintext  = SEQ(4) | TS(4, ms since session start) | EVENT(1)\n// The tag also covers MSG_TYPE | SID (AES-GCM additional data).\nvoid crevSeal(uint8_t f[LEN_MSG], Session &s, uint8_t event) {\n  s.seq++;\n  f[0] = SECURE_MSG;\n  memcpy(f + 1, s.sid, 8);\n  uint8_t *iv = f + 9;                 // PID_A | 0 | SEQ: never repeats under one key\n  memcpy(iv, PID_A, 4);\n  put32(iv + 4, 0);\n  put32(iv + 8, s.seq);\n  uint8_t pt[9];\n  put32(pt, s.seq);\n  put32(pt + 4, millis() - s.t0);\n  pt[8] = event;\n  GCM<AES256> gcm;\n  gcm.setKey(s.key, 32);\n  gcm.setIV(iv, 12);\n  gcm.addAuthData(f, 9);\n  gcm.encrypt(f + 21, pt, 9);\n  gcm.computeTag(f + 30, 16);\n}\n\n// ---------- Step 4: B's checks, in order ----------\nenum Verdict { ACCEPTED, NOT_THIS_SESSION, BAD_TAG, TOO_OLD, REPLAYED };\n\nVerdict crevOpen(const uint8_t f[LEN_MSG], Session &s, uint8_t &event, uint32_t &seq, int32_t &ageMs) {\n  if (!s.up || !secure_compare(f + 1, s.sid, 8)) return NOT_THIS_SESSION;\n  uint8_t pt[9];\n  GCM<AES256> gcm;\n  gcm.setKey(s.key, 32);\n  gcm.setIV(f + 9, 12);\n  gcm.addAuthData(f, 9);\n  gcm.decrypt(pt, f + 21, 9);\n  if (!gcm.checkTag(f + 30, 16)) return BAD_TAG;   // changed in transit or wrong key\n  seq = get32(pt);\n  event = pt[8];\n  ageMs = (int32_t)((millis() - s.t0) - get32(pt + 4));\n  if (ageMs > (int32_t)FRESH_MS || ageMs < -(int32_t)FRESH_MS) return TOO_OLD;\n  if (seq <= s.seq) return REPLAYED;\n  s.seq = seq;\n  return ACCEPTED;\n}\n\n// ---------- The link between the cars ----------\n// Works over a wire between the boards, HC-12 radios or HC-05 Bluetooth.\n// On the wire: 0x7E | LEN | frame | CRC-8. The CRC only catches noise;\n// security comes from the HMAC answers and the GCM tag.\nuint8_t crc8(const uint8_t *d, uint8_t n) {\n  uint8_t c = 0;\n  while (n--) {\n    c ^= *d++;\n    for (uint8_t i = 0; i < 8; i++) c = (c & 0x80) ? (uint8_t)((c << 1) ^ 0x07) : (uint8_t)(c << 1);\n  }\n  return c;\n}\n\nvoid linkSend(Stream &io, const uint8_t *frame, uint8_t n) {\n  io.write((uint8_t)0x7E);\n  io.write(n);\n  io.write(frame, n);\n  io.write(crc8(frame, n));\n}\n\n// Returns the frame length once a whole, error-free frame has arrived, else 0.\nuint8_t linkReceive(Stream &io, uint8_t buf[64]) {\n  static uint8_t state = 0, len = 0, pos = 0;\n  while (io.available()) {\n    uint8_t b = io.read();\n    if (state == 0) {\n      if (b == 0x7E) state = 1;\n    } else if (state == 1) {\n      len = b;\n      pos = 0;\n      state = (len > 0 && len <= 64) ? 2 : 0;\n    } else if (state == 2) {\n      buf[pos++] = b;\n      if (pos == len) state = 3;\n    } else {\n      state = 0;\n      if (b == crc8(buf, len)) return len;\n    }\n  }\n  return 0;\n}\n", "CarA.ino": "// Car A - the car that brakes. Proves itself to Car B, then sends the\n// braking warning encrypted with this session's key.\n#include \"crev.h\"\n\n#if defined(ESP32)\n  #define LINK Serial2                 // GPIO16 RX, GPIO17 TX\n#else\n  #include <SoftwareSerial.h>\n  SoftwareSerial LINK(10, 11);         // RX, TX -> radio module or the other board\n#endif\n\nconst uint8_t BRAKE_PIN = 2;           // brake switch between pin 2 and GND\n\nSession ses;\nuint32_t delta = 0;                    // Delta_AB: handshakes completed with Car B\nuint8_t cA[16], cB[16];\nuint32_t tA;\nbool waiting = false;                  // CHAL_REQ sent, no answer yet\nuint32_t sentAt = 0, nextTry = 0;\nbool brakePending = false;\nuint8_t lastMsg[LEN_MSG];              // kept only for the replay / tamper tests\nbool haveLast = false;\n\n// Step 1: challenge Car B with a fresh random number.\nvoid startHandshake() {\n  crevRandom(cA, 16);\n  tA = millis();\n  uint8_t f[LEN_REQ];                  // MSG_TYPE | C_A(16) | T_A(4) | PID_A(4)\n  f[0] = CHAL_REQ;\n  memcpy(f + 1, cA, 16);\n  put32(f + 17, tA);\n  memcpy(f + 21, PID_A, 4);\n  linkSend(LINK, f, LEN_REQ);\n  ses.up = false;\n  waiting = true;\n  sentAt = millis();\n  printHex(F(\"A -> CHAL_REQ   C_A=\"), cA, 16);\n}\n\n// Step 2: check B's answer, then send our own answer for B to check.\nvoid onResponse(const uint8_t *f) {    // MSG_TYPE | R_B(16) | PID_B(4) | C_B(16)\n  if (!secure_compare(f + 17, PID_B, 4)) return;\n  memcpy(cB, f + 21, 16);\n  uint8_t expect[16];\n  crevAnswer(expect, 'B', cA, cB, tA, delta);\n  if (!secure_compare(expect, f + 1, 16)) {\n    // B may have missed our last CHAL_CONF and be one handshake behind.\n    crevAnswer(expect, 'B', cA, cB, tA, delta - 1);\n    if (delta == 0 || !secure_compare(expect, f + 1, 16)) {\n      Serial.println(F(\"A: Car B gave a wrong answer -> no session\"));\n      waiting = false;\n      nextTry = millis() + 1000;\n      return;\n    }\n    delta--;\n  }\n  Serial.println(F(\"A verified B\"));\n\n  uint8_t conf[LEN_CONF];              // MSG_TYPE | R_A(16) | PID_A(4)\n  conf[0] = CHAL_CONF;\n  crevAnswer(conf + 1, 'A', cA, cB, tA, delta);\n  memcpy(conf + 17, PID_A, 4);\n  linkSend(LINK, conf, LEN_CONF);\n\n  crevStartSession(ses, cA, cB);       // Step 3: new key from K, C_A and C_B\n  delta++;\n  waiting = false;\n  printHex(F(\"A -> CHAL_CONF  session ready, SID=\"), ses.sid, 8);\n}\n\n// Step 3: encrypt the braking warning and send it.\nvoid sendWarning() {\n  crevSeal(lastMsg, ses, EVT_BRAKING);\n  haveLast = true;\n  linkSend(LINK, lastMsg, LEN_MSG);\n  Serial.print(F(\"A -> SECURE_MSG BRAKING, seq=\"));\n  Serial.println(ses.seq);\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  LINK.begin(LINK_BAUD);\n  pinMode(BRAKE_PIN, INPUT_PULLUP);\n  Serial.println(F(\"Car A ready. Brake button, or type: b = brake, r = replay test, t = tamper test\"));\n}\n\nvoid loop() {\n  uint8_t f[64];\n  uint8_t n = linkReceive(LINK, f);\n  if (waiting && n == LEN_RESP && f[0] == CHAL_RESP) onResponse(f);\n\n  static bool lastBtn = HIGH;\n  static uint32_t pressedAt = 0;\n  bool btn = digitalRead(BRAKE_PIN);\n  if (btn == LOW && lastBtn == HIGH && millis() - pressedAt > 200) {\n    brakePending = true;\n    pressedAt = millis();\n  }\n  lastBtn = btn;\n\n  if (Serial.available()) {\n    char c = Serial.read();\n    if (c == 'b') brakePending = true;\n    if (c == 'r' && haveLast) {        // attacker's view: send an old frame again\n      linkSend(LINK, lastMsg, LEN_MSG);\n      Serial.println(F(\"A (test) re-sent an old SECURE_MSG\"));\n    }\n    if (c == 't' && haveLast) {        // attacker's view: flip one bit\n      uint8_t bad[LEN_MSG];\n      memcpy(bad, lastMsg, LEN_MSG);\n      bad[21] ^= 0x01;\n      linkSend(LINK, bad, LEN_MSG);\n      Serial.println(F(\"A (test) sent a SECURE_MSG with one bit flipped\"));\n    }\n  }\n\n  if (ses.up && millis() - ses.t0 > SESSION_MS) ses.up = false;   // time for a new key\n  if (waiting && millis() - sentAt > 500) waiting = false;          // no answer: retry\n  if (!ses.up && !waiting && (int32_t)(millis() - nextTry) >= 0) startHandshake();\n  if (brakePending && ses.up) {\n    sendWarning();\n    brakePending = false;\n  }\n}\n", "CarB.ino": "// Car B - the car behind. Answers Car A's challenge, checks Car A's answer,\n// then decrypts warnings and alerts the driver only if every check passes.\n#include \"crev.h\"\n\n#if defined(ESP32)\n  #define LINK Serial2                 // GPIO16 RX, GPIO17 TX\n#else\n  #include <SoftwareSerial.h>\n  SoftwareSerial LINK(10, 11);         // RX, TX -> radio module or the other board\n#endif\n\nconst uint8_t VIBRATE_PIN = 6;         // vibration motor through a transistor (or an LED)\n\nSession ses;\nuint32_t delta = 0;                    // Delta_AB: handshakes completed with Car A\nuint8_t cA[16], cB[16];\nuint32_t tA;\nbool expectConf = false;\nuint32_t respAt = 0, motorOffAt = 0;\n\n// Step 2: answer A's challenge and send our own random number.\nvoid onRequest(const uint8_t *f) {     // MSG_TYPE | C_A(16) | T_A(4) | PID_A(4)\n  if (!secure_compare(f + 21, PID_A, 4)) return;\n  memcpy(cA, f + 1, 16);\n  tA = get32(f + 17);\n  crevRandom(cB, 16);\n  uint8_t r[LEN_RESP];                 // MSG_TYPE | R_B(16) | PID_B(4) | C_B(16)\n  r[0] = CHAL_RESP;\n  crevAnswer(r + 1, 'B', cA, cB, tA, delta);\n  memcpy(r + 17, PID_B, 4);\n  memcpy(r + 21, cB, 16);\n  linkSend(LINK, r, LEN_RESP);\n  expectConf = true;\n  respAt = millis();\n  Serial.println(F(\"B -> CHAL_RESP  answer + C_B\"));\n}\n\n// Step 2 (end): A must answer our random number too.\nvoid onConfirm(const uint8_t *f) {     // MSG_TYPE | R_A(16) | PID_A(4)\n  if (!expectConf || millis() - respAt > 1000) return;\n  expectConf = false;\n  uint8_t expect[16];\n  crevAnswer(expect, 'A', cA, cB, tA, delta);\n  if (!secure_compare(f + 17, PID_A, 4) || !secure_compare(expect, f + 1, 16)) {\n    Serial.println(F(\"B: Car A gave a wrong answer -> ignored\"));\n    return;\n  }\n  crevStartSession(ses, cA, cB);       // Step 3: same key as A, never sent\n  delta++;\n  printHex(F(\"B verified A    session ready, SID=\"), ses.sid, 8);\n}\n\n// Step 4: session -> decrypt -> recent -> new sequence number -> alert.\nvoid onMessage(const uint8_t *f) {\n  uint8_t event;\n  uint32_t seq;\n  int32_t age;\n  switch (crevOpen(f, ses, event, seq, age)) {\n    case ACCEPTED:\n      Serial.print(F(\"B decrypted and accepted: \"));\n      Serial.println(event == EVT_BRAKING ? F(\"BRAKING\") : F(\"UNKNOWN\"));\n      Serial.println(F(\"Driver feedback: VIBRATE\"));\n      digitalWrite(VIBRATE_PIN, HIGH);\n      motorOffAt = millis() + 600;\n      break;\n    case NOT_THIS_SESSION:\n      Serial.println(F(\"B rejected: not from the current session\"));\n      break;\n    case BAD_TAG:\n      Serial.println(F(\"B rejected: tag check failed (changed or forged)\"));\n      break;\n    case TOO_OLD:\n      Serial.print(F(\"B rejected: too old, age ms = \"));\n      Serial.println(age);\n      break;\n    case REPLAYED:\n      Serial.print(F(\"B rejected: sequence number already used, seq = \"));\n      Serial.println(seq);\n      break;\n  }\n}\n\nvoid setup() {\n  Serial.begin(115200);\n  LINK.begin(LINK_BAUD);\n  pinMode(VIBRATE_PIN, OUTPUT);\n  Serial.println(F(\"Car B ready, listening\"));\n}\n\nvoid loop() {\n  uint8_t f[64];\n  uint8_t n = linkReceive(LINK, f);\n  if (n == LEN_REQ && f[0] == CHAL_REQ) onRequest(f);\n  if (n == LEN_CONF && f[0] == CHAL_CONF) onConfirm(f);\n  if (n == LEN_MSG && f[0] == SECURE_MSG) onMessage(f);\n\n  if (motorOffAt && (int32_t)(millis() - motorOffAt) >= 0) {\n    digitalWrite(VIBRATE_PIN, LOW);\n    motorOffAt = 0;\n  }\n  if (ses.up && millis() - ses.t0 > SESSION_MS + 2000) ses.up = false;  // old key expires\n}\n"}</script>
+<script>
+{
+/*CORE-START*/
+const te = new TextEncoder();
+const fromHex = h => Uint8Array.from(h.match(/../g), x => parseInt(x, 16));
+const HEXU = b => Array.from(b, x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+const cat = (...a) => { const o = new Uint8Array(a.reduce((n, x) => n + x.length, 0)); let p = 0; for (const x of a) { o.set(x, p); p += x.length; } return o; };
+const be32 = v => { const o = new Uint8Array(4); new DataView(o.buffer).setUint32(0, v >>> 0); return o; };
+const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
+const PSK = fromHex('8e33a1e08f610d4b820a37d9722f0e62901cb000e361e8d924522411e71bf08e');
+const PID_A = fromHex('a0000001'), PID_B = fromHex('b0000002');
+const FRESH_MS = 1000, SESSION_MS = 10000;
+const S = (globalThis.crypto && crypto.subtle) || null;
+const hmacKey = k => S.importKey('raw', k, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+async function answer(hk, who, cA, cB, tA, delta) {
+  const data = cat(te.encode('R' + who), cA, cB, PID_A, PID_B, be32((tA ^ delta) >>> 0));
+  return new Uint8Array(await S.sign('HMAC', hk, data)).slice(0, 16);
+}
+async function startSession(k, cA, cB, now) {
+  const ikm = await S.importKey('raw', k, 'HKDF', false, ['deriveBits']);
+  const salt = cat(cA, cB);
+  const key = new Uint8Array(await S.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: cat(te.encode('CreV key'), PID_A, PID_B) }, ikm, 256));
+  const sid = new Uint8Array(await S.deriveBits({ name: 'HKDF', hash: 'SHA-256', salt, info: cat(te.encode('CreV sid'), PID_A, PID_B) }, ikm, 64));
+  return { key, sid, t0: now, seq: 0, aes: await S.importKey('raw', key, 'AES-GCM', false, ['encrypt', 'decrypt']) };
+}
+async function seal(ses, now, event) {
+  ses.seq++;
+  const hdr = cat(Uint8Array.of(4), ses.sid);
+  const iv = cat(PID_A, be32(0), be32(ses.seq));
+  const pt = cat(be32(ses.seq), be32(now - ses.t0), Uint8Array.of(event));
+  return cat(hdr, iv, new Uint8Array(await S.encrypt({ name: 'AES-GCM', iv, additionalData: hdr, tagLength: 128 }, ses.aes, pt)));
+}
+async function openMsg(f, ses, now) {
+  if (!ses || !same(f.slice(1, 9), ses.sid)) return { v: 'session' };
+  let pt;
+  try { pt = new Uint8Array(await S.decrypt({ name: 'AES-GCM', iv: f.slice(9, 21), additionalData: f.slice(0, 9), tagLength: 128 }, ses.aes, f.slice(21))); }
+  catch (e) { return { v: 'tag' }; }
+  const dv = new DataView(pt.buffer), seq = dv.getUint32(0), age = (now - ses.t0) - dv.getUint32(4);
+  if (age > FRESH_MS || age < -FRESH_MS) return { v: 'old', age, seq };
+  if (seq <= ses.seq) return { v: 'replay', age, seq };
+  ses.seq = seq;
+  return { v: 'ok', age, seq, ev: pt[8] };
+}
+/*CORE-END*/
+
+const $ = id => document.getElementById(id);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const rand = n => crypto.getRandomValues(new Uint8Array(n));
+const start = performance.now();
+const clk = { A: () => Math.floor(performance.now() - start + 412), B: () => Math.floor(performance.now() - start + 2317) };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+// ---- Serial monitors
+function log(car, text, kind) {
+  const pre = $('mon' + car), line = document.createElement('span');
+  line.textContent = '[' + String(clk[car]()).padStart(6) + ' ms] ' + text + '\n';
+  if (kind) line.className = kind;
+  pre.appendChild(line);
+  pre.scrollTop = pre.scrollHeight;
+}
+const status = t => { $('status').textContent = t; };
+
+// ---- Scene geometry: SVG coordinates -> pixels inside the scene box
+const scene = $('scene'), svg = $('road');
+let vb = [0, 0, 900, 300];
+function fit() {
+  const narrow = scene.clientWidth < 600, ax = narrow ? 450 : 560;
+  vb = narrow ? [92, 0, 576, 272] : [0, 0, 900, 272];
+  P.A[0] = ax; P.X[0] = narrow ? 380 : 451;
+  $('carAg').setAttribute('transform', 'translate(' + ax + ',166)');
+  $('atkG').setAttribute('transform', 'translate(' + (P.X[0] - 451) + ',0)');
+  svg.setAttribute('viewBox', vb.join(' '));
+  scene.style.aspectRatio = vb[2] + ' / ' + vb[3];
+  place($('labA'), ax + 90, 160, 'b');
+  place($('labB'), 200, 160, 'b');
+  place($('atkL'), P.X[0], 44, 't');
+  place($('badge'), 200, 112, 'b');
+}
+function place(el, x, y, anchor) {
+  const W = scene.clientWidth, H = scene.clientHeight, w = el.offsetWidth, h = el.offsetHeight;
+  let px = (x - vb[0]) / vb[2] * W - w / 2, py = (y - vb[1]) / vb[3] * H;
+  if (anchor === 'b') py -= h; else if (anchor === 'c') py -= h / 2;
+  px = Math.min(Math.max(px, 6), W - w - 6);
+  el.style.transform = 'translate(' + px.toFixed(1) + 'px,' + py.toFixed(1) + 'px)';
+}
+const P = { A: [560, 200], B: [292, 200], X: [451, 26] };
+const sceneRO = new ResizeObserver(fit);
+sceneRO.observe(scene);
+if (document.fonts) document.fonts.ready.then(fit);
+
+// ---- A frame travelling between the cars
+function fly(from, to, label, cls, ms = 450) {
+  const el = $('pkt');
+  el.textContent = label;
+  el.className = 'ov pkt ' + (cls || '');
+  const [x0, y0] = P[from], [x1, y1] = P[to], cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - (from === 'X' || to === 'X' ? 0 : 120);
+  if (reduce) { place(el, x1, y1, 'c'); el.style.opacity = 1; return sleep(250).then(() => { el.style.opacity = 0; }); }
+  return new Promise(res => {
+    const t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / ms), u = 1 - t;
+      place(el, u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1, 'c');
+      el.style.opacity = 1;
+      if (t < 1) requestAnimationFrame(step); else { el.style.opacity = 0; res(); }
+    };
+    requestAnimationFrame(step);
+  });
+}
+function flash(id, cls, ms) { const e = $(id); e.classList.add(cls); setTimeout(() => e.classList.remove(cls), ms); }
+let badgeT;
+function badge(text, ok) {
+  const b = $('badge');
+  b.textContent = text;
+  b.className = 'ov badge show ' + (ok ? 'ok' : 'no');
+  place(b, 200, 112, 'b');
+  clearTimeout(badgeT);
+  badgeT = setTimeout(() => b.classList.remove('show'), 2600);
+}
+function attacker(on) { $('atkDev').classList.toggle('on', on); $('atkL').classList.toggle('show', on); }
+
+// ---- On the air
+const NAMES = { 1: 'CHAL_REQ', 2: 'CHAL_RESP', 3: 'CHAL_CONF', 4: 'SECURE_MSG' };
+const FIELDS = {
+  1: [['f-type', 1], ['f-rand', 16], ['f-time', 4], ['f-id', 4]],
+  2: [['f-type', 1], ['f-ans', 16], ['f-id', 4], ['f-rand', 16]],
+  3: [['f-type', 1], ['f-ans', 16], ['f-id', 4]],
+  4: [['f-type', 1], ['f-sid', 8], ['f-iv', 12], ['f-ct', 9], ['f-tag', 16]]
+};
+const airLog = [];
+function onAir(who, f, note, flipAt) {
+  airLog.unshift({ who, f, note, flipAt });
+  airLog.length = Math.min(airLog.length, 8);
+  $('air').innerHTML = airLog.map(r => {
+    let p = 0;
+    const segs = (FIELDS[r.f[0]] || [['f-type', r.f.length]]).map(([c, n]) => {
+      const part = r.f.slice(p, p + n), s0 = p; p += n;
+      const flip = r.flipAt >= s0 && r.flipAt < s0 + n ? ' f-flip' : '';
+      return '<span class="' + c + flip + '">' + HEXU(part) + '</span>';
+    }).join('');
+    return '<div class="fr"><div class="frh">' + esc(r.who) + ' · ' + NAMES[r.f[0]] + ' · ' + r.f.length + ' bytes' + (r.note ? ' <i>' + esc(r.note) + '</i>' : '') + '</div><div class="bytes">' + segs + '</div></div>';
+  }).join('');
+}
+
+// ---- The two cars (same logic and messages as CarA.ino / CarB.ino)
+let A, B, hkReal;
+function fresh() {
+  A = { delta: 0, cA: null, cB: null, tA: 0, ses: null, last: null, prev: null };
+  B = { delta: 0, cA: null, cB: null, tA: 0, ses: null, expect: false, respAt: 0 };
+}
+async function carBReceive(f) {
+  const t = f[0];
+  if (t === 1 && f.length === 25 && same(f.slice(21, 25), PID_A)) {
+    B.cA = f.slice(1, 17); B.tA = new DataView(f.buffer, f.byteOffset).getUint32(17); B.cB = rand(16);
+    const r = cat(Uint8Array.of(2), await answer(hkReal, 'B', B.cA, B.cB, B.tA, B.delta), PID_B, B.cB);
+    B.expect = true; B.respAt = clk.B();
+    log('B', 'B -> CHAL_RESP  answer + C_B');
+    return r;
+  }
+  if (t === 3 && f.length === 21) {
+    if (!B.expect || clk.B() - B.respAt > 1000) return null;
+    B.expect = false;
+    const exp = await answer(hkReal, 'A', B.cA, B.cB, B.tA, B.delta);
+    if (!same(f.slice(17, 21), PID_A) || !same(exp, f.slice(1, 17))) { log('B', 'B: Car A gave a wrong answer -> ignored', 'no'); return 'bad'; }
+    B.ses = await startSession(PSK, B.cA, B.cB, clk.B()); B.delta++;
+    log('B', 'B verified A    session ready, SID=' + HEXU(B.ses.sid), 'ok');
+    keys();
+    return 'ok';
+  }
+  if (t === 4 && f.length === 46) {
+    if (B.ses && clk.B() - B.ses.t0 > SESSION_MS + 2000) B.ses = null;
+    const r = await openMsg(f, B.ses, clk.B());
+    if (r.v === 'ok') {
+      log('B', 'B decrypted and accepted: ' + (r.ev === 1 ? 'BRAKING' : 'UNKNOWN'), 'ok');
+      log('B', 'Driver feedback: VIBRATE (simulated)', 'ok');
+      badge('BRAKING ahead · VIBRATE (simulated)', true);
+      flash('carB', 'shake', 700);
+    } else {
+      const why = { session: 'not from the current session', tag: 'tag check failed (changed or forged)', old: 'too old, age ms = ' + r.age, replay: 'sequence number already used, seq = ' + r.seq }[r.v];
+      log('B', 'B rejected: ' + why, 'no');
+      badge('Rejected: ' + { session: 'old session', tag: 'tag check failed', old: 'too old', replay: 'replay' }[r.v], false);
+    }
+    keys();
+    return r;
+  }
+  return null;
+}
+async function handshake() {
+  A.cA = rand(16); A.tA = clk.A(); A.ses = null;
+  const req = cat(Uint8Array.of(1), A.cA, be32(A.tA), PID_A);
+  log('A', 'A -> CHAL_REQ   C_A=' + HEXU(A.cA));
+  onAir('Car A → B', req);
+  await fly('A', 'B', 'CHAL_REQ');
+  const resp = await carBReceive(req);
+  onAir('Car B → A', resp);
+  await fly('B', 'A', 'CHAL_RESP');
+  A.cB = resp.slice(21, 37);
+  let ok = same(await answer(hkReal, 'B', A.cA, A.cB, A.tA, A.delta), resp.slice(1, 17));
+  if (!ok && A.delta > 0 && same(await answer(hkReal, 'B', A.cA, A.cB, A.tA, A.delta - 1), resp.slice(1, 17))) { A.delta--; ok = true; }
+  if (!ok) { log('A', 'A: Car B gave a wrong answer -> no session', 'no'); return false; }
+  log('A', 'A verified B', 'ok');
+  const conf = cat(Uint8Array.of(3), await answer(hkReal, 'A', A.cA, A.cB, A.tA, A.delta), PID_A);
+  A.ses = await startSession(PSK, A.cA, A.cB, clk.A()); A.delta++;
+  log('A', 'A -> CHAL_CONF  session ready, SID=' + HEXU(A.ses.sid));
+  onAir('Car A → B', conf);
+  await fly('A', 'B', 'CHAL_CONF');
+  await carBReceive(conf);
+  keys();
+  return true;
+}
+async function brake(mode) {
+  flash('tailGlow', 'on', 900);
+  if (!A.ses || clk.A() - A.ses.t0 > SESSION_MS) { if (!await handshake()) return null; }
+  const f = await seal(A.ses, clk.A(), 1);
+  if (A.last && !same(A.last.sid, A.ses.sid)) A.prev = A.last;
+  A.last = { f, sid: A.ses.sid };
+  log('A', 'A -> SECURE_MSG BRAKING, seq=' + A.ses.seq);
+  keys();
+  if (mode === 'hold') {
+    onAir('Car A → B', f, 'held 1.5 s by attacker');
+    attacker(true);
+    await fly('A', 'X', 'SECURE_MSG', 'enc', 300);
+    await sleep(1500);
+    await fly('X', 'B', 'SECURE_MSG', 'enc', 300);
+    return carBReceive(f);
+  }
+  if (mode === 'flip') {
+    const bad = f.slice(); bad[21] ^= 1;
+    onAir('Car A → B', bad, 'one ciphertext bit flipped', 21);
+    attacker(true);
+    await fly('A', 'X', 'SECURE_MSG', 'enc', 300);
+    await fly('X', 'B', 'SECURE_MSG', 'bad', 300);
+    return carBReceive(bad);
+  }
+  onAir('Car A → B', f);
+  await fly('A', 'B', 'SECURE_MSG', 'enc');
+  return carBReceive(f);
+}
+function keys() {
+  const row = (k, a, b) => '<span class="k">' + k + '</span><code>' + a + '</code><code>' + b + '</code>';
+  const k = s => s ? HEXU(s.key).slice(0, 16) + '…' : '—', sid = s => s ? HEXU(s.sid) : '—';
+  $('keys').innerHTML = '<span></span><span class="h">Car A</span><span class="h">Car B</span>' +
+    row('Δ handshakes', A.delta, B.delta) + row('Session ID', sid(A.ses), sid(B.ses)) + row('Session key', k(A.ses), k(B.ses)) +
+    row('Seq sent / accepted', A.ses ? A.ses.seq : '—', B.ses ? B.ses.seq : '—');
+  const m = A.ses && B.ses && same(A.ses.key, B.ses.key);
+  $('match').textContent = m ? 'Keys match. Only the two random numbers went over the air.' : (A.ses || B.ses ? 'Keys differ: no shared session right now.' : 'No session yet.');
+  $('match').style.color = m ? '' : '#ff9a92';
+}
+
+// ---- Buttons
+const btns = ['brake', 'rekey', 'aReplay', 'aHold', 'aFlip', 'aOld', 'aImp', 'reset'].map($);
+let busy = false;
+async function run(fn) {
+  if (busy) return;
+  busy = true; btns.forEach(b => { b.disabled = true; });
+  try { await fn(); } catch (e) { status('Something went wrong in the demo: ' + e.message); }
+  attacker(false);
+  busy = false; btns.forEach(b => { b.disabled = false; });
+}
+const ok = r => r && r.v === 'ok';
+$('brake').onclick = () => run(async () => {
+  const r = await brake();
+  if (ok(r)) status('Car B checked the session ID, the GCM tag, the timing (' + Math.abs(r.age) + ' ms off, inside the 1 s window) and the sequence number (' + r.seq + ', new). All passed, so the driver feels the vibration.');
+});
+$('rekey').onclick = () => run(async () => {
+  if (await handshake()) status('New handshake: both cars proved they know K again and derived a brand-new session key and ID. Warnings from the old session are now useless.');
+});
+$('aReplay').onclick = () => run(async () => {
+  const r = await brake();
+  if (!ok(r)) return;
+  attacker(true);
+  onAir('Attacker → B', A.last.f, 'copy of the warning above');
+  await sleep(150);
+  await fly('X', 'B', 'SECURE_MSG', 'enc', 350);
+  const r2 = await carBReceive(A.last.f);
+  status('Car B accepted the real warning, then rejected the attacker\'s exact copy: sequence number ' + r2.seq + ' was already used. Decrypting worked, but the check after it did not.');
+});
+$('aHold').onclick = () => run(async () => {
+  const r = await brake('hold');
+  if (r) status('The attacker held a real warning back for 1.5 s. It still decrypts, but it is ' + r.age + ' ms old, over the 1,000 ms limit, so Car B drops it.');
+});
+$('aFlip').onclick = () => run(async () => {
+  const r = await brake('flip');
+  if (r) status('One flipped bit in the ciphertext breaks the AES-GCM tag. Car B throws the frame away and never sees a fake BRAKING.');
+});
+$('aOld').onclick = () => run(async () => {
+  let old = A.prev || (A.last && A.ses && !same(A.last.sid, A.ses.sid) ? A.last : null);
+  if (!old) {
+    if (!A.last) { const r = await brake(); if (!r) return; }
+    status('The attacker recorded a warning. Now Car A starts a new session…');
+    await handshake();
+    old = A.last;
+  }
+  A.prev = old;
+  attacker(true);
+  onAir('Attacker → B', A.prev.f, 'recorded in an earlier session');
+  await fly('X', 'B', 'SECURE_MSG', 'enc', 350);
+  await carBReceive(A.prev.f);
+  status('This warning was recorded in an earlier session. Its session ID ' + HEXU(A.prev.sid) + ' is not the current one, so Car B rejects it before decrypting anything.');
+});
+$('aImp').onclick = () => run(async () => {
+  attacker(true);
+  const fakeK = rand(32), cA = rand(16), tA = 777;
+  const req = cat(Uint8Array.of(1), cA, be32(tA), PID_A);
+  onAir('Impostor → B', req, 'pretends to be Car A');
+  await fly('X', 'B', 'CHAL_REQ');
+  const resp = await carBReceive(req);
+  onAir('Car B → impostor', resp);
+  await fly('B', 'X', 'CHAL_RESP');
+  const cB = resp.slice(21, 37), hk = await hmacKey(fakeK);
+  const conf = cat(Uint8Array.of(3), await answer(hk, 'A', cA, cB, tA, 0), PID_A);
+  onAir('Impostor → B', conf, 'answer made with the wrong key');
+  await fly('X', 'B', 'CHAL_CONF', 'bad');
+  await carBReceive(conf);
+  const fake = await startSession(fakeK, cA, cB, 0);
+  fake.sid = B.ses ? B.ses.sid : fake.sid;
+  const msg = await seal(fake, 50, 1);
+  onAir('Impostor → B', msg, 'forged BRAKING with a copied session ID');
+  await fly('X', 'B', 'SECURE_MSG', 'bad');
+  const r = await carBReceive(msg);
+  status('The impostor doesn\'t have K, so its answer to Car B\'s challenge was wrong and it got no session. Its forged BRAKING, even with the real session ID copied from the air, failed the ' + (r.v === 'tag' ? 'tag check.' : 'session check.'));
+});
+$('reset').onclick = () => run(async () => { $('monA').textContent = ''; $('monB').textContent = ''; airLog.length = 0; $('air').innerHTML = '<p class="empty">No frames yet.</p>'; await boot(); });
+
+async function boot() {
+  fresh(); keys();
+  log('A', 'Car A ready. Brake button, or type: b = brake, r = replay test, t = tamper test', 'dim');
+  log('B', 'Car B ready, listening', 'dim');
+  if (await handshake()) status('Handshake done: each car proved it knows K without sending it, and both derived the same session key. Press Brake, or try to fool Car B.');
+}
+
+// ---- Source code viewer
+const SRC = JSON.parse($('src').textContent);
+const KW = new Set('void bool char const static inline struct enum return if else while for switch case break true false uint8_t uint16_t uint32_t int32_t size_t Session Verdict'.split(' '));
+function hl(code) {
+  const re = /(\/\/[^\n]*)|("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)')|(^[ \t]*#[ \t]*\w+)|\b(0x[0-9A-Fa-f]+|\d+)\b|\b([A-Za-z_]\w*)\b/gm;
+  let out = '', last = 0, m;
+  while ((m = re.exec(code))) {
+    out += esc(code.slice(last, m.index));
+    const [t] = m;
+    if (m[1]) out += '<span class="c-com">' + esc(t) + '</span>';
+    else if (m[2]) out += '<span class="c-str">' + esc(t) + '</span>';
+    else if (m[3]) out += '<span class="c-pre">' + esc(t) + '</span>';
+    else if (m[4]) out += '<span class="c-num">' + esc(t) + '</span>';
+    else out += KW.has(t) ? '<span class="c-kw">' + esc(t) + '</span>' : esc(t);
+    last = re.lastIndex;
+  }
+  return out + esc(code.slice(last));
+}
+let cur = Object.keys(SRC)[0];
+function showCode(name) {
+  cur = name;
+  $('codeView').innerHTML = hl(SRC[name]);
+  for (const b of $('tabs').querySelectorAll('[role=tab]')) b.setAttribute('aria-selected', b.dataset.f === name);
+}
+$('tabs').innerHTML = Object.keys(SRC).map(n => '<button type="button" role="tab" data-f="' + esc(n) + '">' + esc(n) + '</button>').join('') +
+  '<span class="sp"></span><button type="button" id="copy">Copy file</button>';
+$('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'copy') {
+    const done = t => { b.textContent = t; setTimeout(() => { b.textContent = 'Copy file'; }, 1800); };
+    navigator.clipboard.writeText(SRC[cur]).then(() => done('Copied'), () => {
+      const r = document.createRange(); r.selectNodeContents($('codeView'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); done('Selected: press Ctrl+C');
+    });
+  } else showCode(b.dataset.f);
+});
+showCode(cur);
+
+if (!S) {
+  status('This browser blocks the Web Crypto API here, so the live demo cannot run. The code and explanations below still apply.');
+  btns.forEach(b => { b.disabled = true; });
+} else {
+  hmacKey(PSK).then(k => { hkReal = k; run(boot); });
+}
+}
+</script>
+</body>
+</html>
