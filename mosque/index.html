@@ -106,7 +106,7 @@ let M;                                                          // the model bei
 const baseY = (L, cfg) => L <= 0 ? 0 : L * cfg.h;
 
 function newModel(cfg) {
-  return { cfg, N: cfg.floors, top: cfg.floors + 1, roofY: baseY(cfg.floors + 1, cfg), rec: [], buckets: {}, lamps: [], wins: [], probes: [], fans: [], blobs: [], doors: [], cols: [[8.249, 5.249], [13.463, 5.249], [18.671, 5.249], [8.249, 10.708], [13.463, 10.708], [18.671, 10.708]] };
+  return { cfg, N: cfg.floors, top: cfg.floors + 1, roofY: baseY(cfg.floors + 1, cfg), rec: [], buckets: {}, lamps: [], wins: [], probes: [], fans: [], blobs: [], doors: [], cols: [[10.416, 5.249], [16.583, 5.249], [10.416, 10.708], [16.583, 10.708]] };
 }
 const fw = (fr, x, z) => fr ? [fr.x + x * fr.c + z * fr.s, fr.z - x * fr.s + z * fr.c] : [x, z];
 const fi = (fr, X, Z) => { if (!fr) return [X, Z]; const a = X - fr.x, b = Z - fr.z; return [a * fr.c - b * fr.s, a * fr.s + b * fr.c]; };
@@ -261,7 +261,7 @@ function pillars(L, y, h, cols = M.cols) {                              // round
     for (const [k, oc] of [[.2, true], [.26, false]]) box(L, 'x', x - k, y, z - k, x + k, c - bd, z + k, { draw: false, occ: oc, col: !oc }); M.blobs.push({ L, fr: null, x0: x - .42, z0: z - .42, x1: x + .42, z1: z + .42, y });
   }
   for (const z of [5.249, 10.708]) box(L + 1, 'ceil', z < 7 ? BX + .123 : 4.249, c - bd, z - .16, 22.75, c, z + .16, { col: false });
-  for (const x of [8.249, 13.463, 18.671]) box(L + 1, 'ceil', x - .16, c - bd, .25, x + .16, c, 14.75, { col: false });
+  for (const x of [10.416, 16.583]) box(L + 1, 'ceil', x - .16, c - bd, .25, x + .16, c, 14.75, { col: false });
   box(L + 1, 'trim', BX + .123, c - .14, .25, 22.75, c, .33, { col: false, occ: false }); box(L + 1, 'trim', 4.249, c - .14, 14.67, 22.75, c, 14.75, { col: false, occ: false });
 }
 // a light well 60 cm wide behind the stalls, the stalls, a 1.5 m walkway, then wudu seats on the facing wall.
@@ -331,12 +331,12 @@ function ground() {
   books(L, BX + .295, 5.2, 90); books(L, 4.42, 9.2, 90);
   for (const [x, z] of [[16.4, 12.6], [17.2, 11.8], [19.6, 8.4], [20.4, 7.6]]) prop(L, at(x, z, 45), [['woodL', -.16, .2, -.12, .16, .24, .12], ['woodL', -.14, 0, -.03, .14, .2, .03], ['paper', -.13, .24, -.09, .13, .27, .09]], { col: false });
   // light fittings hang in the group above, so they lift off with the ceiling
-  const bx = [6.25, 10.856, 16.067, 20.7], bz = [2.75, 7.98, 12.72];
+  // a chandelier in each middle bay, a fan and two lights in the others
+  const bx = [7.333, 13.5, 19.667], bz = [2.75, 7.98, 12.72];
   bx.forEach((x, i) => bz.forEach((z, j) => {
-    if (i === 3 && j === 2) return;
-    if (j === 1 && (i === 1 || i === 2)) { chandelier(1, x, z, c); lamp(x, c - .95, z, 3.4, 12); }
-    else if (i === 1 || i === 2) { M.fans.push([x, c - .42, z]); turned(1, 'iron', x, z, [[.02, c - .4], [.02, c]], 8); disc(1, x - 1.3, z, c); disc(1, x + 1.3, z, c); lamp(x - 1.3, c - .15, z, .85); lamp(x + 1.3, c - .15, z, .85); }
-    else { disc(1, x, z, c); lamp(x, c - .15, z, 1.25); }
+    if (i === 2 && j === 2) return;                                     // the qibla corner has its own light
+    if (j === 1) { chandelier(1, x, z, c); lamp(x, c - .95, z, 2.9, 12); return; }
+    M.fans.push([x, c - .42, z]); turned(1, 'iron', x, z, [[.02, c - .4], [.02, c]], 8); for (const e of [-1.5, 1.5]) { disc(1, x + e, z, c); lamp(x + e, c - .15, z, .95); }
   }));
   disc(1, 19.2, 12.1, c); lamp(19.2, c - .2, 12.1, 1.2);
   for (const [x, z, I] of [[3.2, 12.6, 1.1], [1.1, 12.7, 1.1], [21.9, 12.6, .35]]) { disc(1, x, z, c, .13); lamp(x, c - .15, z, I, 7); }
@@ -430,11 +430,11 @@ function upper(k) {
   P('z', [.25, 7.55], [BX, BX + .123], [{ a: .95, b: 1.95, y1: 2.15 }], { n: 'tileW' }); P('x', [.25, BX], [7.43, 7.55], [], { n: 'tileW' });
   bathroom(L, y, h, { stalls: [0, 1, 2, 3, 4].map(i => { const a = .25 + i * 1.46; return [a, a + 1.34, a + .22, a + 1.12]; }), seats: [3.66, 7.43, 5], sinks: ['e', 2.1, 3.56] }); leaf(L, BX - .006, 1.92, 'w', .95, y, 2.1, 'doorP');
   box(L, 'tileF', .972, y, .25, BX, y + .012, 7.43, { occ: false });
-  // a full wall on the line of the two pillars by the stairs, with one open doorway in the middle
+  // a full wall between the stairs side and the inner hall, with one open doorway in the middle
   P('z', [.25, 14.75], [8.124, 8.374], [{ a: 6.7, b: 8.3, y1: 2.25 }]);
   for (const s of [-1, 1]) archTrim(L, 'woodD', mapper('z'), direr('z'), 7.5, y, y + 2.25, .8, 0, s < 0 ? 8.124 : 8.374, s, .1, .03);
-  pillars(L, y, h, M.cols.filter(q => q[0] > 9));
-  for (const x of [6.25, 10.856, 16.067, 20.7]) for (const z of [2.75, 7.98, 12.72]) { disc(L + 1, x, z, y + h, .22); lamp(x, y + h - .15, z, 1.55, 10); }
+  pillars(L, y, h);
+  for (const [x, I] of [[6.25, 1.5], [9.4, 1.1], [13.5, 1.8], [19.667, 1.9]]) for (const z of [2.75, 7.98, 12.72]) { disc(L + 1, x, z, y + h, .22); lamp(x, y + h - .15, z, I, 10); }
   disc(L + 1, 2.1, 11, y + h, .13); lamp(2.1, y + h - .15, 11, .9, 7);
   band(k, y);
 }
@@ -899,7 +899,7 @@ function tourStops() {
   const S = [
     { at: [19.5, 24.4], look: [7.5, 5.6, 14.5], t: 'واجهة الشارع الرئيسي بطول ٢٣ متراً. كل الأدوار بالمقاس نفسه والخطوط نفسها والشبابيك نفسها: خمسة هنا وثلاثة على الشارع الفرعي.', via: [] },
     { at: [6.7, 18.4], look: [5.3, 1.7, 15], t: 'المدخل الرئيسي. اسم المسجد مكتوب على جانبي الباب، وكذلك على جانبي مدخل الشارع الفرعي.', via: [[9, 21]] },
-    { at: [10.9, 9.2], look: [21.2, 1.9, 13.2], t: 'قاعة الصلاة مقاسها ١٨٫٥٠ × ١٤٫٥٠ متراً في أوسع أجزائها، وفيها ستة أعمدة دائرية قطر كل منها ٦٠ سم. صفوف السجاد موازية لجدار القبلة، لذلك تبدو مائلة.', via: [[5.22, 17.5], [5.22, 13.6], [6.6, 11.8]] },
+    { at: [13, 5], look: [21.2, 1.9, 13.2], t: 'قاعة الصلاة مقاسها ١٨٫٥٠ × ١٤٫٥٠ متراً في أوسع أجزائها، وفيها أربعة أعمدة دائرية قطر كل منها ٦٠ سم. صفوف السجاد موازية لجدار القبلة، لذلك تبدو مائلة.', via: [[5.22, 17.5], [5.22, 13.6], [6.6, 11.8]] },
     { at: [19.15, 11.15], look: [21.25, 2.2, 13.25], t: 'المحراب، وعن يمينه المنبر، وعن يساره باب الصعود إلى المنبر، وارتفاع كل منها ٣ أمتار. وفوقها الآية ١٠٣ من سورة النساء.', via: [[16, 9.4]] },
     { at: [3.3, 3.7], look: [2.15, .9, 7.2], t: 'الميضة والحمامات: ستة مقاعد للوضوء وخمسة حمامات، والأحواض الثلاثة على جدار المدخل، وبجانبها باب مساحة التنظيف الممتدة خلف الحمامات.', via: [[16, 8.4], [7, 9], [5.22, 13.6], [5.22, 16.2], [3.12, 16.2], [3.12, 13], [3.43, 10.4], [3.43, 7.7]] },
     { at: [5.5, 9.4], lv: 1, look: [8.2, 1.3, 7.5], t: 'بعد صعود السلم إلى الدور الأول تدخل ردهة يفصلها جدار عن القاعة، وفي وسطه مدخل مفتوح يؤدي إليها.', via: [[3.43, 7.7], [3.43, 10.4], [3.12, 13], [3.12, 16.2], [1.12, 16.2], [1.12, 13], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.6, 11.1], [5, 11.1]] },
@@ -962,7 +962,7 @@ function drawMap(force) {
     const fill = (c, x0, z0, x1, z1) => { g.fillStyle = c; const a = P(x0, z0), b = P(x1, z1); g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); };
     if (mapL === model.top) { fill('#eee6d6', 0, 0, 23, 11.75); fill('#eee6d6', 4.13, 11.75, 23, 15); } else { fill('#d9ecea', mapL ? 8.25 : 4.25, .25, 22.75, 14.75); if (mapL) fill('#eef6f5', 4.2, .25, 8.25, 14.75); fill('#eee6d6', .25, .25, 4.2, mapL ? 11.7 : 14.75); fill('#eee6d6', 4.2, .25, 4.91, 7.49); }
     g.fillStyle = '#0e3a3f'; const lo = mapL === model.top ? baseY(mapL, cfg) + .5 : y; for (const r of model.rec) if (r.wall && r.L === mapL && r.y0 < lo && r.y1 > lo) { const c = [[r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]].map(q => P(...(r.fr ? fw(r.fr, q[0], q[1]) : q))); g.beginPath(); c.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0], q[1])); g.fill(); }
-    if (mapL < model.top) for (const c of model.cols.filter(c => !mapL || c[0] > 9)) { const q = P(...c); g.beginPath(); g.arc(q[0], q[1], .3 * s, 0, 7); g.fill(); } if (mapL > 0) { const q = P(0, 11.753); g.fillStyle = '#c8643c'; g.fillRect(q[0], q[1], 4.126 * s, 3.247 * s); }
+    if (mapL < model.top) for (const c of model.cols) { const q = P(...c); g.beginPath(); g.arc(q[0], q[1], .3 * s, 0, 7); g.fill(); } if (mapL > 0) { const q = P(0, 11.753); g.fillStyle = '#c8643c'; g.fillRect(q[0], q[1], 4.126 * s, 3.247 * s); }
     for (const d of model.doors) if (d.L === mapL) fill('#c8643c', d.x - .09, d.a, d.x + .09, d.b);
     g.strokeStyle = 'rgba(14,58,63,.5)'; g.lineWidth = Math.max(1, s * .05); if (mapL < model.top) for (let i = 0; i <= 6; i++) for (const x of i && mapL === 0 ? [.25] : [.25, 2.928]) { const a = P(x, 8.75 + i * .28), b = P(x + 1.2, 8.75 + i * .28); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
     force = true;
