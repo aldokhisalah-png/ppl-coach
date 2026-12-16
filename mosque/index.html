@@ -10,7 +10,7 @@
 <meta property="og:title" content="مسجد سعاد عبدالمجيد احمد · جولة ثلاثية الأبعاد">
 <meta property="og:description" content="تجوّل داخل المسجد بالأبعاد الثلاثة، مبني بمقاسات المخططات الهندسية. يعمل على الهاتف والكمبيوتر.">
 <meta property="og:url" content="https://aldokhisalah-png.github.io/ppl-coach/mosque/">
-<meta property="og:image" content="https://aldokhisalah-png.github.io/ppl-coach/mosque/preview.jpg?v=3">
+<meta property="og:image" content="https://aldokhisalah-png.github.io/ppl-coach/mosque/preview.jpg?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -264,31 +264,30 @@ function pillars(L, y, h, cols = M.cols) {                              // round
   for (const x of [8.249, 13.463, 18.671]) box(L + 1, 'ceil', x - .16, c - bd, .25, x + .16, c, 14.75, { col: false });
   box(L + 1, 'trim', BX + .123, c - .14, .25, 22.75, c, .33, { col: false, occ: false }); box(L + 1, 'trim', 4.249, c - .14, 14.67, 22.75, c, 14.75, { col: false, occ: false });
 }
-// a light well 60 cm wide behind every stall, the stalls, a 1.5 m walkway, then wudu seats filling the facing wall and three sinks on the end wall.
-// stalls: how many are kept; from: where the wudu seats start
-function bathroom(L, y, h, stalls, from) {
-  const f0 = at(0, 0, 0, y), t = { n: 'tileW', p: 'tileW', e: 'tileW' }, Y = [y, y + 2.25], c = y + h, D = [[.3, 1.1], [1.32, 2.12], [2.36, 3.16], [3.55, 4.35], [4.51, 5.3], [5.59, 6.39], [6.54, 7.34]].slice(0, stalls), part = [1.15, 2.17, 3.354, 4.371, 5.395, 6.412].slice(0, stalls - 1), end = stalls === 7 ? 7.43 : 5.395;
-  wall(L, { ax: 'z', a: [.25, stalls === 7 ? 7.43 : 5.517], c: [.85, .972], y: [y, c], n: 'plaster', p: 'tileW', ops: D.map(q => ({ a: (q[0] + q[1]) / 2 - .3, b: (q[0] + q[1]) / 2 + .3, y0: 1.7, y1: 2.3, win: 1, in: 1 })) });
-  wall(L, { ax: 'z', a: [.25, end], c: [2.32, 2.44], y: Y, ...t, ops: D.map(q => ({ a: q[0], b: q[1], y1: 2.05 })) });
-  for (const z of part) wall(L, { ax: 'x', a: [.972, 2.32], c: [z, z + .12], y: Y, ...t });
-  D.forEach((q, i) => { leaf(L, 2.32, i < 3 || i % 2 ? q[1] - .03 : q[0] + .03, 'w', .76, y, 2, 'doorP'); toilet(L, 1, [.68, 1.7, 2.74, 3.92, 4.94, 5.96, 6.98][i], y); });
-  if (stalls < 7) {                                                     // the last two stalls are gone: a door in their place opens onto the space behind
-    wall(L, { ax: 'x', a: [.972, 2.32], c: [5.395, 5.517], y: [y, c], ...t });
-    wall(L, { ax: 'z', a: [5.395, 7.43], c: [2.32, 2.44], y: [y, c], ...t, ops: [{ a: 6.03, b: 6.93, y1: 2.1 }] });
-    const o = { occ: false, col: false, sub: 0 }; for (const x of [2.3, 2.44]) for (const q of [[5.97, 0, 6.03, 2.16], [6.93, 0, 6.99, 2.16], [6.03, 2.1, 6.93, 2.16]]) box(L, 'woodD', x, y + q[1], q[0], x + .02, y + q[3], q[2], o);
-    swing(L, y, 2.38, 6.03, 6.93, 2.1, 1, -1, 'doorP');
-    for (const z of [1.2, 3.6, 5.6]) { prop(L, f0, [['brass', .25, 2.5, z - .14, .27, 2.66, z + .14], ['glow', .27, 2.52, z - .12, .33, 2.64, z + .12]], { col: false, blob: false, px: .2 }); lamp(.5, 2.55, z, .75, 5); }
+// a light well 60 cm wide behind the stalls, the stalls, a 1.5 m walkway, then wudu seats on the facing wall.
+// o.stalls: [from, to, door from, door to]; o.seats: [from, to, how many]; o.sinks: wall they stand on, with its span; o.clean: door into the light well
+function bathroom(L, y, h, o) {
+  const f = at(0, 0, 0, y), t = { n: 'tileW', p: 'tileW', e: 'tileW' }, Y = [y, y + 2.25], c = y + h, S = o.stalls, end = S[S.length - 1][1], X = BX, open = end < 7.4;
+  const wins = S.map(q => ({ a: (q[0] + q[1]) / 2 - .3, b: (q[0] + q[1]) / 2 + .3, y0: 1.7, y1: 2.3, win: 1, in: 1 }));
+  wall(L, { ax: 'z', a: [.25, 7.43], c: [.85, .972], y: [y, c], n: 'plaster', p: 'tileW', ops: o.clean ? [...wins, { a: o.clean[0], b: o.clean[1], y1: 2.1 }] : wins });
+  wall(L, { ax: 'z', a: [.25, open ? end + .122 : 7.43], c: [2.32, 2.44], y: Y, ...t, ops: S.map(q => ({ a: q[2], b: q[3], y1: 2.05 })) });
+  for (const q of S) if (q[1] < 7.4) wall(L, { ax: 'x', a: [.972, 2.32], c: [q[1], q[1] + .12], y: Y, ...t });
+  for (const q of S) { leaf(L, 2.32, q[3] - .03, 'w', q[3] - q[2] - .04, y, 2, 'doorP'); toilet(L, 1, (q[0] + q[1]) / 2 - (q[1] - q[0] > 1.2 ? .08 : 0), y); }
+  if (o.clean) {                                                        // the cleaning door sits in the light well's own wall, set back from the stalls
+    const [a, b] = o.clean, k = { occ: false, col: false, sub: 0 }; for (const q of [[a - .06, 0, a, 2.16], [b, 0, b + .06, 2.16], [a, 2.1, b, 2.16]]) box(L, 'woodD', .972, y + q[1], q[0], .99, y + q[3], q[2], k);
+    swing(L, y, .95, a, b, 2.1, 1, 1, 'doorP');
+    for (const z of [1.2, 3.6, 5.2]) { prop(L, f, [['brass', .25, 2.5, z - .14, .27, 2.66, z + .14], ['glow', .27, 2.52, z - .12, .33, 2.64, z + .12]], { col: false, blob: false, px: .2 }); lamp(.5, 2.55, z, .75, 5); }
   }
-  // seats 50 cm, channel 41 cm, taps along the whole wall facing the stalls
-  const X = BX, f = at(0, 0, 0, y), n = Math.floor((7.43 - from) / .74), gap = (7.43 - from) / n, zs = Array.from({ length: n }, (_, i) => from + (i + .5) * gap);
-  box(L, 'marble', X - .405, y, from, X - .336, y + .16, 7.43, { occ: false }); box(L, 'marble', X - .405, y, from - .07, X, y + .16, from, { occ: false }); box(L, 'tileF', X - .336, y, from, X, y + .05, 7.43, { occ: false });
+  // wudu seats 50 cm, channel 41 cm, taps on the wall
+  const [from, to, n] = o.seats, gap = (to - from) / n, zs = Array.from({ length: n }, (_, i) => from + (i + .5) * gap), cap = (a, b) => box(L, 'marble', X - .405, y, a, X, y + .16, b, { occ: false });
+  box(L, 'marble', X - .405, y, from, X - .336, y + .16, to, { occ: false }); cap(from - .07, from); if (to < 7.4) cap(to, to + .07); box(L, 'tileF', X - .336, y, from, X, y + .05, to, { occ: false });
   for (const z of zs) prop(L, f, [['marble', X - .886, .38, z - .29, X - .426, .45, z + .29], ['tileW', X - .826, 0, z - .21, X - .486, .38, z + .21]]);
-  prop(L, f, [['brass', X - .056, .86, from + .1, X - .016, .9, 7.33], ...zs.flatMap(z => [['brass', X - .166, .84, z - .02, X - .036, .88, z + .02], ['brass', X - .176, .77, z - .02, X - .136, .88, z + .02]])], { col: false, blob: false, px: -.4 });
-  // three sinks on the end wall
+  prop(L, f, [['brass', X - .056, .86, from + .1, X - .016, .9, to - .1], ...zs.flatMap(z => [['brass', X - .166, .84, z - .02, X - .036, .88, z + .02], ['brass', X - .176, .77, z - .02, X - .136, .88, z + .02]])], { col: false, blob: false, px: -.4 });
+  // three sinks in one counter: s runs along the wall, d comes out from it
+  const [side, s0, s1] = o.sinks, P = (m, a, u, d0, b, v, d1) => side === 's' ? [m, a, u, 7.43 - d1, b, v, 7.43 - d0] : [m, X - d1, u, a, X - d0, v, b], off = side === 's' ? { pz: -.5 } : { px: -.5 }, w = Math.min(.2, (s1 - s0) / 6 - .05);
+  prop(L, f, [P('marble', s0, .8, .005, s1, .86, .45), P('tileW', s0 + .04, 0, .005, s1 - .04, .8, .39), ...[0, 1, 2].map(i => s0 + (s1 - s0) * (i + .5) / 3).flatMap(s => [P('white', s - w, .86, .07, s + w, .89, .39), P('brass', s - .02, .86, .04, s + .02, 1.06, .1), P('brass', s - .02, 1.04, .04, s + .02, 1.07, .2)])], off);
+  prop(L, f, [P('mirror', s0 + .05, 1.15, .005, s1 - .05, 1.9, .025)], { col: false, blob: false, ...off });
   box(L, 'tileW', .972, y, .25, X, y + 2.25, .2545, { occ: false, col: false });
-  const s0 = 3.1, s1 = X - .03, sx = [0, 1, 2].map(i => s0 + (s1 - s0) * (i + .5) / 3);
-  prop(L, f, [['marble', s0, .8, .255, s1, .86, .7], ['tileW', s0 + .04, 0, .255, s1 - .04, .8, .64], ...sx.flatMap(x => [['white', x - .2, .86, .32, x + .2, .89, .64], ['brass', x - .02, .86, .29, x + .02, 1.06, .35], ['brass', x - .02, 1.04, .29, x + .02, 1.07, .45]])], { pz: .5 });
-  prop(L, f, [['mirror', s0 + .06, 1.15, .255, s1 - .06, 1.9, .275]], { col: false, blob: false, pz: .5 });
   for (const [x, z] of [[3.2, 1.8], [3.2, 4.2], [3.2, 6.5], [1.65, 1.7], [1.65, 4.1], [1.65, 6.45]]) { disc(L + 1, x, z, c, .13); lamp(x, c - .15, z, .9, 7); }
 }
 
@@ -311,7 +310,7 @@ function ground() {
   const hall = { dh: 1.15, dp: 'dado' };
   P('z', [.25, 7.55], [BX, BX + .123], [], { n: 'tileW', dn: 'tileW', ...hall }); P('z', [7.55, 14.75], [4.126, 4.249], [], { dn: 'plaster', ...hall });
   P('x', [.25, 4.249], [7.43, 7.55], [{ a: 2.93, b: 3.93, y1: 2.15 }], { n: 'tileW' }); P('x', [4.249, BX], [7.43, 7.55], [], { n: 'tileW', dn: 'tileW', ...hall });
-  bathroom(L, 0, c, 5, 1.35);
+  bathroom(L, 0, c, { stalls: [[.25, 1.15, .3, 1.1], [1.27, 2.17, 1.32, 2.12], [2.29, 3.354, 2.36, 3.16], [3.474, 4.371, 3.55, 4.35], [4.491, 5.395, 4.51, 5.31]], clean: [5.6, 6.5], seats: [1.35, 5.91, 6], sinks: ['s', 1.02, 2.84] });
   P('x', [1.57, 2.118], [10.31, 10.43], []);
   P('z', [10.43, 14.75], [1.995, 2.118], []);
   // floors
@@ -429,10 +428,10 @@ function upper(k) {
   blind(L, y, h);
   P('x', [0, 4.249], [11.627, 11.753], [], { p: 'stone' }); P('z', [11.753, 14.75], [4.126, 4.249], [], { n: 'stone' });
   P('z', [.25, 7.55], [BX, BX + .123], [{ a: .95, b: 1.95, y1: 2.15 }], { n: 'tileW' }); P('x', [.25, BX], [7.43, 7.55], [], { n: 'tileW' });
-  bathroom(L, y, h, 7, 2.15); leaf(L, BX - .006, 1.92, 'w', .95, y, 2.1, 'doorP');
+  bathroom(L, y, h, { stalls: [0, 1, 2, 3, 4].map(i => { const a = .25 + i * 1.46; return [a, a + 1.34, a + .22, a + 1.12]; }), seats: [3.66, 7.43, 5], sinks: ['e', 2.1, 3.56] }); leaf(L, BX - .006, 1.92, 'w', .95, y, 2.1, 'doorP');
   box(L, 'tileF', .972, y, .25, BX, y + .012, 7.43, { occ: false });
-  // a full wall on the line of the two pillars by the stairs, with one closed double door in the middle
-  P('z', [.25, 14.75], [8.124, 8.374], [{ a: 6.7, b: 8.3, y1: 2.25 }]); swing(L, y, 8.249, 6.7, 8.3, 2.25, 2, 1, 'door');
+  // a full wall on the line of the two pillars by the stairs, with one open doorway in the middle
+  P('z', [.25, 14.75], [8.124, 8.374], [{ a: 6.7, b: 8.3, y1: 2.25 }]);
   for (const s of [-1, 1]) archTrim(L, 'woodD', mapper('z'), direr('z'), 7.5, y, y + 2.25, .8, 0, s < 0 ? 8.124 : 8.374, s, .1, .03);
   pillars(L, y, h, M.cols.filter(q => q[0] > 9));
   for (const x of [6.25, 10.856, 16.067, 20.7]) for (const z of [2.75, 7.98, 12.72]) { disc(L + 1, x, z, y + h, .22); lamp(x, y + h - .15, z, 1.55, 10); }
@@ -455,11 +454,16 @@ function roof() {
   band(k, y); b(-.02, y + .86, 14.8, 23.05, y + .98, 15.06); b(22.8, y + .86, 0, 23.06, y + .98, 14.8);
   const crest = (x, z, ns) => { for (const [w, h0, h1] of [[.3, .98, 1.2], [.19, 1.2, 1.4], [.08, 1.4, 1.58]]) ns ? b(22.87, y + h0, z - w, 22.98, y + h1, z + w, 'trim') : b(x - w, y + h0, 14.87, x + w, y + h1, 14.98, 'trim'); };
   for (let i = 0; i < 31; i++) crest(.36 + i * .74, 0, 0); for (let i = 0; i < 19; i++) crest(0, .5 + i * .76, 1);
-  // stair head on the roof, door where the stair door is on every floor
-  const Y = [y, y + 2.55], W = (ax, a, cc, ops = [], x = {}) => wall(k, Object.assign({ ax, a, c: cc, y: Y, n: 'plaster', p: 'stone', ops }, x));
-  W('z', [7.43, 11.753], [0, .25], [], { n: 'stone', p: 'plaster' }); W('x', [.25, 4.249], [7.43, 7.55], [], { n: 'stone', p: 'plaster' }); W('x', [.25, 4.249], [11.627, 11.753]);
-  W('z', [7.55, 11.627], [4.126, 4.249], [{ a: 10.6, b: 11.6, y1: 2.15, in: -1 }]); leaf(k, 4.25, 11.58, 'e', .95, y);
-  box(k, ['trim', 'trim', 'ceil', 'roof', 'trim', 'trim'], -.05, y + 2.55, 7.36, 4.33, y + 2.75, 11.82); lamp(2.1, y + 2.3, 10.9, .6, 6); disc(k, 2.1, 10.9, y + 2.55, .13);
+  // stair head, then a covered link: north door to the 4 x 5 m store, east door out to the roof
+  const Y = [y, y + 2.55], W = (ax, a, cc, ops = [], x = {}) => wall(k, Object.assign({ ax, a, c: cc, y: Y, n: 'plaster', p: 'stone', ops }, x)), inn = { p: 'plaster' }, out = { n: 'stone', p: 'plaster' };
+  W('z', [7.43, 11.753], [0, .25], [], out); W('x', [.25, 4.126], [7.43, 7.55], [], out); W('x', [.25, 5.873], [11.627, 11.753]);
+  W('z', [5.31, 7.55], [4.126, 4.249], [], out); W('z', [7.55, 11.627], [4.126, 4.249], [{ a: 10.6, b: 11.6, y1: 2.15 }], inn);
+  W('x', [4.126, 8.372], [5.187, 5.31], [], out); W('z', [5.31, 10.31], [8.249, 8.372], [{ a: 6.6, b: 7.6, y0: 1.5, y1: 2.2, win: 1, in: -1, frame: 'woodD' }, { a: 8.2, b: 9.2, y0: 1.5, y1: 2.2, win: 1, in: -1, frame: 'woodD' }]);
+  W('x', [4.249, 5.75], [10.31, 10.43], [{ a: 4.5, b: 5.5, y1: 2.15 }], inn); W('x', [5.75, 8.372], [10.31, 10.43]); W('z', [10.43, 11.627], [5.75, 5.873], [{ a: 10.55, b: 11.55, y1: 2.15, in: -1 }]);
+  leaf(k, 5.874, 11.53, 'e', .95, y); leaf(k, 4.52, 10.31, 'n', .95, y, 2.1, 'doorP');
+  for (const q of [[-.05, 7.36, 4.33, 11.82], [4.05, 5.11, 8.45, 7.36], [4.33, 7.36, 8.45, 10.51], [4.33, 10.51, 5.95, 11.82]]) box(k, ['trim', 'trim', 'ceil', 'roof', 'trim', 'trim'], q[0], y + 2.55, q[1], q[2], y + 2.75, q[3]);
+  for (const q of [[4.249, 5.31, 8.249, 10.31], [4.249, 10.31, 5.873, 11.627]]) box(k, 'terrazzo', q[0], y, q[1], q[2], y + .012, q[3], { occ: false });
+  for (const [x, z, I] of [[2.1, 10.9, .6], [5, 11.03, .5], [6.25, 6.7, .8], [6.25, 9, .8]]) { lamp(x, y + 2.3, z, I, 6); disc(k, x, z, y + 2.55, .13); }
   for (const r of [[.25, 10.43, 1.57, 10.5], [1.45, 8.75, 1.57, 10.43], [1.57, 8.75, 2.808, 8.87], [2.808, 8.75, 2.928, 10.43]]) box(k, 'plaster', r[0], y, r[1], r[2], y + 1, r[3], { wall: true });
   minaret(); if (M.cfg.dome) dome(13.4, 8.2);
 }
@@ -622,7 +626,7 @@ function indoorAt(M, x, y, z) {
   const c = M.cfg; if (y < -.02) return false;
   if (y < c.h - .01) return x > .2 && x < 22.8 && z > .2 && z < 14.8 && !(x < .86 && z < 7.44);
   if (y < M.roofY - .01) return x > .2 && x < 22.8 && z > .2 && z < 14.8 && !(x < 4.12 && z > 11.7) && !(x < .86 && z < 7.44);
-  return y < M.roofY + 2.56 && x > .2 && x < 4.2 && z > 7.5 && z < 11.68;
+  return y < M.roofY + 2.56 && (x > .2 && x < 4.2 && z > 7.5 && z < 11.68 || x > 4.1 && x < 8.3 && z > 5.25 && z < 10.4 || x > 4.1 && x < 5.8 && z > 10.3 && z < 11.68);
 }
 function lighter(M) {
   const { trace, hit } = tracer(M), [sx, sy, sz] = SUN.toArray(), sets = new Map(), PI = Math.PI;
@@ -836,7 +840,7 @@ function mood() {
 function setCut(k) { cut = k; for (const L in groups) { const q = isNaN(+L) ? null : +L; groups[L].visible = q === null ? L === 'x' || (cut === null && (L === 'm' || cfg.near)) : cut === null || q <= cut; } R.shadowMap.needsUpdate = true; dirty = 3; }
 
 // ---------- Rooms, named as on the drawings ----------
-const G = [['مساحة التنظيف خلف الحمامات', .25, 5.46, 2.38, 7.49], ['مساحة التنظيف خلف الحمامات', .25, .25, .91, 5.46], ['الميضة والحمامات', .91, .25, 4.91, 7.49], ['مدخل الميضة', 2.06, 7.49, 4.19, 15], ['مدخل السلم', 0, 7.49, 2.06, 15], ['قاعة الصلاة', 4.19, .25, 22.75, 14.75]],
+const G = [['مساحة التنظيف خلف الحمامات', .25, .25, .91, 7.49], ['الميضة والحمامات', .91, .25, 4.91, 7.49], ['مدخل الميضة', 2.06, 7.49, 4.19, 15], ['مدخل السلم', 0, 7.49, 2.06, 15], ['قاعة الصلاة', 4.19, .25, 22.75, 14.75]],
   F = [['الميضة والحمامات', .25, .25, 4.91, 7.49], ['السلم', .25, 7.49, 4.19, 11.69], ['الردهة', 4.19, .2, 8.25, 14.8], ['القاعة الداخلية', 8.25, .2, 22.8, 14.8]];
 const ORD = ['الأرضي', 'الأول', 'الثاني', 'الثالث'], ord = k => ORD[k] && k < model.top ? 'الدور ' + ORD[k] : 'السطح';
 const lvlOf = y => { let k = 0; while (k < model.top && y > baseY(k + 1, cfg) - .9) k++; return k; };
@@ -847,7 +851,7 @@ function roomAt(x, y, z) {
     if (q[1] > -2.2 && q[0] > .2 && q[0] < 4.1 && x < 22.8 && z < 14.8) return 'المحراب والمنبر';
     return find(G) || (z > 15 && x < 25.4 ? 'الشارع الرئيسي' : 'الشارع الفرعي');
   }
-  if (k === model.top) return 'السطح'; const n = find(F); return n ? n + '، ' + ord(k) : ord(k);
+  if (k === model.top) return x < 4.19 && z > 7.49 && z < 11.69 ? 'السلم، السطح' : x > 4.19 && x < 8.31 && z > 5.25 && z < 10.37 ? 'مخزن السطح' : x > 4.19 && x < 5.81 && z > 10.37 && z < 11.69 ? 'مدخل المخزن والسطح' : 'السطح'; const n = find(F); return n ? n + '، ' + ord(k) : ord(k);
 }
 
 // ---------- Walking ----------
@@ -897,15 +901,16 @@ function tourStops() {
     { at: [6.7, 18.4], look: [5.3, 1.7, 15], t: 'المدخل الرئيسي. اسم المسجد مكتوب على جانبي الباب، وكذلك على جانبي مدخل الشارع الفرعي.', via: [[9, 21]] },
     { at: [10.9, 9.2], look: [21.2, 1.9, 13.2], t: 'قاعة الصلاة مقاسها ١٨٫٥٠ × ١٤٫٥٠ متراً في أوسع أجزائها، وفيها ستة أعمدة دائرية قطر كل منها ٦٠ سم. صفوف السجاد موازية لجدار القبلة، لذلك تبدو مائلة.', via: [[5.22, 17.5], [5.22, 13.6], [6.6, 11.8]] },
     { at: [19.15, 11.15], look: [21.25, 2.2, 13.25], t: 'المحراب، وعن يمينه المنبر، وعن يساره باب الصعود إلى المنبر، وارتفاع كل منها ٣ أمتار. وفوقها الآية ١٠٣ من سورة النساء.', via: [[16, 9.4]] },
-    { at: [3.25, 6.9], look: [3.6, .8, 1], t: 'الميضة والحمامات: مقاعد الوضوء على طول الجدار، وثلاثة أحواض في آخره، وخمسة حمامات. والباب الذي على اليسار يؤدي إلى مساحة التنظيف الممتدة خلفها كلها.', via: [[16, 8.4], [7, 9], [5.22, 13.6], [5.22, 16.2], [3.12, 16.2], [3.12, 13], [3.43, 10.4], [3.43, 7.7]] },
-    { at: [5.5, 9.4], lv: 1, look: [8.2, 1.3, 7.5], t: 'بعد صعود السلم إلى الدور الأول تدخل ردهة يفصلها جدار كامل عن القاعة، فلا ترى القاعة ولا تدخلها إلا بعد فتح الباب.', via: [[3.43, 7.7], [3.43, 10.4], [3.12, 13], [3.12, 16.2], [1.12, 16.2], [1.12, 13], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.6, 11.1], [5, 11.1]] },
+    { at: [3.3, 3.7], look: [2.15, .9, 7.2], t: 'الميضة والحمامات: ستة مقاعد للوضوء وخمسة حمامات، والأحواض الثلاثة على جدار المدخل، وبجانبها باب مساحة التنظيف الممتدة خلف الحمامات.', via: [[16, 8.4], [7, 9], [5.22, 13.6], [5.22, 16.2], [3.12, 16.2], [3.12, 13], [3.43, 10.4], [3.43, 7.7]] },
+    { at: [5.5, 9.4], lv: 1, look: [8.2, 1.3, 7.5], t: 'بعد صعود السلم إلى الدور الأول تدخل ردهة يفصلها جدار عن القاعة، وفي وسطه مدخل مفتوح يؤدي إليها.', via: [[3.43, 7.7], [3.43, 10.4], [3.12, 13], [3.12, 16.2], [1.12, 16.2], [1.12, 13], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.6, 11.1], [5, 11.1]] },
     { at: [21, 3.2], lv: 1, look: [9, 1.3, 9.5], t: 'القاعة الداخلية مقاسها نحو ١٤٫٤٠ × ١٤٫٥٠ متراً، وليس فيها إلا أربعة أعمدة.', via: [[6.6, 7.5], [9.8, 7.5], [19, 7.6]] },
-    { at: [17.4, 12.4], lv: 'roof', look: [2, 0, 13.4], t: 'السطح، والمئذنة في الركن الجنوبي الغربي. لا يوجد مخطط للسطح، لذلك هذا الجزء مقترح.', via: 'up' }];
+    { at: [5.6, 9.5], lv: 'roof', look: [7.6, .9, 5.6], t: 'مخزن السطح مقاسه ٤ × ٥ أمتار، تدخله من غرفة السلم مباشرة دون الخروج إلى السطح.', via: 'up' },
+    { at: [17.4, 12.4], lv: 'roof', look: [2, 5.5, 13.4], t: 'السطح، والمئذنة في الركن الجنوبي الغربي. لا يوجد مخطط للسطح، لذلك هذا الجزء مقترح.', via: [[5, 9.8], [5, 11.05], [6.8, 11.05], [8.5, 12.8]] }];
   return S;
 }
 function tourPath(i) {
   const S = tour.S, s = S[i]; if (s.via !== 'up') return [...s.via, s.at];
-  const p = [[19, 7.6], [9.8, 7.5], [6.6, 7.5], [5, 11.1], [3.6, 11.1]]; for (let k = 1; k <= model.N; k++) p.push([.85, 11.1], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.5, 11.1]); p.push([5, 11.1], [8.5, 12.8], s.at); return p;
+  const p = [[19, 7.6], [9.8, 7.5], [6.6, 7.5], [5, 11.1], [3.6, 11.1]]; for (let k = 1; k <= model.N; k++) p.push([.85, 11.1], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.5, 11.1]); p.push([5, 11.05], [5, 9.8], s.at); return p;
 }
 function tourGo(i, jump) {
   const s = tour.S[i]; tour.i = i; tour.hold = 0; tour.path = tourPath(i); $('#cap').textContent = s.t; $('#prev').disabled = i === 0; $('#next').textContent = i === tour.S.length - 1 ? 'إنهاء' : 'التالي';
@@ -917,7 +922,7 @@ function tourTick(dt) {
   if (tour.path.length) {
     const q = tour.path[0], dx = q[0] - me.x, dz = q[1] - me.z, d = Math.hypot(dx, dz), v = 2.3 * dt; if (d < .12 || d < v) { tour.path.shift(); tour.stuck = 0; } else { const x = me.x, z = me.z; step(dx / d * v, dz / d * v, dt); me.bob += v * 4.6; if (Math.hypot(me.x - x, me.z - z) < v * .2) { tour.stuck = (tour.stuck || 0) + dt; if (tour.stuck > 1.2) { tour.fail = (tour.fail || []).concat([[tour.i, q, me.x, me.y, me.z]]); tourGo(tour.i, true); } } else tour.stuck = 0; }
     let ax = q[0], az = q[1]; if (d < 1 && tour.path[1]) { ax = tour.path[1][0]; az = tour.path[1][1]; } ty = Math.hypot(ax - me.x, az - me.z) > .3 ? face(me.x, me.z, ax, az) : me.yaw;
-  } else { const ly = s.lv === 'roof' ? model.roofY + 5.5 : s.lv ? cfg.h + s.look[1] : s.look[1]; ty = face(me.x, me.z, s.look[0], s.look[2]); tp = Math.atan2(ly - me.y - EYE, Math.hypot(s.look[0] - me.x, s.look[2] - me.z)); step(0, 0, dt); tour.hold += dt; if (tour.hold > 7 && tour.i < tour.S.length - 1 && !tour.held) tourGo(tour.i + 1); }
+  } else { const ly = s.lv === 'roof' ? model.roofY + s.look[1] : s.lv ? cfg.h + s.look[1] : s.look[1]; ty = face(me.x, me.z, s.look[0], s.look[2]); tp = Math.atan2(ly - me.y - EYE, Math.hypot(s.look[0] - me.x, s.look[2] - me.z)); step(0, 0, dt); tour.hold += dt; if (tour.hold > 7 && tour.i < tour.S.length - 1 && !tour.held) tourGo(tour.i + 1); }
   const k = 1 - Math.exp(-dt * 2.6); me.yaw += near(me.yaw, ty) * k; me.pitch += (tp - me.pitch) * k;
 }
 
