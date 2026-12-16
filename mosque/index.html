@@ -22,7 +22,7 @@
 :root{color-scheme:light;--ink:#0e3a3f;--paper:#fff;--soft:#e3efed;--hot:#c8643c;--line:#c9dad7;--sky:#a9cbe0;--h:56px;--bar:calc(var(--h) + env(safe-area-inset-top,0px));--l:max(16px,env(safe-area-inset-left,0px));--r:max(16px,env(safe-area-inset-right,0px));--b:calc(16px + env(safe-area-inset-bottom,0px))}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--sky);color:var(--ink);font:15px/1.4 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;background:var(--sky);color:var(--ink);font:15px/1.4 Alexandria,"Segoe UI",Tahoma,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:none}
 button{font:inherit;font-weight:500;color:inherit;background:none;border:0;min-height:44px;padding:0 16px;cursor:pointer;border-radius:8px;touch-action:manipulation}
 button:disabled{opacity:.45;cursor:default}
 :focus-visible{outline:3px solid var(--hot);outline-offset:2px}
@@ -48,7 +48,7 @@ header button:hover,header button[aria-expanded=true]{background:#1a5057}
 #light{position:fixed;top:var(--bar);left:0;right:0;height:4px;background:rgba(255,255,255,.5)}#light i{display:block;height:100%;width:0;background:var(--hot)}
 .card{position:fixed;background:var(--paper);border-radius:12px;box-shadow:0 6px 24px rgba(10,35,40,.24)}
 #place{top:calc(var(--bar) + 16px);right:var(--r);padding:10px 16px;display:flex;gap:12px;align-items:baseline;font-weight:700;max-width:calc(100vw - 290px);flex-wrap:wrap}
-[data-mode=over] #place,body:not([data-mode=over]) #cutcard,body:not([data-mode=tour]) #tour,body:not([data-mode=walk]) #joy,body:not(.touch) #joy,body:not(.mapped) #plan,body:not(.opts) #opts,body:not([data-mode=over]) #enter{display:none}
+[data-mode=over] #place,body:not([data-mode=over]) #cutcard,body:not([data-mode=tour]) #tour,body:not([data-mode=walk]) #joy,body:not(.touch) #joy,body:not(.mapped) #plan,body:not(.opts) #opts,body:not([data-mode=over]) #zoom,body:not(.touch) #zoom,body:not([data-mode=over]) #enter{display:none}
 #plan{top:calc(var(--bar) + 16px);left:var(--l);width:252px;padding:8px}
 #map{display:block;width:236px;height:170px;cursor:pointer;border-radius:6px}
 #plan p{margin:0 4px;font-size:13px;flex:1}.row{display:flex;align-items:center;gap:6px;margin-top:4px}#mapmax,#mapmin{background:var(--ink);color:#fff;display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;font-size:14px;flex:none}#mapmax:hover,#mapmin:hover{background:#1a5057}
@@ -67,6 +67,7 @@ header button:hover,header button[aria-expanded=true]{background:#1a5057}
 #hint{padding:10px 16px;max-width:560px;text-align:center}
 #tour{padding:14px 18px;width:min(620px,100%);display:flex;gap:16px;align-items:center}#tour p{margin:0;flex:1}#tour button{background:var(--soft);white-space:nowrap}#tour #next{background:var(--ink);color:#fff}#tour div{display:flex;gap:6px;flex:none}
 #joy{position:fixed;left:calc(var(--l) + 8px);bottom:calc(var(--b) + 76px);width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;touch-action:none;display:grid;place-items:center}#joy i{width:52px;height:52px;border-radius:50%;background:var(--ink)}
+#zoom{left:var(--l);bottom:calc(var(--b) + 136px);padding:4px;display:grid;gap:2px}#zoom button{width:46px;min-height:46px;padding:0;font-size:24px;display:grid;place-items:center;touch-action:none}#zoom button:active{background:var(--soft)}
 #opts{left:var(--l);top:calc(var(--bar) + 16px);width:min(320px,calc(100vw - 32px));max-height:calc(100% - var(--bar) - 32px);overflow:auto;touch-action:pan-y;padding:16px 18px;z-index:3}
 fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;padding:0 0 6px}
 .pick{display:flex;gap:6px}.pick label{flex:1;position:relative}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.pick span{display:grid;place-items:center;min-height:44px;border-radius:8px;background:var(--soft);font-weight:500}.pick input:checked+span{background:var(--ink);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
@@ -74,10 +75,10 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;padding:0 0 6
 #opts p{margin:8px 0 0;font-size:13px}
 @media(max-width:760px){h1 small{display:none}#tour{flex-direction:column;align-items:stretch;gap:10px}#tour div button{flex:1}}
 @media(max-width:639px){header button{padding:0 11px}h1{font-size:15px}h1 span{white-space:normal;font-size:16px;line-height:1.15;max-width:8.6em}#place{max-width:calc(100vw - 32px)}.mapped #place,.mapped #cutcard{display:none}#plan{left:16px;right:16px;width:auto}#map{width:100%;height:auto;aspect-ratio:27/19.4}[data-mode=tour] #joy{display:none}body.touch[data-mode=walk] #hint{margin-bottom:140px}#cutcard{width:auto;left:16px;right:16px;padding:6px}#cuts{display:flex}#cuts button{flex:1;text-align:center;padding:0 6px;font-size:14px}}
-@media(max-width:639px){.mapped #hint{display:none}}
+@media(max-width:639px){.mapped #hint,.mapped #zoom{display:none}[data-mode=over] #hint{position:fixed;top:calc(var(--bar) + 82px);left:16px;right:16px}}
 @media(max-width:980px),(max-height:560px){.fb{grid-template-columns:minmax(0,1fr);position:relative}#notes{display:none;position:absolute;inset:0;background:var(--paper);font-size:15px;padding:4px 6px}.tall #notes{display:block}#nb{display:block}#nb[aria-pressed=true]{background:var(--ink);color:#fff}#more{display:none}.zb button{padding:0 11px;font-size:14px}.ft{gap:6px}}
 @media(max-width:700px){#ftabs{flex:1 1 100%}.zb{flex:1}#mapmin{margin-inline-start:auto;padding:0 10px}#zfit{font-size:0;padding:0 10px}#zfit::after{content:"الكل";font-size:14px}}
-@media(max-height:560px){#ftabs{flex:1 1 200px}#full{top:calc(var(--bar) + 4px);bottom:4px;padding:5px;gap:5px}.ft button{min-height:38px}:root{--h:46px;--b:calc(10px + env(safe-area-inset-bottom,0px))}header button{min-height:46px}h1 span{font-size:22px}#place,#plan,#cutcard,#opts{top:calc(var(--bar) + 10px)}#plan{right:auto;left:var(--l);width:216px}#map{width:200px;height:auto;aspect-ratio:27/19.4}#plan p{display:none}#mapmax{flex:1;justify-content:center}#cutcard{left:auto;width:178px;max-height:calc(100% - var(--bar) - 84px);overflow:auto;touch-action:pan-y}#cuts{display:grid}#cuts button{text-align:start;padding:0 14px;white-space:nowrap}#foot{flex-flow:row wrap;justify-content:center}#foot>#tour{margin:0 auto}#foot #hint{position:fixed;top:calc(var(--bar) + 10px);left:var(--l);max-width:min(460px,60vw);padding:8px 14px;font-size:14px}#tour{flex-direction:row;align-items:center;padding:10px 14px;font-size:14px}#tour div button{flex:none}#enter,#act{min-height:46px;font-size:15px;padding:0 16px}body.touch #act{align-self:center}#modes{padding:4px;min-width:300px}#modes button{min-height:40px}#joy{bottom:var(--b);width:112px;height:112px}body.touch[data-mode=walk] #hint{margin-bottom:0}.mapped #foot{padding-left:calc(var(--l) + 226px)}.mapped #joy{display:none}.mapped #hint{display:none}.mapped #place,.mapped #cutcard{display:flex}body.mapped[data-mode=over] #place,body.mapped:not([data-mode=over]) #cutcard{display:none}}
+@media(max-height:560px){#ftabs{flex:1 1 200px}#full{top:calc(var(--bar) + 4px);bottom:4px;padding:5px;gap:5px}.ft button{min-height:38px}:root{--h:46px;--b:calc(10px + env(safe-area-inset-bottom,0px))}header button{min-height:46px}h1 span{font-size:22px}#place,#plan,#cutcard,#opts{top:calc(var(--bar) + 10px)}#plan{right:auto;left:var(--l);width:216px}#map{width:200px;height:auto;aspect-ratio:27/19.4}#plan p{display:none}#mapmax{flex:1;justify-content:center}#cutcard{left:auto;width:178px;max-height:calc(100% - var(--bar) - 84px);overflow:auto;touch-action:pan-y}#cuts{display:grid}#cuts button{text-align:start;padding:0 14px;white-space:nowrap}#foot{flex-flow:row wrap;justify-content:center}#foot>#tour{margin:0 auto}#foot #hint{position:fixed;top:calc(var(--bar) + 10px);left:var(--l);max-width:min(460px,60vw);padding:8px 14px;font-size:14px}#tour{flex-direction:row;align-items:center;padding:10px 14px;font-size:14px}#tour div button{flex:none}#enter,#act{min-height:46px;font-size:15px;padding:0 16px}body.touch #act{align-self:center}#modes{padding:4px;min-width:300px}#modes button{min-height:40px}#joy{bottom:var(--b);width:112px;height:112px}#zoom{bottom:var(--b)}.mapped #zoom{display:none}body.touch[data-mode=walk] #hint{margin-bottom:0}.mapped #foot{padding-left:calc(var(--l) + 226px)}.mapped #joy{display:none}.mapped #hint{display:none}.mapped #place,.mapped #cutcard{display:flex}body.mapped[data-mode=over] #place,body.mapped:not([data-mode=over]) #cutcard{display:none}}
 </style>
 <div id="load">جارٍ بناء المسجد من المخططات</div>
 <div id="light" hidden role="progressbar" aria-label="جارٍ حساب الإضاءة"><i></i></div>
@@ -95,6 +96,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;padding:0 0 6
   <label class="tick"><input type="checkbox" id="near" checked>المباني المجاورة</label>
   <p>لا تحدد المخططات السطح ولا القبة ولا الواجهات، لذلك هذه الأجزاء مقترحة.</p>
 </form>
+<div id="zoom" class="card" role="group" aria-label="التحكم في المشهد"><button id="nearer" aria-label="تقريب">+</button><button id="farther" aria-label="إبعاد">−</button><button id="whole" aria-label="المبنى كاملاً"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M3 7V3h4M13 3h4v4M17 13v4h-4M7 17H3v-4M7 8h6v5H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 <div id="joy" aria-hidden="true"><i></i></div>
 <div id="foot">
   <div id="hint" class="card" hidden></div>
@@ -442,7 +444,9 @@ function upper(k) {
   P('x', [.25, 4.249], [11.627, 11.753], []); P('z', [11.753, 14.75], [4.126, 4.249], [{ a: 12.75, b: 13.75, y1: 2.15 }]);
   disc(L + 1, 2.2, 13.25, y + h, .16); lamp(2.2, y + h - .15, 13.25, .9, 7);
   P('z', [.25, 7.55], [BX, BX + .123], [{ a: .95, b: 1.95, y1: 2.15 }], { n: 'tileW' }); P('x', [.25, BX], [7.43, 7.55], [], { n: 'tileW' });
-  bathroom(L, y, h, { stalls: [0, 1, 2, 3, 4].map(i => { const a = .25 + i * 1.46; return [a, a + 1.34, a + .22, a + 1.12]; }), seats: [3.66, 7.43, 5], sinks: ['e', 2.1, 3.56] }); leaf(L, BX - .006, 1.92, 'w', .95, y, 2.1, 'doorP');
+  bathroom(L, y, h, { stalls: [0, 1, 2, 3, 4].map(i => { const a = .25 + i * 1.46; return [a, a + 1.34, a + .22, a + 1.12]; }), seats: [3.66, 7.43, 5], sinks: ['e', 2.1, 3.56] }); 
+  // both doors face the lobby and open inward, hung on the right hand side as you go in
+  const hung = (x0, x1, a, b) => { for (const x of [x0, x1]) archTrim(L, 'woodD', mapper('z'), direr('z'), (a + b) / 2, y, y + 2.15, (b - a) / 2, 0, x, x === x0 ? -1 : 1, .07, .02); swing(L, y, (x0 + x1) / 2, a, b, 2.15, 1, -1, 'doorP'); }; hung(BX, BX + .123, .95, 1.95); hung(4.126, 4.249, 12.75, 13.75);
   box(L, 'tileF', .972, y, .25, BX, y + .012, 7.43, { occ: false });
   // a full wall 2 m from the bathroom, between the stairs side and the inner hall, with one open doorway in the middle
   const px = PX(BX); P('z', [.25, 14.75], [px, px + .25], [{ a: 6.7, b: 8.3, y1: 2.25 }]);
@@ -944,7 +948,76 @@ const place = (x, y, z, yaw, pitch = 0) => { Object.assign(me, { x, y: y + .02, 
 
 // ---------- Overview ----------
 const orb = { t: new T3.Vector3(10.6, 8.3, 9), r: 44, th: .62, ph: 1.4 }, orb0 = { t: orb.t.clone(), r: 44, th: .62, ph: 1.4 };
-const orbCam = () => { const s = Math.sin(orb.ph), p = new T3.Vector3(orb.t.x + Math.sin(orb.th) * s * orb.r, orb.t.y + Math.cos(orb.ph) * orb.r, orb.t.z + Math.cos(orb.th) * s * orb.r), m = new T3.Matrix4().lookAt(p, orb.t, new T3.Vector3(0, 1, 0)); return { p, q: new T3.Quaternion().setFromRotationMatrix(m) }; };
+const eye = { t: orb.t.clone(), r: orb.r, th: orb.th, ph: orb.ph };   // orb is where the view is heading, eye is what is drawn
+// ---------- Overview: what the fingers take hold of stays under the fingers ----------
+const spin = [0, 0], axis = ['x', 'y', 'z'], sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
+let grip = null, hold = 0, rate = 6, trail = [], tapAt = [0, 0, 0], homes = null;
+const same = (a, b) => { a.t.copy(b.t); a.r = b.r; a.th = b.th; a.ph = b.ph; }, lens = () => Math.tan((cam.aspect < 1 ? 62 : 44) * Math.PI / 360);
+// direction through a point of the picture (-1..1), one metre deep
+const ray = (o, nx = 0, ny = 0) => { const s = Math.sin(o.ph), c = Math.cos(o.ph), S = Math.sin(o.th), C = Math.cos(o.th), b = ny * lens(), a = nx * lens() * cam.aspect; return new T3.Vector3(C * a - c * S * b - S * s, s * b - c, -S * a - c * C * b - C * s); };
+const from = o => o.t.clone().addScaledVector(ray(o), -o.r);
+// the mosque, stair head and minaret as plain boxes, then the neighbours
+function solids() {
+  const S = model.spiral, y = cut === null ? model.roofY : baseY(cut, cfg), own = [[0, -1, 0, 23, y, 15]]; if (cut !== null) return { own, near: [] };
+  own.push([S.cx - 1.4, y, S.cz - 1.4, S.cx + 1.4, model.minTop - 1.2, S.cz + 1.4], [0, y, 5.2, 8.4, y + 2.55, 11.75]); if (cfg.dome) own.push([10.5, y, 5.3, 16.3, y + 4.9, 11.1]);
+  if (!homes) homes = model.rec.filter(r => r.L === 'n' && r.x1 - r.x0 > 5 && r.z1 - r.z0 > 5).map(r => [r.x0, r.y0, r.z0, r.x1, r.y1 + .7, r.z1]); return { own, near: cfg.near ? homes : [] };
+}
+function through(p, d, b) { let a = -1e9, z = 1e9; for (let i = 0; i < 3; i++) { const q = p[axis[i]], v = d[axis[i]]; if (Math.abs(v) < 1e-9) { if (q < b[i] || q > b[i + 3]) return null; continue; } const m = (b[i] - q) / v, n = (b[i + 3] - q) / v; a = Math.max(a, Math.min(m, n)); z = Math.min(z, Math.max(m, n)); } return z > a && z > 0 ? [a, z] : null; }
+const within = (p, b, m) => p.x > b[0] - m && p.x < b[3] + m && p.y < b[4] + m && p.y > b[1] - m && p.z > b[2] - m && p.z < b[5] + m;
+function depth(p, d) { let s = d.y < -1e-3 ? -(p.y + .15) / d.y : 1e9; const { own, near } = solids(); for (const b of [...own, ...near]) { const h = through(p, d, b); if (h && h[0] > .01) s = Math.min(s, h[0]); } return s > 160 ? 0 : s; }
+// where the camera may really go: above the ground, outside the walls, and over the neighbours' roofs rather than behind them
+function clear(o) {
+  const q = { t: o.t, r: o.r, th: o.th, ph: o.ph }, { own, near } = solids(), low = cut === null ? .9 : baseY(cut, cfg) + 1.6, t = o.t, on = t.x > -.6 && t.x < 23.6 && t.z > -.6; let p;
+  for (; q.ph > .1; q.ph -= .025) { p = from(q); if (p.y < low) continue; const d = t.clone().sub(p); if (!near.some(b => { if (within(p, b, .8)) return true; const h = on && through(p, d, b); return h && h[0] < .96; })) break; }
+  p = from(q); for (const b of own) if (within(p, b, .8)) { const h = through(p, ray(q).negate(), b); if (h) { q.r += h[1] + 2.5; p = from(q); } } return q;
+}
+// limits: the further out, the closer the view is kept to the middle of the mosque
+function bound(o) {
+  const h = home(), w = sm(h * .6, h * 1.15, o.r), c = cut === null ? orb0.t : new T3.Vector3(11.5, baseY(cut, cfg) + .5, 7.5), m = 24 * (1 - w) + 3 * w, x = o.t.x - c.x, z = o.t.z - c.z, l = Math.hypot(x, z);
+  if (l > m) { o.t.x = c.x + x / l * m; o.t.z = c.z + z / l * m; } o.t.y = Math.max(cut === null ? 0 : c.y - 1, Math.min(cut === null ? model.minTop - 2 : c.y + 2, o.t.y));
+}
+// take over from whatever the picture shows this instant, turning about what is in the middle of it
+function grab() {
+  const f = cam.getWorldDirection(new T3.Vector3()), p = cam.position, s = depth(p, f), mid = cut === null ? orb0.t : new T3.Vector3(11.5, baseY(cut, cfg), 7.5), m = Math.max(3, mid.clone().sub(p).dot(f)), w = s ? sm(14, 34, s) : 1, r = (s || m) * (1 - w) + m * w;
+  orb.th = Math.atan2(-f.x, -f.z); orb.ph = Math.max(.08, Math.min(1.5, Math.acos(Math.max(-1, Math.min(1, -f.y))))); orb.r = r; orb.t.copy(p).addScaledVector(ray(orb), r); same(eye, orb); fly = null; spin[0] = spin[1] = 0; hold = 0;
+}
+const spot = (x, y) => { const b = view.getBoundingClientRect(); return [(x - b.left) / b.width * 2 - 1, 1 - (y - b.top) / b.height * 2]; };
+// bring the point that was under n0 to n1, k times as far away and turned by tw. g is the view it starts from
+function carry(g, n1, k, tw) {
+  const s = Math.max(Math.min(2.5, g.s), Math.min(g.s * k, g.s * home() * 1.4 / g.r)), q = s / g.s; orb.th = g.th + tw; orb.ph = g.ph; orb.r = g.r * q; orb.t.copy(g.A).addScaledVector(ray(orb, ...n1), -s).addScaledVector(ray(orb), orb.r); bound(orb); dirty = 2;
+}
+const hang = (o, n) => { const p = from(o), d = ray(o, ...n), s = depth(p, d) || o.r; return { A: p.addScaledVector(d, s), s, th: o.th, ph: o.ph, r: o.r }; };
+const zoomAt = (n, k) => carry(hang(orb, n), n, k, 0);
+function regrip(wait) {
+  const P = [...ptr.values()]; grip = null; trail = []; if (mode !== 'over' || !P.length) return; grab(); const [a, b] = P;
+  if (b) { const n = spot((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); grip = { two: 1, ...hang(orb, n), d: Math.hypot(a[0] - b[0], a[1] - b[1]), a: Math.atan2(b[1] - a[1], b[0] - a[0]), tw: 0 }; }
+  else grip = a[2] === 2 || a[3] ? { pan: 1, ...hang(orb, spot(a[0], a[1])) } : { x: a[0], y: a[1], th: orb.th, ph: orb.ph, wait: wait || (touch ? 6 : 2) };
+}
+function drag() {
+  const g = grip, [a, b] = [...ptr.values()]; if (!g) return; rate = 34;
+  if (g.two && b) {
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]); let t = Math.atan2(b[1] - a[1], b[0] - a[0]) - g.a; t = Math.atan2(Math.sin(t), Math.cos(t));
+    if (!g.z && Math.abs(Math.log(d / g.d)) > .04) { g.z = 1; g.d = d; } if (!g.w && Math.abs(t) > .17) { g.w = 1; g.a += t; t = 0; }             // ignore the small twist and squeeze of an ordinary drag
+    carry(g, spot((a[0] + b[0]) / 2, (a[1] + b[1]) / 2), g.z ? g.d / Math.max(20, d) : 1, g.w ? t : 0); return;
+  }
+  if (g.pan) { carry(g, spot(a[0], a[1]), 1, 0); return; }
+  let dx = a[0] - g.x, dy = a[1] - g.y; if (!g.on) { if (Math.hypot(dx, dy) < g.wait) return; if (g.wait > 10) { regrip(); return; } g.on = 1; g.x = a[0]; g.y = a[1]; dx = dy = 0; }
+  const u = 2.6 / Math.max(340, Math.min(view.clientWidth, view.clientHeight, 620)), flat = sm(.12, .42, Math.abs(dy) / (Math.abs(dx) + Math.abs(dy) + 1e-6));                                           // a sideways swipe turns the building without tipping it
+  orb.th = g.th - dx * u; orb.ph = Math.max(.08, Math.min(1.5, g.ph - dy * u * .72 * flat)); trail.push([performance.now(), orb.th, orb.ph]); while (trail.length > 2 && trail[trail.length - 1][0] - trail[0][0] > 90) trail.shift(); dirty = 2;
+}
+function letGo() { const a = trail[0], b = trail[trail.length - 1], now = performance.now(); if (calm || !b || now - b[0] > 60 || b[0] - a[0] < 12) return; const k = 1000 / (b[0] - a[0]); spin[0] = Math.max(-3, Math.min(3, (b[1] - a[1]) * k)); spin[1] = Math.max(-1.5, Math.min(1.5, (b[2] - a[2]) * k)); rate = 34; }
+function frameOver() {
+  if (cut === null) { orb.t.copy(orb0.t); orb.r = home(); orb.th = orb0.th; orb.ph = orb0.ph; } else { orb.t.set(innerWidth > 900 ? 10.4 : 12, baseY(cut, cfg) + .5, 8.6); orb.r = Math.max(26, cam.aspect < 1 ? 47 : 27); orb.th = .25; orb.ph = .62; }
+  orb.th += Math.round((eye.th - orb.th) / 6.28319) * 6.28319; spin[0] = spin[1] = hold = 0; rate = 6; dirty = 3;
+}
+function orbTick(dt) {
+  if (hold) { zoomAt([0, 0], Math.exp(-hold * Math.min(dt, .05) * 1.7)); rate = 16; }
+  if (spin[0] || spin[1]) { const q = Math.min(dt, .05); orb.th += spin[0] * q; orb.ph = Math.max(.08, Math.min(1.5, orb.ph + spin[1] * q)); for (const i of [0, 1]) { spin[i] *= Math.exp(-q * 5); if (Math.abs(spin[i]) < .02) spin[i] = 0; } }
+  const g = clear(orb), k = fly || calm && !grip || dt > 1 ? 1 : 1 - Math.exp(-dt * rate), d = [g.r - eye.r, g.th - eye.th, g.ph - eye.ph], far = Math.abs(d[0]) / eye.r + Math.abs(d[1]) + Math.abs(d[2]) + eye.t.distanceTo(orb.t) / eye.r;
+  if (far < 2e-4 || k === 1) { if (far > 1e-6) dirty = 2; same(eye, g); } else { eye.t.lerp(orb.t, k); eye.r += d[0] * k; eye.th += d[1] * k; eye.ph += d[2] * k; dirty = 2; }
+  return far > 2e-4 || !!grip || !!hold || !!spin[0];
+}
+const orbCam = () => { const p = from(eye), m = new T3.Matrix4().lookAt(p, eye.t, new T3.Vector3(0, 1, 0)); return { p, q: new T3.Quaternion().setFromRotationMatrix(m) }; };
 
 // ---------- Tour: walks the real route, through the real doors ----------
 let tour = null;
@@ -986,19 +1059,19 @@ let fly = null;
 const pose = dt => mode === 'over' ? orbCam() : (w => ({ p: w.p, q: new T3.Quaternion().setFromEuler(w.e) }))(walkCam(dt));
 function setMode(m) {
   if (m === mode && m !== 'tour') return; const from = { p: cam.position.clone(), q: cam.quaternion.clone(), f: cam.fov }; if (document.pointerLockElement) document.exitPointerLock();
-  mode = m; document.body.dataset.mode = m; for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', b.dataset.m === m); if (m !== 'over') setCut(null); floorsUI(); tour = null;
+  mode = m; document.body.dataset.mode = m; spin[0] = spin[1] = hold = 0; grip = null; ptr.clear(); for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', b.dataset.m === m); if (m !== 'over') setCut(null); floorsUI(); tour = null;
   if (m === 'tour') { tour = { S: tourStops() }; tourGo(0, true); } if (m === 'walk') hint(); else $('#hint').hidden = true; eyeY = null; fly = calm ? null : { ...from, t: 0 }; dirty = 3; view.focus({ preventScroll: true });
 }
 let hintT; function hint() { const h = $('#hint'); h.hidden = false; h.textContent = touch ? 'الدائرة للمشي، وادفعها إلى آخرها لتسرع. اسحب الشاشة لتنظر حولك.' : 'امشِ بالأسهم أو بالأزرار W A S D، واسحب لتنظر حولك، واضغط Shift لتسرع وE لفتح الأبواب. انقر على المشهد للتحكم بالماوس، واضغط Esc للخروج.'; clearTimeout(hintT); hintT = setTimeout(() => h.hidden = true, 9000); }
-let rim = 0, last = 0, slow = 0, frames = 0, placeName = '', expo = 1;
+let busy = false, soft = 1, sharp = 0, tb = 0, nb = 0, rim = 0, last = 0, slow = 0, frames = 0, placeName = '', expo = 1;
 function tick(dt) {
-  if (bigOn) return;
+  busy = false; if (bigOn) return;
   doorTick(dt);
   if (mode === 'walk') {
     let f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - stick[1], s = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) + stick[0]; const r = (keys.has('ArrowLeft') ? 1 : 0) - (keys.has('ArrowRight') ? 1 : 0), l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; } me.yaw += r * 1.9 * dt; if (r) dirty = 2;
     rim = Math.hypot(stick[0], stick[1]) > .93 ? rim + dt : 0; const v = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 4.6 : rim > .7 ? 3.8 : 2.2) * dt, c = Math.cos(me.yaw), q = Math.sin(me.yaw), oy = me.y; step((-q * f + c * s) * v, (-c * f - q * s) * v, dt); if (l > .05) { me.bob += v * Math.min(1, l) * 4.6; dirty = 2; } if (Math.abs(oy - me.y) > 1e-4 || eyeY !== null && Math.abs(eyeY - me.y) > 1e-3 || Math.abs(eyeH - Math.min(EYE, headroom() - .16)) > .002) dirty = 2;
   } else if (mode === 'tour') { tourTick(dt); dirty = 2; }
-  else { const a = (keys.has('ArrowLeft') ? 1 : 0) - (keys.has('ArrowRight') ? 1 : 0), b = (keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0); if (a || b) { orb.th -= a * dt; orb.ph = Math.max(.08, Math.min(1.52, orb.ph - b * dt * .7)); dirty = 2; } }
+  else { const a = (keys.has('ArrowLeft') ? 1 : 0) - (keys.has('ArrowRight') ? 1 : 0), b = (keys.has('ArrowUp') ? 1 : 0) - (keys.has('ArrowDown') ? 1 : 0); if (a || b) { orb.th -= a * dt; orb.ph = Math.max(.08, Math.min(1.5, orb.ph - b * dt * .7)); rate = 16; } busy = orbTick(dt); }
   const o = pose(dt); let fov = mode === 'over' ? (cam.aspect < 1 ? 62 : 44) : (cam.aspect < 1 ? 80 : 68);
   if (fly) { fly.t = Math.min(1, fly.t + dt / 1.1); const k = fly.t * fly.t * (3 - 2 * fly.t); cam.position.lerpVectors(fly.p, o.p, k); cam.quaternion.slerpQuaternions(fly.q, o.q, k); fov = fly.f + (fov - fly.f) * k; if (fly.t >= 1) fly = null; dirty = 2; } else { cam.position.copy(o.p); cam.quaternion.copy(o.q); }
   if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); }
@@ -1006,7 +1079,10 @@ function tick(dt) {
   const spin = !calm && fans.length && groups[1] && groups[1].visible && mode !== 'over' && me.y < 2 && inn; if (spin) { for (const f of fans) f.rotation.y += dt * 3.4; dirty = Math.max(dirty, 1); }
   if (dirty > 0) { sky.position.copy(cam.position); R.render(scene, cam); dirty--; drawMap(); const n = mode === 'over' ? '' : roomAt(me.x, me.y, me.z); if (n && n !== placeName) $('#place').textContent = placeName = n; return true; }
 }
-function loop(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); if (!window.held) { const d = tick(dt); if (d && window.lit && t - last > 0 && t - last < 400) { frames++; slow += t - last; if (frames === 50) { if (slow / 50 > 34 && pr > .8) { pr *= .82; size(); } frames = slow = 0; } } } last = t; requestAnimationFrame(loop); }
+function loop(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); if (!window.held) { const d = tick(dt); if (busy) glide(t - last); else if (soft < 1 && sharp) { sharp = 0; paint(1); } if (d && !busy && window.lit && t - last > 0 && t - last < 400) { frames++; slow += t - last; if (frames === 50) { if (slow / 50 > 34 && pr > .8) { pr *= .82; size(); } frames = slow = 0; } } } last = t; requestAnimationFrame(loop); }
+// a slow phone draws the moving overview at a lower resolution and sharpens it when the fingers stop
+const paint = k => { R.setPixelRatio(pr * k); dirty = 3; };
+function glide(ms) { if (!window.lit || !touch) return; if (!sharp) { sharp = 1; tb = nb = 0; if (soft < 1) paint(soft); } if (ms > 0 && ms < 400) { tb += ms; if (++nb === 10) { if (tb / nb > 25 && soft > .55) { soft = Math.max(.5, soft * .8); paint(soft); } tb = nb = 0; } } }
 function size() { const w = view.clientWidth || innerWidth, h = view.clientHeight || innerHeight; R.setPixelRatio(pr); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); orb.r = Math.max(orb.r, 0); dirty = 3; }
 
 // ---------- Floor plan: the small map, and the full measured plan ----------
@@ -1026,6 +1102,7 @@ function planBase(g, P, s, full) {
   if (full) { g.strokeStyle = '#4fa3b5'; g.lineWidth = Math.max(1.5, s * .05); for (const w of model.segs) if (w.L === mapL && !w.fr) for (const o of w.ops) if (o.win) { const m = (w.c[0] + w.c[1]) / 2; if (w.ax === 'x') line(o.a, m, o.b, m); else line(m, o.a, m, o.b); } }
   if (!top) for (const c of model.cols) { const q = P(...c); g.beginPath(); g.arc(q[0], q[1], .3 * s, 0, 7); g.fillStyle = INK; g.fill(); }
   for (const d of model.doors) if (onPlan(d) && d.y < y + 1) fill(HOT, d.x - (full ? .04 : .09), d.a, d.x + (full ? .04 : .09), d.b);
+  if (full) { g.strokeStyle = HOT; g.lineWidth = Math.max(1, s * .025); for (const d of model.doors) if (onPlan(d) && d.y < y + 1) for (const l of d.leaves) { const e = l.d * l.t; g.beginPath(); g.moveTo(...P(d.x, l.z)); for (let i = 0; i <= 12; i++) { const a = i / 12 * Math.PI / 2; g.lineTo(...P(d.x + e * l.w * Math.cos(a), l.z + l.d * l.w * Math.sin(a))); } g.stroke(); } }
 }
 function pin(g, x, z, r, lw, turn = 0) { g.save(); g.translate(x, z); g.rotate(-me.yaw + turn); g.beginPath(); g.moveTo(0, -r * 1.5); g.lineTo(r * .95, r); g.lineTo(0, r * .5); g.lineTo(-r * .95, r); g.closePath(); g.fillStyle = HOT; g.fill(); g.lineWidth = lw; g.strokeStyle = '#fff'; g.stroke(); g.restore(); }
 function drawMap(force) {
@@ -1066,7 +1143,7 @@ function heights() {
   const c = cfg.h - SL, S = model.spiral, M = ' م', x = (a, b) => ar(a) + ' × ' + ar(b) + M, N = n => ar(n, 0), vh = Math.min(Math.max(.3, c - 3 - .16), 3.9 * verse.h / verse.w);
   const all = [['المبنى من الخارج', x(23, 15)], ['ارتفاع السقف', ar(c) + M], ['من أرض الدور إلى أرض الذي فوقه', ar(cfg.h) + M], ['سماكة بلاطة السقف', ar(SL) + M], ['سماكة الجدران الخارجية', ar(.25) + M], ['سماكة الجدران الداخلية', ar(.12) + M], ['الأعمدة', N(4) + '، قطر ' + ar(.6) + M], ['الكمرات، العرض × العمق', x(.32, .42)], ['شبابيك الواجهات', N(8) + '، ' + x(1.3, Math.min(3.05, c - .35) - .75)], ['بداية الشباك فوق الأرض', ar(.75) + M], ['السلم', N(20) + ' درجة، عرضه ' + ar(1.2) + M], ['ارتفاع الدرجة × عمقها', x(cfg.h / 20, .28)], ['فواصل الحمامات', 'ارتفاعها ' + ar(2.25) + M], ['أبواب الحمامات', x(mapL ? .9 : .8, 2.05)], ['شبابيك الحمامات', x(.6, .6)], ['مقاعد الوضوء', N(mapL ? 5 : 6) + '، ارتفاعها ' + ar(.45) + M], ['الأحواض', N(3) + '، ارتفاعها ' + ar(.86) + M]];
   if (!mapL) return [...all, ['باب السلم من الشارع', x(1.6, 2.75)], ['باب الميضة من الشارع', x(1.79, 2.8)], ['باب المسجد الرئيسي', x(1.79, 2.95)], ['باب المسجد الجانبي', x(1.8, 2.95)], ['مدخل الميضة من الداخل', x(1, 2.15)], ['باب مساحة التنظيف', x(.9, 2.1)], ['جدار القبلة', x(4.24, c)], ['المحراب والمنبر وباب المنبر', 'ارتفاعها ' + ar(3) + M], ['منصة المنبر فوق الأرض', ar(.99) + M], ['لوحة الآية', x(vh * verse.w / verse.h, vh)]];
-  if (mapL < model.top) return [...all, ['سماكة الجدار الفاصل', ar(.25) + M], ['بعده عن جدار الحمامات', ar(2) + M], ['فتحة الجدار الفاصل', x(1.6, 2.25)], ['باب الحمامات', x(1, 2.15)], ['سور السلم', 'ارتفاعه ' + ar(1) + M]];
+  if (mapL < model.top) return [...all, ['سماكة الجدار الفاصل', ar(.25) + M], ['بعده عن جدار الحمامات', ar(2) + M], ['فتحة الجدار الفاصل', x(1.6, 2.25)], ['باب الحمامات', x(1, 2.15)], ['باب الغرفة تحت المئذنة', x(1, 2.15)], ['سور السلم', 'ارتفاعه ' + ar(1) + M]];
   return [['أرض السطح فوق أرض الدور الأرضي', ar(model.roofY) + M], ['سور السطح', 'ارتفاعه ' + ar(.95) + M], ['أعلى الشرفات فوق السطح', ar(1.58) + M], ['سماكة سور السطح', ar(.16) + M], ['سقف المخزن وغرفة السلم', ar(2.55) + M], ['المخزن من الداخل', x(4, 5)], ['شبابيك المخزن', N(2) + '، ' + x(1, .7)], ['أبواب المخزن والسطح', x(1, 2.15)], ['قاعدة المئذنة', x(2.8, 2.8)], ['باب المئذنة السفلي', x(S.hw * 2, S.dh)], ['السلم الحلزوني', N(S.n) + ' درجة، قطره ' + ar(1.93) + M], ['ارتفاع درجته', ar(S.rise) + M], ['شرفة المئذنة فوق السطح', ar(S.yb - S.y0) + M], ['باب الشرفة', x(S.hw * 2, S.dh)], ['ممشى الشرفة', 'عرضه ' + ar(S.rail - S.out) + M], ['سور الشرفة', 'ارتفاعه ' + ar(.9) + M], ['قطر الشرفة', ar(S.outer * 2) + M], ['ارتفاع المئذنة فوق السطح', ar(model.minTop - S.y0) + M], ['قمة المئذنة فوق أرض الدور الأرضي', ar(model.minTop) + M]];
 }
 
@@ -1130,7 +1207,7 @@ function floorsUI() {
 }
 for (const id of ['#tabs', '#ftabs']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mapL = +b.dataset.k; mapFollow = mode === 'over' || mapL === lvlOf(me.y); floorsUI(); if (bigOn) notesUI(); drawMap(true); });
 
-$('#cuts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k === '' ? null : +b.dataset.k; setCut(k); if (k !== null) { mapL = k; orb.ph = Math.min(orb.ph, .62); orb.t.set(innerWidth > 900 ? 10.4 : 12, baseY(k, cfg) + .5, 8.6); orb.r = Math.max(26, cam.aspect < 1 ? 47 : 27); orb.th = .25; drawMap(true); } else Object.assign(orb, { t: orb0.t.clone(), r: home(), th: orb0.th, ph: orb0.ph }); if (!calm) fly = { p: cam.position.clone(), q: cam.quaternion.clone(), f: cam.fov, t: 0 }; floorsUI(); });
+$('#cuts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k === '' ? null : +b.dataset.k; setCut(k); if (k !== null) { mapL = k; drawMap(true); } frameOver(); if (!calm) fly = { p: cam.position.clone(), q: cam.quaternion.clone(), f: cam.fov, t: 0 }; floorsUI(); });
 const home = () => cam.aspect < .8 ? 58 : cam.aspect < 1.25 ? 47 : 43;
 
 // ---------- Controls ----------
@@ -1141,37 +1218,42 @@ $('#mapb').addEventListener('click', () => { document.body.classList.toggle('map
 $('#prev').addEventListener('click', () => tour && tour.i > 0 && tourGo(tour.i - 1, true)); $('#next').addEventListener('click', () => { if (!tour) return; if (tour.i === tour.S.length - 1) setMode('over'); else if (tour.path.length) tourGo(tour.i, true); else tourGo(tour.i + 1); });
 for (const n of ['floors', 'h']) document.querySelectorAll(`input[name=${n}]`).forEach(i => i.addEventListener('change', () => { cfg[n] = n === 'h' ? +i.value + SL : +i.value; rebuild(); }));
 $('#dome').addEventListener('change', e => { cfg.dome = e.target.checked; rebuild(); }); $('#near').addEventListener('change', e => { cfg.near = e.target.checked; setCut(cut); });
-function rebuild() { const L = lvlOf(me.y); build(); orb0.t.y = 6.2 + model.N * 2.1; if (cut === null) orb.t.y = orb0.t.y; if (mode !== 'over') { if (L > 0) place(6, baseY(Math.min(L, model.top), cfg), 8.5); else place(me.x, me.y, me.z, me.yaw, me.pitch); } if (tour) setMode('over'); }
+function rebuild() { const L = lvlOf(me.y); homes = null; build(); orb0.t.y = 6.2 + model.N * 2.1; if (cut === null) orb.t.y = orb0.t.y; if (mode !== 'over') { if (L > 0) place(6, baseY(Math.min(L, model.top), cfg), 8.5); else place(me.x, me.y, me.z, me.yaw, me.pitch); } if (tour) setMode('over'); }
 $('#act').addEventListener('click', () => { useDoor(doorNear(2.3)); view.focus({ preventScroll: true }); });
 addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyM' && !e.repeat) { showBig(!bigOn); return; } if (bigOn) { if (e.code === 'Escape') showBig(false); return; } if (e.code === 'KeyE' && mode === 'walk' && !e.repeat) useDoor(doorNear(2.3)); if (/^(Key[WASD]|Arrow|Shift)/.test(e.code)) { if (e.target.tagName === 'BUTTON' || e.target === view || e.target === document.body) e.preventDefault(); keys.add(e.code); if (mode === 'tour' && !/Shift/.test(e.code)) setMode('walk'); } });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 const shutOpts = () => { document.body.classList.remove('opts'); $('#optb').setAttribute('aria-expanded', false); };
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !touch) { touch = true; document.body.classList.add('touch'); } }, true);
 for (const t of ['gesturestart', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
-const ptr = new Map(); let moved = 0, pinch = 0;
+const ptr = new Map(); let moved = 0, downAt = 0;
 const look = (dx, dy, k) => { me.yaw -= dx * k; me.pitch = Math.max(-1.45, Math.min(1.45, me.pitch - dy * k)); dirty = 2; };
-view.addEventListener('pointerdown', e => { if (document.pointerLockElement === view && mode === 'walk') useDoor(doorNear(2.3)); view.focus({ preventScroll: true }); view.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY, e.button]); moved = 0; pinch = 0; shutOpts(); if (innerWidth < 640) document.body.classList.remove('mapped'); });
+view.addEventListener('pointerdown', e => { if (document.pointerLockElement === view && mode === 'walk') useDoor(doorNear(2.3)); view.focus({ preventScroll: true }); view.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY, e.button, e.shiftKey]); if (ptr.size === 1) { moved = 0; downAt = performance.now(); } regrip(); shutOpts(); if (innerWidth < 640) document.body.classList.remove('mapped'); });
 view.addEventListener('pointermove', e => {
   if (document.pointerLockElement === view) { if (mode === 'walk') look(e.movementX, e.movementY, .0022); return; } const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; moved += Math.abs(dx) + Math.abs(dy); p[0] = e.clientX; p[1] = e.clientY;
   if (mode === 'walk') { look(dx, dy, touch ? .0052 : .0036); return; } if (mode === 'tour') { if (moved > 12) setMode('walk'); return; }
-  if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) zoom(pinch / d); pinch = d; pan(dx / 2, dy / 2); } else if (p[2] === 2 || e.shiftKey) pan(dx, dy); else { orb.th -= dx * .0055; orb.ph = Math.max(.08, Math.min(1.52, orb.ph - dy * .0045)); } dirty = 2;
+  drag();
 });
-const end = e => { const p = ptr.get(e.pointerId); ptr.delete(e.pointerId); pinch = 0; if (p && mode === 'walk' && e.type === 'pointerup' && e.pointerType === 'mouse' && moved < 5 && !document.pointerLockElement) { try { const q = view.requestPointerLock(); q && q.catch && q.catch(() => { }); } catch (_) { } } };
+const end = e => { const p = ptr.get(e.pointerId); ptr.delete(e.pointerId);
+  if (p && mode === 'over') {
+    const now = performance.now(); if (!ptr.size && grip && !grip.two) letGo(); if (grip && grip.two) { trail = []; $('#hint').hidden = true; } if (ptr.size) regrip(16); else grip = null;                        // after a pinch the finger left behind must move on purpose
+    if (!ptr.size && e.type === 'pointerup' && moved < 12 && now - downAt < 260) { if (now - tapAt[0] < 340 && Math.hypot(p[0] - tapAt[1], p[1] - tapAt[2]) < 44) { grab(); zoomAt(spot(p[0], p[1]), .5); rate = 7; tapAt = [0, 0, 0]; } else tapAt = [now, p[0], p[1]]; }
+  } if (p && mode === 'walk' && e.type === 'pointerup' && e.pointerType === 'mouse' && moved < 5 && !document.pointerLockElement) { try { const q = view.requestPointerLock(); q && q.catch && q.catch(() => { }); } catch (_) { } } };
 view.addEventListener('pointerup', end); view.addEventListener('pointercancel', end); view.addEventListener('contextmenu', e => e.preventDefault());
-const zoom = k => { orb.r = Math.max(7, Math.min(90, orb.r * k)); dirty = 2; }, pan = (dx, dy) => { const k = orb.r * .0016; orb.t.x -= (Math.cos(orb.th) * dx + Math.sin(orb.th) * dy) * k; orb.t.z -= (-Math.sin(orb.th) * dx + Math.cos(orb.th) * dy) * k; orb.t.x = Math.max(-5, Math.min(30, orb.t.x)); orb.t.z = Math.max(-5, Math.min(24, orb.t.z)); };
-view.addEventListener('wheel', e => { e.preventDefault(); if (mode === 'over') zoom(Math.exp(Math.max(-120, Math.min(120, e.deltaY)) * .0012)); }, { passive: false });
+view.addEventListener('wheel', e => { e.preventDefault(); if (mode !== 'over') return; if (fly) grab(); spin[0] = spin[1] = 0; zoomAt(spot(e.clientX, e.clientY), Math.exp(Math.max(-120, Math.min(120, e.deltaY)) * (e.ctrlKey ? .008 : .0014))); rate = 16; }, { passive: false });
+for (const [id, way] of [['#nearer', 1], ['#farther', -1]]) { const b = $(id); let t0 = 0, wait; b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); if (fly) grab(); spin[0] = spin[1] = 0; t0 = performance.now(); wait = setTimeout(() => { hold = way; }, 260); }); for (const t of ['pointerup', 'pointercancel']) b.addEventListener(t, () => { clearTimeout(wait); hold = 0; }); b.addEventListener('click', e => { if (e.detail && performance.now() - t0 > 260) return; if (fly) grab(); zoomAt([0, 0], way > 0 ? .68 : 1 / .68); rate = 8; }); }
+$('#whole').addEventListener('click', () => { if (fly) grab(); frameOver(); });
 const joy = $('#joy'), nub = joy.firstElementChild; let jid = null; const jm = e => { const b = joy.getBoundingClientRect(), r = b.width / 2; let x = (e.clientX - b.left - r) / r, y = (e.clientY - b.top - r) / r; const l = Math.hypot(x, y); if (l > 1) { x /= l; y /= l; } stick = [x, y]; nub.style.transform = `translate(${x * r * .55}px,${y * r * .55}px)`; };
 joy.addEventListener('pointerdown', e => { jid = e.pointerId; joy.setPointerCapture(jid); jm(e); }); joy.addEventListener('pointermove', e => e.pointerId === jid && jm(e)); for (const t of ['pointerup', 'pointercancel']) joy.addEventListener(t, () => { jid = null; stick = [0, 0]; nub.style.transform = ''; });
-const fit = () => { const o = cam.aspect; size(); if (mode === 'over' && cut === null && Math.abs(o - cam.aspect) > .2) orb.r = home(); };
+const fit = () => { const o = cam.aspect; size(); if (mode === 'over' && Math.abs(o - cam.aspect) > .2) { frameOver(); same(eye, orb); } };
 new ResizeObserver(fit).observe(view); addEventListener('orientationchange', () => setTimeout(fit, 350));
 // phones drop the 3D context when the page sits in the background: rebuild what lived on the graphics chip
 view.addEventListener('webglcontextlost', e => e.preventDefault()); view.addEventListener('webglcontextrestored', () => { for (const k in envs) delete envs[k]; pm = new T3.PMREMGenerator(R); mood(); size(); });
 document.addEventListener('visibilitychange', () => { keys.clear(); stick = [0, 0]; last = performance.now(); dirty = 3; });
-if (touch) document.body.classList.add('touch'); if (innerWidth >= 900 && innerHeight > 560) document.body.classList.add('mapped');
+if (touch) { document.body.classList.add('touch'); const h = $('#hint'); h.hidden = false; h.textContent = 'إصبع واحد يدير المبنى. إصبعان يقرّبانه ويحرّكانه. المس مرتين للتقريب.'; hintT = setTimeout(() => h.hidden = true, 9000); } if (innerWidth >= 900 && innerHeight > 560) document.body.classList.add('mapped');
 
-size(); orb.r = orb0.r = home(); build(); mood(); drawSign(); if (document.fonts) { Promise.all([document.fonts.load('600 138px "Reem Kufi"', NAME.join(' ')), document.fonts.load('700 138px "Amiri"', AYAH), document.fonts.ready]).then(drawSign, () => { }); }
+size(); orb.r = orb0.r = home(); same(eye, orb); build(); mood(); drawSign(); if (document.fonts) { Promise.all([document.fonts.load('600 138px "Reem Kufi"', NAME.join(' ')), document.fonts.load('700 138px "Amiri"', AYAH), document.fonts.ready]).then(drawSign, () => { }); }
 document.body.dataset.mode = 'over'; $('#load').remove(); requestAnimationFrame(loop);
-window.walk = { me, orb, cfg, cam, tick, place, setMode, setCut, mood, rebuild, roomAt, get tour() { return tour; }, get model() { return model; }, R, draw: () => { dirty = 1; fly = null; tick(5); dirty = 1; tick(0); }, floorAt, pushOut, step, useDoor, showBig, measures, heights, drawBig, pv, pickMap: k => { mapL = k; mapFollow = false; floorsUI(); drawMap(true); }, get bigOn() { return bigOn; } };
+window.walk = { get soft() { return soft; }, me, orb, eye, spin, cfg, cam, tick, place, setMode, setCut, mood, rebuild, roomAt, get tour() { return tour; }, get model() { return model; }, R, draw: () => { dirty = 1; fly = null; tick(5); dirty = 1; tick(0); }, floorAt, pushOut, step, useDoor, showBig, measures, heights, drawBig, pv, pickMap: k => { mapL = k; mapFollow = false; floorsUI(); drawMap(true); }, get bigOn() { return bigOn; } };
 
 
 }
