@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <title>مسجد سعاد عبدالمجيد احمد</title>
-<meta name="description" content="Walk through the mosque in 3D, built to scale from its floor plans. Works on phones and computers.">
+<meta name="description" content="تجوّل داخل المسجد بالأبعاد الثلاثة، مبني بمقاسات المخططات الهندسية. يعمل على الهاتف والكمبيوتر.">
 <meta name="theme-color" content="#0e3a3f">
 <meta property="og:type" content="website">
-<meta property="og:title" content="مسجد سعاد عبدالمجيد احمد · 3D walkthrough">
-<meta property="og:description" content="Walk through the mosque in 3D, built to scale from its floor plans. Works on phones and computers.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="مسجد سعاد عبدالمجيد احمد · جولة ثلاثية الأبعاد">
+<meta property="og:description" content="تجوّل داخل المسجد بالأبعاد الثلاثة، مبني بمقاسات المخططات الهندسية. يعمل على الهاتف والكمبيوتر.">
 <meta property="og:url" content="https://aldokhisalah-png.github.io/ppl-coach/mosque/">
 <meta property="og:image" content="https://aldokhisalah-png.github.io/ppl-coach/mosque/preview.jpg?v=2">
 <meta property="og:image:width" content="1200">
@@ -28,7 +29,7 @@ button:disabled{opacity:.45;cursor:default}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 #view{position:fixed;left:0;top:var(--bar);width:100%;height:calc(100% - var(--bar));display:block;touch-action:none;outline:0}
-header{position:fixed;inset:0 0 auto;background:var(--ink);color:#fff;display:flex;align-items:center;gap:4px;padding:env(safe-area-inset-top,0) max(8px,env(safe-area-inset-right,0px)) 0 max(18px,env(safe-area-inset-left,0px))}
+header{position:fixed;inset:0 0 auto;background:var(--ink);color:#fff;display:flex;align-items:center;gap:4px;padding:env(safe-area-inset-top,0) max(18px,env(safe-area-inset-right,0px)) 0 max(8px,env(safe-area-inset-left,0px))}
 h1{margin:0;font-size:21px;line-height:1.1;font-weight:700;display:flex;align-items:baseline;gap:12px;flex:1;white-space:nowrap}
 h1 span{font-family:"Reem Kufi",Alexandria,Tahoma,sans-serif;font-size:25px;font-weight:600}
 h1 small{font-size:14px;font-weight:400;overflow:hidden;text-overflow:ellipsis}
@@ -37,24 +38,23 @@ header button:hover,header button[aria-expanded=true]{background:#1a5057}
 </style>
 </head>
 <body>
-<canvas id="view" tabindex="0" aria-label="3D view of the mosque"></canvas>
+<canvas id="view" tabindex="0" aria-label="عرض ثلاثي الأبعاد للمسجد"></canvas>
 <header>
-  <h1><span lang="ar" dir="rtl">مسجد سعاد عبدالمجيد احمد</span><small>3D walkthrough from the floor plans</small></h1>
-  <button id="mapb">Map</button><button id="time">Night</button><button id="optb" aria-expanded="false" aria-controls="opts">Options</button>
+  <h1><span>مسجد سعاد عبدالمجيد احمد</span><small>جولة ثلاثية الأبعاد من المخططات</small></h1>
+  <button id="mapb">الخريطة</button><button id="time">الليل</button><button id="optb" aria-expanded="false" aria-controls="opts">خيارات</button>
 </header>
 <style>
 #load{position:fixed;inset:var(--bar) 0 0;display:grid;place-content:center;padding:24px;text-align:center;font-size:18px}
 #light{position:fixed;top:var(--bar);left:0;right:0;height:4px;background:rgba(255,255,255,.5)}#light i{display:block;height:100%;width:0;background:var(--hot)}
 .card{position:fixed;background:var(--paper);border-radius:12px;box-shadow:0 6px 24px rgba(10,35,40,.24)}
-#place{top:calc(var(--bar) + 16px);left:var(--l);padding:10px 16px;display:flex;gap:12px;align-items:baseline;font-weight:700;max-width:calc(100vw - 290px);flex-wrap:wrap}
-#place span:last-child{font-weight:400}
+#place{top:calc(var(--bar) + 16px);right:var(--r);padding:10px 16px;display:flex;gap:12px;align-items:baseline;font-weight:700;max-width:calc(100vw - 290px);flex-wrap:wrap}
 [data-mode=over] #place,body:not([data-mode=over]) #cutcard,body:not([data-mode=tour]) #tour,body:not([data-mode=walk]) #joy,body:not(.touch) #joy,body:not(.mapped) #plan,body:not(.opts) #opts,body:not([data-mode=over]) #enter{display:none}
-#plan{top:calc(var(--bar) + 16px);right:var(--r);width:252px;padding:8px}
+#plan{top:calc(var(--bar) + 16px);left:var(--l);width:252px;padding:8px}
 #map{display:block;width:236px;height:170px;cursor:pointer;border-radius:6px}
 #plan p{margin:6px 4px 2px;font-size:13px}
-.seg{display:flex;gap:2px}.seg button{flex:1;padding:0 8px;min-height:44px}.seg button:hover,#cuts button:hover{background:var(--soft)}.seg button[aria-pressed=true],#cuts button[aria-pressed=true]{background:var(--ink);color:#fff}
-#cutcard{left:var(--l);top:calc(var(--bar) + 16px);padding:8px;width:176px}
-#cuts{display:grid;gap:2px}#cuts button{text-align:left}
+.seg{display:flex;gap:2px}.seg button{flex:1;padding:0 8px;min-height:44px}.seg button:hover,#cuts button:hover{background:var(--soft)}#tabs.many button{font-size:13px;padding:0 3px}.seg button[aria-pressed=true],#cuts button[aria-pressed=true]{background:var(--ink);color:#fff}
+#cutcard{right:var(--r);top:calc(var(--bar) + 16px);padding:8px;width:176px}
+#cuts{display:grid;gap:2px}#cuts button{text-align:start}
 #foot{position:fixed;left:0;right:0;bottom:var(--b);display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;padding:0 var(--r) 0 var(--l)}
 #foot>*{pointer-events:auto}#foot .card{position:static}
 #modes{padding:6px;min-width:min(330px,100%)}#modes button{min-height:46px;font-weight:700}
@@ -62,34 +62,34 @@ header button:hover,header button[aria-expanded=true]{background:#1a5057}
 #hint{padding:10px 16px;max-width:560px;text-align:center}
 #tour{padding:14px 18px;width:min(620px,100%);display:flex;gap:16px;align-items:center}#tour p{margin:0;flex:1}#tour button{background:var(--soft);white-space:nowrap}#tour #next{background:var(--ink);color:#fff}#tour div{display:flex;gap:6px;flex:none}
 #joy{position:fixed;left:calc(var(--l) + 8px);bottom:calc(var(--b) + 76px);width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;touch-action:none;display:grid;place-items:center}#joy i{width:52px;height:52px;border-radius:50%;background:var(--ink)}
-#opts{right:var(--r);top:calc(var(--bar) + 16px);width:min(320px,calc(100vw - 32px));max-height:calc(100% - var(--bar) - 32px);overflow:auto;touch-action:pan-y;padding:16px 18px;z-index:3}
+#opts{left:var(--l);top:calc(var(--bar) + 16px);width:min(320px,calc(100vw - 32px));max-height:calc(100% - var(--bar) - 32px);overflow:auto;touch-action:pan-y;padding:16px 18px;z-index:3}
 fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;padding:0 0 6px}
 .pick{display:flex;gap:6px}.pick label{flex:1;position:relative}.pick input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}.pick span{display:grid;place-items:center;min-height:44px;border-radius:8px;background:var(--soft);font-weight:500}.pick input:checked+span{background:var(--ink);color:#fff}.pick input:focus-visible+span{outline:3px solid var(--hot);outline-offset:2px}
 .tick{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer}.tick input{width:22px;height:22px;accent-color:var(--ink);margin:0}
 #opts p{margin:8px 0 0;font-size:13px}
 @media(max-width:760px){h1 small{display:none}#tour{flex-direction:column;align-items:stretch;gap:10px}#tour div button{flex:1}}
-@media(max-width:639px){header button{padding:0 11px}h1{font-size:15px}h1 span{white-space:normal;font-size:16px;line-height:1.15;max-width:8.6em}#place{max-width:calc(100vw - 32px)}.mapped #place,.mapped #cutcard{display:none}#plan{left:16px;right:16px;width:auto}#map{width:100%;height:auto;aspect-ratio:27/19.4}[data-mode=tour] #joy{display:none}body.touch[data-mode=walk] #hint{margin-bottom:140px}#cutcard{width:auto;right:16px;padding:6px}#cuts{display:flex}#cuts button{flex:1;text-align:center;padding:0 6px;font-size:14px}}
+@media(max-width:639px){header button{padding:0 11px}h1{font-size:15px}h1 span{white-space:normal;font-size:16px;line-height:1.15;max-width:8.6em}#place{max-width:calc(100vw - 32px)}.mapped #place,.mapped #cutcard{display:none}#plan{left:16px;right:16px;width:auto}#map{width:100%;height:auto;aspect-ratio:27/19.4}[data-mode=tour] #joy{display:none}body.touch[data-mode=walk] #hint{margin-bottom:140px}#cutcard{width:auto;left:16px;right:16px;padding:6px}#cuts{display:flex}#cuts button{flex:1;text-align:center;padding:0 6px;font-size:14px}}
 @media(max-width:639px){.mapped #hint{display:none}}
-@media(max-height:560px){:root{--h:46px;--b:calc(10px + env(safe-area-inset-bottom,0px))}header button{min-height:46px}h1 span{font-size:22px}#place,#plan,#cutcard,#opts{top:calc(var(--bar) + 10px)}#plan{left:auto;right:var(--r);width:216px}#map{width:200px;height:auto;aspect-ratio:27/19.4}#plan p{display:none}#cutcard{right:auto;width:178px;max-height:calc(100% - var(--bar) - 84px);overflow:auto;touch-action:pan-y}#cuts{display:grid}#cuts button{text-align:left;padding:0 14px;white-space:nowrap}#foot{flex-flow:row wrap;justify-content:center}#foot>#tour{margin:0 auto}#foot #hint{position:fixed;top:calc(var(--bar) + 10px);right:var(--r);max-width:min(460px,60vw);padding:8px 14px;font-size:14px}#tour{flex-direction:row;align-items:center;padding:10px 14px;font-size:14px}#tour div button{flex:none}#enter{min-height:46px;font-size:15px;padding:0 16px}#modes{padding:4px;min-width:300px}#modes button{min-height:40px}#joy{bottom:var(--b);width:112px;height:112px}body.touch[data-mode=walk] #hint{margin-bottom:0}.mapped #foot{padding-right:calc(var(--r) + 226px)}.mapped #hint{display:none}.mapped #place,.mapped #cutcard{display:flex}body.mapped[data-mode=over] #place,body.mapped:not([data-mode=over]) #cutcard{display:none}}
+@media(max-height:560px){:root{--h:46px;--b:calc(10px + env(safe-area-inset-bottom,0px))}header button{min-height:46px}h1 span{font-size:22px}#place,#plan,#cutcard,#opts{top:calc(var(--bar) + 10px)}#plan{right:auto;left:var(--l);width:216px}#map{width:200px;height:auto;aspect-ratio:27/19.4}#plan p{display:none}#cutcard{left:auto;width:178px;max-height:calc(100% - var(--bar) - 84px);overflow:auto;touch-action:pan-y}#cuts{display:grid}#cuts button{text-align:start;padding:0 14px;white-space:nowrap}#foot{flex-flow:row wrap;justify-content:center}#foot>#tour{margin:0 auto}#foot #hint{position:fixed;top:calc(var(--bar) + 10px);left:var(--l);max-width:min(460px,60vw);padding:8px 14px;font-size:14px}#tour{flex-direction:row;align-items:center;padding:10px 14px;font-size:14px}#tour div button{flex:none}#enter{min-height:46px;font-size:15px;padding:0 16px}#modes{padding:4px;min-width:300px}#modes button{min-height:40px}#joy{bottom:var(--b);width:112px;height:112px}body.touch[data-mode=walk] #hint{margin-bottom:0}.mapped #foot{padding-left:calc(var(--l) + 226px)}.mapped #joy{display:none}.mapped #hint{display:none}.mapped #place,.mapped #cutcard{display:flex}body.mapped[data-mode=over] #place,body.mapped:not([data-mode=over]) #cutcard{display:none}}
 </style>
-<div id="load">Building the mosque from the plans</div>
-<div id="light" hidden role="progressbar" aria-label="Working out the light"><i></i></div>
-<div id="place" class="card" aria-live="polite"><span></span><span lang="ar"></span></div>
-<div id="cutcard" class="card"><div id="cuts" role="group" aria-label="How much of the building to show"></div></div>
-<div id="plan" class="card"><canvas id="map" aria-label="Floor plan. Tap a spot to stand there."></canvas><div id="tabs" class="seg" role="group" aria-label="Floor shown on the map"></div><p>Tap anywhere on the plan to stand there.</p></div>
+<div id="load">جارٍ بناء المسجد من المخططات</div>
+<div id="light" hidden role="progressbar" aria-label="جارٍ حساب الإضاءة"><i></i></div>
+<div id="place" class="card" aria-live="polite"></div>
+<div id="cutcard" class="card"><div id="cuts" role="group" aria-label="الجزء الظاهر من المبنى"></div></div>
+<div id="plan" class="card"><canvas id="map" aria-label="مخطط الدور. اضغط على أي مكان لتقف فيه."></canvas><div id="tabs" class="seg" role="group" aria-label="الدور الظاهر في الخريطة"></div><p>اضغط على أي مكان في المخطط لتقف فيه.</p></div>
 <form id="opts" class="card" onsubmit="return false">
-  <fieldset><legend>Floors above the hall</legend><div class="pick"><label><input type="radio" name="floors" id="f1" value="1" checked><span>1</span></label><label><input type="radio" name="floors" id="f2" value="2"><span>2</span></label><label><input type="radio" name="floors" id="f3" value="3"><span>3</span></label></div></fieldset>
-  <fieldset><legend>Ceiling height, every floor</legend><div class="pick"><label><input type="radio" name="h" id="h36" value="3.6"><span>3.6 m</span></label><label><input type="radio" name="h" id="h40" value="4" checked><span>4.0 m</span></label><label><input type="radio" name="h" id="h45" value="4.5"><span>4.5 m</span></label></div></fieldset>
-  <label class="tick"><input type="checkbox" id="dome">Dome on the roof</label>
-  <label class="tick"><input type="checkbox" id="near" checked>Neighbouring buildings</label>
-  <p>The plans give no roof, dome or street fronts. Those parts are a proposal.</p>
+  <fieldset><legend>عدد الأدوار فوق قاعة الصلاة</legend><div class="pick"><label><input type="radio" name="floors" id="f1" value="1" checked><span>١</span></label><label><input type="radio" name="floors" id="f2" value="2"><span>٢</span></label><label><input type="radio" name="floors" id="f3" value="3"><span>٣</span></label></div></fieldset>
+  <fieldset><legend>ارتفاع السقف في كل دور</legend><div class="pick"><label><input type="radio" name="h" id="h36" value="3.6"><span>٣٫٦ م</span></label><label><input type="radio" name="h" id="h40" value="4" checked><span>٤٫٠ م</span></label><label><input type="radio" name="h" id="h45" value="4.5"><span>٤٫٥ م</span></label></div></fieldset>
+  <label class="tick"><input type="checkbox" id="dome">قبة على السطح</label>
+  <label class="tick"><input type="checkbox" id="near" checked>المباني المجاورة</label>
+  <p>لا تحدد المخططات السطح ولا القبة ولا الواجهات، لذلك هذه الأجزاء مقترحة.</p>
 </form>
 <div id="joy" aria-hidden="true"><i></i></div>
 <div id="foot">
   <div id="hint" class="card" hidden></div>
-  <div id="tour" class="card"><p id="cap" aria-live="polite"></p><div><button id="prev">Back</button><button id="next">Next stop</button></div></div>
-  <button id="enter">Walk in through the main door</button>
-  <div id="modes" class="card seg" role="group" aria-label="View"><button id="m-over" data-m="over" aria-pressed="true">Overview</button><button id="m-walk" data-m="walk" aria-pressed="false">Walk</button><button id="m-tour" data-m="tour" aria-pressed="false">Tour</button></div>
+  <div id="tour" class="card"><p id="cap" aria-live="polite"></p><div><button id="prev">السابق</button><button id="next">التالي</button></div></div>
+  <button id="enter">ادخل من الباب الرئيسي</button>
+  <div id="modes" class="card seg" role="group" aria-label="طريقة العرض"><button id="m-over" data-m="over" aria-pressed="true">نظرة عامة</button><button id="m-walk" data-m="walk" aria-pressed="false">تجوّل حر</button><button id="m-tour" data-m="tour" aria-pressed="false">جولة</button></div>
 </div>
 <script src="three.min.js"></script>
 <script>
@@ -726,7 +726,7 @@ function patch(m) {
 const $ = s => document.querySelector(s), view = $('#view'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches, phone = matchMedia('(pointer: coarse)').matches; let touch = phone;
 const cfg = { floors: 1, h: 4 + SL, dome: false, near: true, night: false };
 let R;
-try { R = new T3.WebGLRenderer({ canvas: view, antialias: true, powerPreference: 'high-performance' }); } catch (e) { $('#load').textContent = 'This browser could not start 3D graphics. Try Chrome, Edge or Safari with hardware acceleration switched on.'; throw e; }
+try { R = new T3.WebGLRenderer({ canvas: view, antialias: true, powerPreference: 'high-performance' }); } catch (e) { $('#load').textContent = 'تعذّر تشغيل العرض ثلاثي الأبعاد في هذا المتصفح. جرّب Chrome أو Edge أو Safari مع تفعيل تسريع العتاد.'; throw e; }
 R.shadowMap.enabled = true; R.shadowMap.type = T3.PCFSoftShadowMap; R.shadowMap.autoUpdate = false; R.toneMapping = T3.ACESFilmicToneMapping;
 const scene = new T3.Scene(), cam = new T3.PerspectiveCamera(50, 1, .06, 500), mats = makeMats(R); cam.rotation.order = 'YXZ';
 let pr = Math.min(devicePixelRatio || 1, touch ? 1.6 : 1.75);
@@ -808,18 +808,23 @@ function mood() {
   skyU.top.value.set(n ? '#050b1f' : '#3f86c4'); skyU.mid.value.set(n ? '#122247' : '#8fbddc'); skyU.low.value.set(n ? '#33406a' : '#dde6ea'); skyU.glow.value.set(n ? '#000000' : '#ffe2ad'); skyU.stars.value = n ? 1.4 : 0; skyU.lift.value = n ? 1 : 1.3;
   scene.fog.color.set(n ? '#33406a' : '#dfe3df').multiplyScalar(n ? 1 : 1.2); far.material.color.set(n ? '#1d2337' : '#d2be98'); mats.glow.color.set(n ? '#ffe3b0' : '#fff6e6'); blobM.opacity = n ? .34 : .42;
   const k = n ? 'n' : 'd'; if (!envs[k]) { const s = new T3.Scene(), q = sky.clone(); s.add(q); envs[k] = pm.fromScene(s, 0, .1, 900).texture; } for (const m of Object.values(mats)) if (m.isMeshStandardMaterial && (m.userData.env || m === mats.glass)) { m.envMap = envs[k]; m.envMapIntensity = m.userData.env * (n ? 2.5 : 1); m.needsUpdate = true; }
-  document.documentElement.classList.toggle('night', n); $('#time').textContent = n ? 'Day' : 'Night'; shadows();
+  document.documentElement.classList.toggle('night', n); $('#time').textContent = n ? 'النهار' : 'الليل'; shadows();
 }
 function setCut(k) { cut = k; for (const L in groups) { const q = isNaN(+L) ? null : +L; groups[L].visible = q === null ? L === 'x' || (cut === null && (L === 'm' || cfg.near)) : cut === null || q <= cut; } R.shadowMap.needsUpdate = true; dirty = 3; }
 
 // ---------- Rooms, named as on the drawings ----------
-const G = [['Prayer hall', 'المسجد', 4.249, .25, 22.75, 14.75], ['Ablution and toilets', 'الميضة', .25, .25, 4.126, 7.49], ['Way in to the ablution area', 'دخول للمسجد والميضة', 2.06, 7.49, 4.126, 15], ['Way in to the stairs', 'دخول للسلم', 0, 7.49, 2.06, 15]],
-  F = [['Ablution and toilets', 'حمامات', .25, .25, 4.19, 7.49], ['Stairs', 'السلم', .25, 7.49, 4.19, 11.69], ['Open hall', 'قاعة مفتوحة', 4.19, .2, 22.8, 14.8]];
-const ord = k => ['Ground floor', 'First floor', 'Second floor', 'Third floor'][k] || 'Roof';
+const G = [['قاعة الصلاة', 4.249, .25, 22.75, 14.75], ['الميضة والحمامات', .25, .25, 4.126, 7.49], ['مدخل الميضة', 2.06, 7.49, 4.126, 15], ['مدخل السلم', 0, 7.49, 2.06, 15]],
+  F = [['الميضة والحمامات', .25, .25, 4.19, 7.49], ['السلم', .25, 7.49, 4.19, 11.69], ['القاعة المفتوحة', 4.19, .2, 22.8, 14.8]];
+const ORD = ['الأرضي', 'الأول', 'الثاني', 'الثالث'], ord = k => ORD[k] && k < model.top ? 'الدور ' + ORD[k] : 'السطح';
 const lvlOf = y => { let k = 0; while (k < model.top && y > baseY(k + 1, cfg) - .9) k++; return k; };
 function roomAt(x, y, z) {
-  const k = lvlOf(y); if (k === 0) { const q = fi(DG, x, z); if (q[1] > .06 && x < 22.8 && z < 14.8) return y > .8 ? ['Minbar', 'المنبر'] : ['Control room, behind the mihrab', 'غرفة التحكم']; if (q[1] > -2.2 && q[0] > .2 && q[0] < 4.1 && x < 22.8 && z < 14.8) return ['Mihrab and minbar', 'المحراب والمنبر']; for (const r of G) if (x >= r[2] && x < r[4] && z >= r[3] && z < r[5]) return r; return z > 15 && x < 25.4 ? ['Main street', 'شارع رئيسي'] : ['Side street', 'شارع فرعي']; }
-  if (k === model.top) return ['Roof', 'السطح']; for (const r of F) if (x >= r[2] && x < r[4] && z >= r[3] && z < r[5]) return [r[0] + ', ' + ord(k).toLowerCase(), r[1]]; return [ord(k), ''];
+  const k = lvlOf(y), find = L => { const q = L.find(q => x >= q[1] && x < q[3] && z >= q[2] && z < q[4]); return q && q[0]; };
+  if (k === 0) {
+    const q = fi(DG, x, z); if (q[1] > .06 && x < 22.8 && z < 14.8) return y > .8 ? 'المنبر' : 'غرفة التحكم خلف المحراب';
+    if (q[1] > -2.2 && q[0] > .2 && q[0] < 4.1 && x < 22.8 && z < 14.8) return 'المحراب والمنبر';
+    return find(G) || (z > 15 && x < 25.4 ? 'الشارع الرئيسي' : 'الشارع الفرعي');
+  }
+  if (k === model.top) return 'السطح'; const n = find(F); return n ? n + '، ' + ord(k) : ord(k);
 }
 
 // ---------- Walking ----------
@@ -856,14 +861,14 @@ let tour = null;
 const face = (x, z, X, Z) => Math.atan2(-(X - x), -(Z - z));
 function tourStops() {
   const S = [
-    { at: [19.5, 24.4], look: [7.5, 5.6, 14.5], t: 'The main street front, 23 m long. Both floors are the same size, with the same stripes and the same windows: five here and three on the side street.', via: [] },
-    { at: [6.7, 18.4], look: [5.3, 1.7, 15], t: 'The main entrance. The name of the mosque is on both sides of the door, and again at the side street entrance.', via: [[9, 21]] },
-    { at: [10.9, 9.2], look: [21.2, 1.9, 13.2], t: 'The prayer hall is 18.50 × 14.50 m, with six round columns 60 cm across. The carpet rows follow the qibla wall, so they run diagonally.', via: [[5.22, 17.5], [5.22, 13.6], [6.6, 11.8]] },
-    { at: [19.15, 11.15], look: [21.25, 2.2, 13.25], t: 'The mihrab, the minbar on its right and the way up to the minbar on its left are all 3 m high. Verse 103 of Surah An-Nisa fills the space up to the ceiling.', via: [[16, 9.4]] },
-    { at: [2.5, 6.4], look: [2.6, .9, 1], t: 'The ablution area and toilets: seven toilets, five ablution seats and three basins. A door at the back of the prayer hall leads straight in.', via: [[16, 8], [7, 4], [5, .8], [3.3, .8], [3.05, 1.9], [3.05, 3.3], [2.5, 4.2]] },
-    { at: [5.6, 11.2], lv: 1, look: [17, 1.2, 6], t: 'Up the stairs, the first floor is one open hall of 18.50 × 14.50 m, the same size as the prayer hall below.', via: [[2.62, 7.1], [2.72, 8.1], [3.5, 8.7], [3.5, 10.4], [3.12, 13], [3.12, 16.2], [1.12, 16.2], [1.12, 13], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.6, 11.1], [5, 11.1]] },
-    { at: [21, 3.2], lv: 1, look: [7, 1.4, 10.5], t: 'Nothing stands in it but the six columns, which carry on up from the ground floor. The toilets and the stairs are along the far side.', via: [[11, 8], [19, 6.8]] },
-    { at: [17.4, 12.4], lv: 'roof', look: [2, 0, 13.4], t: 'The roof, with the minaret at the south-west corner. The plans have no roof sheet, so this level is a proposal.', via: 'up' }];
+    { at: [19.5, 24.4], look: [7.5, 5.6, 14.5], t: 'واجهة الشارع الرئيسي بطول ٢٣ متراً. كل الأدوار بالمقاس نفسه والخطوط نفسها والشبابيك نفسها: خمسة هنا وثلاثة على الشارع الفرعي.', via: [] },
+    { at: [6.7, 18.4], look: [5.3, 1.7, 15], t: 'المدخل الرئيسي. اسم المسجد مكتوب على جانبي الباب، وكذلك على جانبي مدخل الشارع الفرعي.', via: [[9, 21]] },
+    { at: [10.9, 9.2], look: [21.2, 1.9, 13.2], t: 'قاعة الصلاة مقاسها ١٨٫٥٠ × ١٤٫٥٠ متراً، وفيها ستة أعمدة دائرية قطر كل منها ٦٠ سم. صفوف السجاد موازية لجدار القبلة، لذلك تبدو مائلة.', via: [[5.22, 17.5], [5.22, 13.6], [6.6, 11.8]] },
+    { at: [19.15, 11.15], look: [21.25, 2.2, 13.25], t: 'المحراب، وعن يمينه المنبر، وعن يساره باب الصعود إلى المنبر، وارتفاع كل منها ٣ أمتار. وفوقها الآية ١٠٣ من سورة النساء.', via: [[16, 9.4]] },
+    { at: [2.5, 6.4], look: [2.6, .9, 1], t: 'الميضة والحمامات: سبعة حمامات وخمسة مقاعد للوضوء وثلاثة أحواض. ويؤدي إليها باب في آخر قاعة الصلاة.', via: [[16, 8], [7, 4], [5, .8], [3.3, .8], [3.05, 1.9], [3.05, 3.3], [2.5, 4.2]] },
+    { at: [5.6, 11.2], lv: 1, look: [17, 1.2, 6], t: 'الدور الأول قاعة واحدة مفتوحة مقاسها ١٨٫٥٠ × ١٤٫٥٠ متراً، مثل قاعة الصلاة التي تحتها تماماً.', via: [[2.62, 7.1], [2.72, 8.1], [3.5, 8.7], [3.5, 10.4], [3.12, 13], [3.12, 16.2], [1.12, 16.2], [1.12, 13], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.6, 11.1], [5, 11.1]] },
+    { at: [21, 3.2], lv: 1, look: [7, 1.4, 10.5], t: 'ليس فيها إلا الأعمدة الستة الممتدة من الدور الأرضي. والحمامات والسلم في الجهة المقابلة.', via: [[11, 8], [19, 6.8]] },
+    { at: [17.4, 12.4], lv: 'roof', look: [2, 0, 13.4], t: 'السطح، والمئذنة في الركن الجنوبي الغربي. لا يوجد مخطط للسطح، لذلك هذا الجزء مقترح.', via: 'up' }];
   return S;
 }
 function tourPath(i) {
@@ -871,7 +876,7 @@ function tourPath(i) {
   const p = [[19, 6.8], [11, 8], [5, 11.1], [3.6, 11.1]]; for (let k = 1; k <= model.N; k++) p.push([.85, 11.1], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.5, 11.1]); p.push([5, 11.1], [8.5, 12.8], s.at); return p;
 }
 function tourGo(i, jump) {
-  const s = tour.S[i]; tour.i = i; tour.hold = 0; tour.path = tourPath(i); $('#cap').textContent = s.t; $('#prev').disabled = i === 0; $('#next').textContent = i === tour.S.length - 1 ? 'Finish' : 'Next stop';
+  const s = tour.S[i]; tour.i = i; tour.hold = 0; tour.path = tourPath(i); $('#cap').textContent = s.t; $('#prev').disabled = i === 0; $('#next').textContent = i === tour.S.length - 1 ? 'إنهاء' : 'التالي';
   if (jump) { const L = s.lv === 'roof' ? model.top : s.lv || 0, y = L ? baseY(L, cfg) : s.at[1] > 17.2 ? -.3 : s.at[1] > 15 ? -.15 : 0; place(s.at[0], y, s.at[1], face(...s.at, s.look[0], s.look[2])); tour.path = []; }
 }
 const near = (a, b) => { let d = (b - a) % (Math.PI * 2); if (d > Math.PI) d -= Math.PI * 2; if (d < -Math.PI) d += Math.PI * 2; return d; };
@@ -892,7 +897,7 @@ function setMode(m) {
   mode = m; document.body.dataset.mode = m; for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', b.dataset.m === m); if (m !== 'over') setCut(null); floorsUI(); tour = null;
   if (m === 'tour') { tour = { S: tourStops() }; tourGo(0, true); } if (m === 'walk') hint(); else $('#hint').hidden = true; eyeY = null; fly = calm ? null : { ...from, t: 0 }; dirty = 3; view.focus({ preventScroll: true });
 }
-let hintT; function hint() { const h = $('#hint'); h.hidden = false; h.textContent = touch ? 'Left circle walks, push it right out to hurry. Drag to look.' : 'W A S D or arrow keys to walk, drag to look, Shift to hurry. Click the view to steer with the mouse, Esc to let go.'; clearTimeout(hintT); hintT = setTimeout(() => h.hidden = true, 9000); }
+let hintT; function hint() { const h = $('#hint'); h.hidden = false; h.textContent = touch ? 'الدائرة للمشي، وادفعها إلى آخرها لتسرع. اسحب الشاشة لتنظر حولك.' : 'امشِ بالأسهم أو بالأزرار W A S D، واسحب لتنظر حولك، واضغط Shift لتسرع. انقر على المشهد للتحكم بالماوس، واضغط Esc للخروج.'; clearTimeout(hintT); hintT = setTimeout(() => h.hidden = true, 9000); }
 let rim = 0, last = 0, slow = 0, frames = 0, placeName = '', expo = 1;
 function tick(dt) {
   if (mode === 'walk') {
@@ -905,7 +910,7 @@ function tick(dt) {
   if (Math.abs(cam.fov - fov) > .01) { cam.fov = fov; cam.updateProjectionMatrix(); }
   const inn = mode !== 'over' && !fly && indoorAt(model, cam.position.x, cam.position.y, cam.position.z), te = inn ? (cfg.night ? 1.5 : 1.75) : cut !== null ? (cfg.night ? 1.5 : 1.05) : cfg.night ? 1.45 : .92; if (Math.abs(te - expo) > .004) { expo += (te - expo) * (1 - Math.exp(-dt * 3.2)); dirty = 2; } R.toneMappingExposure = expo;
   const spin = !calm && fans.length && groups[1] && groups[1].visible && mode !== 'over' && me.y < 2 && inn; if (spin) { for (const f of fans) f.rotation.y += dt * 3.4; dirty = Math.max(dirty, 1); }
-  if (dirty > 0) { sky.position.copy(cam.position); R.render(scene, cam); dirty--; drawMap(); const n = mode === 'over' ? '' : roomAt(me.x, me.y, me.z); if (n && n[0] + n[1] !== placeName) { placeName = n[0] + n[1]; const p = $('#place'); p.children[0].textContent = n[0]; p.children[1].textContent = n[1]; } return true; }
+  if (dirty > 0) { sky.position.copy(cam.position); R.render(scene, cam); dirty--; drawMap(); const n = mode === 'over' ? '' : roomAt(me.x, me.y, me.z); if (n && n !== placeName) $('#place').textContent = placeName = n; return true; }
 }
 function loop(t) { const dt = Math.min(.05, (t - last) / 1000 || 0); if (!window.held) { const d = tick(dt); if (d && window.lit && t - last > 0 && t - last < 400) { frames++; slow += t - last; if (frames === 50) { if (slow / 50 > 34 && pr > .8) { pr *= .82; size(); } frames = slow = 0; } } } last = t; requestAnimationFrame(loop); }
 function size() { const w = view.clientWidth || innerWidth, h = view.clientHeight || innerHeight; R.setPixelRatio(pr); R.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); orb.r = Math.max(orb.r, 0); dirty = 3; }
@@ -927,11 +932,11 @@ function drawMap(force) {
 }
 map.addEventListener('click', e => { const b = map.getBoundingClientRect(), x = (e.clientX - b.left) / b.width * 27 + MX, z = (e.clientY - b.top) / b.height * (27 * map.height / map.width) + MZ; if (mode !== 'walk') setMode('walk'); let y = baseY(mapL, cfg); if (mapL === 0 && (z > 15 || x > 23)) y = -.15; if (mapL && (x < 0 || x > 23 || z < 0 || z > 15 || z > 11.8 && x < 4.1)) return; place(x, y, z); mapFollow = true; if (innerWidth < 640 || innerHeight <= 560) document.body.classList.remove('mapped'); });
 function floorsUI() {
-  const t = $('#tabs'), lab = k => k === 0 ? (model.N > 1 ? 'G' : 'Ground') : k === model.top ? 'Roof' : ['', '1st', '2nd', '3rd'][k]; t.innerHTML = Array.from({ length: model.top + 1 }, (_, k) => `<button id="map-${k}" data-k="${k}" aria-label="${ord(k)}" aria-pressed="${k === mapL}">${lab(k)}</button>`).join('');
-  $('#cuts').innerHTML = [['', 'Whole building'], ...Array.from({ length: model.N + 1 }, (_, i) => model.N - i).map(k => [k, ord(k)])].map(([k, n]) => `<button id="cut-${k === '' ? 'all' : k}" data-k="${k}" aria-pressed="${String(cut ?? '') === String(k)}">${n}</button>`).join('');
+  const t = $('#tabs'), lab = k => k === model.top ? 'السطح' : ORD[k]; t.classList.toggle('many', model.top > 2); t.innerHTML = Array.from({ length: model.top + 1 }, (_, k) => `<button id="map-${k}" data-k="${k}" aria-label="${ord(k)}" aria-pressed="${k === mapL}">${lab(k)}</button>`).join('');
+  $('#cuts').innerHTML = [['', 'المبنى كاملاً'], ...Array.from({ length: model.N + 1 }, (_, i) => model.N - i).map(k => [k, ord(k)])].map(([k, n]) => `<button id="cut-${k === '' ? 'all' : k}" data-k="${k}" aria-pressed="${String(cut ?? '') === String(k)}">${n}</button>`).join('');
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; mapL = +b.dataset.k; mapFollow = mode === 'over' || mapL === lvlOf(me.y); floorsUI(); drawMap(true); });
-$('#cuts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k === '' ? null : +b.dataset.k; setCut(k); if (k !== null) { mapL = k; orb.ph = Math.min(orb.ph, .62); orb.t.set(innerWidth > 900 ? 14 : 12, baseY(k, cfg) + .5, 8.6); orb.r = Math.max(26, cam.aspect < 1 ? 47 : 27); orb.th = .25; drawMap(true); } else Object.assign(orb, { t: orb0.t.clone(), r: home(), th: orb0.th, ph: orb0.ph }); if (!calm) fly = { p: cam.position.clone(), q: cam.quaternion.clone(), f: cam.fov, t: 0 }; floorsUI(); });
+$('#cuts').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k === '' ? null : +b.dataset.k; setCut(k); if (k !== null) { mapL = k; orb.ph = Math.min(orb.ph, .62); orb.t.set(innerWidth > 900 ? 10.4 : 12, baseY(k, cfg) + .5, 8.6); orb.r = Math.max(26, cam.aspect < 1 ? 47 : 27); orb.th = .25; drawMap(true); } else Object.assign(orb, { t: orb0.t.clone(), r: home(), th: orb0.th, ph: orb0.ph }); if (!calm) fly = { p: cam.position.clone(), q: cam.quaternion.clone(), f: cam.fov, t: 0 }; floorsUI(); });
 const home = () => cam.aspect < .8 ? 58 : cam.aspect < 1.25 ? 47 : 43;
 
 // ---------- Controls ----------
@@ -967,7 +972,7 @@ new ResizeObserver(fit).observe(view); addEventListener('orientationchange', () 
 // phones drop the 3D context when the page sits in the background: rebuild what lived on the graphics chip
 view.addEventListener('webglcontextlost', e => e.preventDefault()); view.addEventListener('webglcontextrestored', () => { for (const k in envs) delete envs[k]; pm = new T3.PMREMGenerator(R); mood(); size(); });
 document.addEventListener('visibilitychange', () => { keys.clear(); stick = [0, 0]; last = performance.now(); dirty = 3; });
-if (touch) document.body.classList.add('touch'); if (innerWidth >= 640 && innerHeight > 560) document.body.classList.add('mapped');
+if (touch) document.body.classList.add('touch'); if (innerWidth >= 900 && innerHeight > 560) document.body.classList.add('mapped');
 
 size(); orb.r = orb0.r = home(); build(); mood(); drawSign(); if (document.fonts) { Promise.all([document.fonts.load('600 138px "Reem Kufi"', NAME.join(' ')), document.fonts.load('700 138px "Amiri"', AYAH), document.fonts.ready]).then(drawSign, () => { }); }
 document.body.dataset.mode = 'over'; $('#load').remove(); requestAnimationFrame(loop);
