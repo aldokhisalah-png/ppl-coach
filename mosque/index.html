@@ -10,7 +10,7 @@
 <meta property="og:title" content="مسجد سعاد عبدالمجيد احمد · جولة ثلاثية الأبعاد">
 <meta property="og:description" content="تجوّل داخل المسجد بالأبعاد الثلاثة، مبني بمقاسات المخططات الهندسية. يعمل على الهاتف والكمبيوتر.">
 <meta property="og:url" content="https://aldokhisalah-png.github.io/ppl-coach/mosque/">
-<meta property="og:image" content="https://aldokhisalah-png.github.io/ppl-coach/mosque/preview.jpg?v=2">
+<meta property="og:image" content="https://aldokhisalah-png.github.io/ppl-coach/mosque/preview.jpg?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -59,6 +59,7 @@ header button:hover,header button[aria-expanded=true]{background:#1a5057}
 #foot>*{pointer-events:auto}#foot .card{position:static}
 #modes{padding:6px;min-width:min(330px,100%)}#modes button{min-height:46px;font-weight:700}
 #enter{background:var(--hot);color:#fff;font-weight:700;font-size:17px;min-height:54px;padding:0 28px;border-radius:12px;box-shadow:0 6px 24px rgba(10,35,40,.24)}#enter:hover{background:#b55530}
+#act{background:var(--ink);color:#fff;font-weight:700;font-size:17px;min-height:52px;padding:0 26px;border-radius:12px;box-shadow:0 6px 24px rgba(10,35,40,.24)}#act:hover{background:#1a5057}body.touch #act{align-self:flex-start}
 #hint{padding:10px 16px;max-width:560px;text-align:center}
 #tour{padding:14px 18px;width:min(620px,100%);display:flex;gap:16px;align-items:center}#tour p{margin:0;flex:1}#tour button{background:var(--soft);white-space:nowrap}#tour #next{background:var(--ink);color:#fff}#tour div{display:flex;gap:6px;flex:none}
 #joy{position:fixed;left:calc(var(--l) + 8px);bottom:calc(var(--b) + 76px);width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.55);border:2px solid #fff;touch-action:none;display:grid;place-items:center}#joy i{width:52px;height:52px;border-radius:50%;background:var(--ink)}
@@ -70,7 +71,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;padding:0 0 6
 @media(max-width:760px){h1 small{display:none}#tour{flex-direction:column;align-items:stretch;gap:10px}#tour div button{flex:1}}
 @media(max-width:639px){header button{padding:0 11px}h1{font-size:15px}h1 span{white-space:normal;font-size:16px;line-height:1.15;max-width:8.6em}#place{max-width:calc(100vw - 32px)}.mapped #place,.mapped #cutcard{display:none}#plan{left:16px;right:16px;width:auto}#map{width:100%;height:auto;aspect-ratio:27/19.4}[data-mode=tour] #joy{display:none}body.touch[data-mode=walk] #hint{margin-bottom:140px}#cutcard{width:auto;left:16px;right:16px;padding:6px}#cuts{display:flex}#cuts button{flex:1;text-align:center;padding:0 6px;font-size:14px}}
 @media(max-width:639px){.mapped #hint{display:none}}
-@media(max-height:560px){:root{--h:46px;--b:calc(10px + env(safe-area-inset-bottom,0px))}header button{min-height:46px}h1 span{font-size:22px}#place,#plan,#cutcard,#opts{top:calc(var(--bar) + 10px)}#plan{right:auto;left:var(--l);width:216px}#map{width:200px;height:auto;aspect-ratio:27/19.4}#plan p{display:none}#cutcard{left:auto;width:178px;max-height:calc(100% - var(--bar) - 84px);overflow:auto;touch-action:pan-y}#cuts{display:grid}#cuts button{text-align:start;padding:0 14px;white-space:nowrap}#foot{flex-flow:row wrap;justify-content:center}#foot>#tour{margin:0 auto}#foot #hint{position:fixed;top:calc(var(--bar) + 10px);left:var(--l);max-width:min(460px,60vw);padding:8px 14px;font-size:14px}#tour{flex-direction:row;align-items:center;padding:10px 14px;font-size:14px}#tour div button{flex:none}#enter{min-height:46px;font-size:15px;padding:0 16px}#modes{padding:4px;min-width:300px}#modes button{min-height:40px}#joy{bottom:var(--b);width:112px;height:112px}body.touch[data-mode=walk] #hint{margin-bottom:0}.mapped #foot{padding-left:calc(var(--l) + 226px)}.mapped #joy{display:none}.mapped #hint{display:none}.mapped #place,.mapped #cutcard{display:flex}body.mapped[data-mode=over] #place,body.mapped:not([data-mode=over]) #cutcard{display:none}}
+@media(max-height:560px){:root{--h:46px;--b:calc(10px + env(safe-area-inset-bottom,0px))}header button{min-height:46px}h1 span{font-size:22px}#place,#plan,#cutcard,#opts{top:calc(var(--bar) + 10px)}#plan{right:auto;left:var(--l);width:216px}#map{width:200px;height:auto;aspect-ratio:27/19.4}#plan p{display:none}#cutcard{left:auto;width:178px;max-height:calc(100% - var(--bar) - 84px);overflow:auto;touch-action:pan-y}#cuts{display:grid}#cuts button{text-align:start;padding:0 14px;white-space:nowrap}#foot{flex-flow:row wrap;justify-content:center}#foot>#tour{margin:0 auto}#foot #hint{position:fixed;top:calc(var(--bar) + 10px);left:var(--l);max-width:min(460px,60vw);padding:8px 14px;font-size:14px}#tour{flex-direction:row;align-items:center;padding:10px 14px;font-size:14px}#tour div button{flex:none}#enter,#act{min-height:46px;font-size:15px;padding:0 16px}body.touch #act{align-self:center}#modes{padding:4px;min-width:300px}#modes button{min-height:40px}#joy{bottom:var(--b);width:112px;height:112px}body.touch[data-mode=walk] #hint{margin-bottom:0}.mapped #foot{padding-left:calc(var(--l) + 226px)}.mapped #joy{display:none}.mapped #hint{display:none}.mapped #place,.mapped #cutcard{display:flex}body.mapped[data-mode=over] #place,body.mapped:not([data-mode=over]) #cutcard{display:none}}
 </style>
 <div id="load">جارٍ بناء المسجد من المخططات</div>
 <div id="light" hidden role="progressbar" aria-label="جارٍ حساب الإضاءة"><i></i></div>
@@ -88,6 +89,7 @@ fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;padding:0 0 6
 <div id="foot">
   <div id="hint" class="card" hidden></div>
   <div id="tour" class="card"><p id="cap" aria-live="polite"></p><div><button id="prev">السابق</button><button id="next">التالي</button></div></div>
+  <button id="act" hidden></button>
   <button id="enter">ادخل من الباب الرئيسي</button>
   <div id="modes" class="card seg" role="group" aria-label="طريقة العرض"><button id="m-over" data-m="over" aria-pressed="true">نظرة عامة</button><button id="m-walk" data-m="walk" aria-pressed="false">تجوّل حر</button><button id="m-tour" data-m="tour" aria-pressed="false">جولة</button></div>
 </div>
@@ -104,7 +106,7 @@ let M;                                                          // the model bei
 const baseY = (L, cfg) => L <= 0 ? 0 : L * cfg.h;
 
 function newModel(cfg) {
-  return { cfg, N: cfg.floors, top: cfg.floors + 1, roofY: baseY(cfg.floors + 1, cfg), rec: [], buckets: {}, lamps: [], wins: [], probes: [], fans: [], blobs: [], cols: [[8.249, 5.249], [13.463, 5.249], [18.671, 5.249], [8.249, 10.708], [13.463, 10.708], [18.671, 10.708]] };
+  return { cfg, N: cfg.floors, top: cfg.floors + 1, roofY: baseY(cfg.floors + 1, cfg), rec: [], buckets: {}, lamps: [], wins: [], probes: [], fans: [], blobs: [], doors: [], cols: [[8.249, 5.249], [13.463, 5.249], [18.671, 5.249], [8.249, 10.708], [13.463, 10.708], [18.671, 10.708]] };
 }
 const fw = (fr, x, z) => fr ? [fr.x + x * fr.c + z * fr.s, fr.z - x * fr.s + z * fr.c] : [x, z];
 const fi = (fr, X, Z) => { if (!fr) return [X, Z]; const a = X - fr.x, b = Z - fr.z; return [a * fr.c - b * fr.s, a * fr.s + b * fr.c]; };
@@ -240,44 +242,54 @@ function leaf(L, x, z, dir, w, y, h = 2.1, m = 'door') {
 }
 
 // ---------- Shared by both floors: same windows, pillars, bathroom ----------
-const WS = [8.3, 10.7, 13.1, 15.5, 17.9], WE = [4.6, 7.35, 10.1];       // window centres on the main and side streets
+const BX = 4.846;                                                       // hall side of the bathroom: 72 cm wider than the sheet, stopping short of the street doors
+// a door people open and close, in a wall that runs north to south. side: +1 swings east, -1 west
+function swing(L, y, x, a, b, h, n, side, m) {
+  box(L, 'x', x - .05, y, a, x + .05, y + h, b, { draw: false }); const rec = M.rec[M.rec.length - 1], w = (b - a) / n;
+  M.doors.push({ L, y, x, a, b, h, m, rec, leaves: n === 2 ? [{ z: a, w, d: 1, t: side }, { z: b, w, d: -1, t: -side }] : [{ z: a, w, d: 1, t: side }] });
+}
+const WS = [9.2, 11.4, 13.6, 15.8, 18], WE = [4.6, 7.35, 10.1];       // window centres on the main and side streets
 const win = (k, c) => ({ a: k - .65, b: k + .65, y0: .75, y1: Math.min(3.05, c - .35), rise: .85, win: 1, lat: .62, frame: 'woodD', in: -1, trim: { s: 1, sill: 1 } });
 function blind(L, y, c) {
   for (const [ax, k, cc] of [['x', 20.45, 15], ['z', 13.1, 23]]) { const pt = mapper(ax), dr = direr(ax), top = y + Math.min(3.05, c - .35); archTrim(L, 'trim', pt, dr, k, y + .75, top - .85, .65, .85, cc, 1, .14, .05, 1); archFill(L, 'lattice', pt, dr, k, y + .75, top - .85, .65, .85, cc + .012); }
 }
-function pillars(L, y, h) {                                             // six columns 60 cm across, with beams along both lines
+function pillars(L, y, h, cols = M.cols) {                              // round columns 60 cm across, with beams along both lines
   const c = y + h, bd = .42, T = (m, p) => p.map(q => [q[0], y + q[1]]);
-  for (const [x, z] of M.cols) {
+  for (const [x, z] of cols) {
     turned(L, 'marble', x, z, T(0, [[.4, 0], [.4, .18], [.34, .24], [.3, .3], [.3, h - bd - .5], [.34, h - bd - .46], [.33, h - bd - .4], [.46, h - bd - .12], [.46, h - bd]]), 28);
     turned(L, 'brass', x, z, T(0, [[.306, 1.13], [.318, 1.14], [.318, 1.2], [.306, 1.21]]), 28); turned(L, 'woodD', x, z, T(0, [[.302, .3], [.312, .31], [.312, 1.12], [.302, 1.13]]), 28);
     for (const [k, oc] of [[.2, true], [.26, false]]) box(L, 'x', x - k, y, z - k, x + k, c - bd, z + k, { draw: false, occ: oc, col: !oc }); M.blobs.push({ L, fr: null, x0: x - .42, z0: z - .42, x1: x + .42, z1: z + .42, y });
   }
-  for (const z of [5.249, 10.708]) box(L + 1, 'ceil', 4.249, c - bd, z - .16, 22.75, c, z + .16, { col: false });
+  for (const z of [5.249, 10.708]) box(L + 1, 'ceil', z < 7 ? BX + .123 : 4.249, c - bd, z - .16, 22.75, c, z + .16, { col: false });
   for (const x of [8.249, 13.463, 18.671]) box(L + 1, 'ceil', x - .16, c - bd, .25, x + .16, c, 14.75, { col: false });
-  box(L + 1, 'trim', 4.249, c - .14, .25, 22.75, c, .33, { col: false, occ: false }); box(L + 1, 'trim', 4.249, c - .14, 14.67, 22.75, c, 14.75, { col: false, occ: false });
+  box(L + 1, 'trim', BX + .123, c - .14, .25, 22.75, c, .33, { col: false, occ: false }); box(L + 1, 'trim', 4.249, c - .14, 14.67, 22.75, c, 14.75, { col: false, occ: false });
 }
-// the plan's ablution room, run on over the old store: four toilets and five seats, plus three toilets and three basins
-function bathroom(L, y, h) {
-  const t = { n: 'tileW', p: 'tileW', e: 'tileW' }, Y = [y, y + 2.25], D = (a, b) => ({ a, b, y1: 2.05 }), c = y + h;
-  wall(L, { ax: 'z', a: [.25, 3.473], c: [.85, .972], y: [y, c], n: 'plaster', p: 'tileW', ops: [.7, 1.72, 2.8].map(m => ({ a: m - .3, b: m + .3, y0: 1.7, y1: 2.3, win: 1, in: 1 })) });
-  wall(L, { ax: 'x', a: [.25, .85], c: [3.354, 3.473], y: [y, c], n: 'plaster', p: 'tileW', ops: [{ a: .3, b: .8, y0: 1.8, y1: 2.4, win: 1, in: 1 }] });
-  wall(L, { ax: 'z', a: [3.473, 7.43], c: [1.6, 1.72], y: Y, ...t, ops: [D(3.55, 4.35), D(4.51, 5.3), D(5.59, 6.39), D(6.54, 7.34)] });
-  for (const z of [4.371, 5.395, 6.412]) wall(L, { ax: 'x', a: [.25, 1.6], c: [z, z + .122], y: Y, ...t });
-  wall(L, { ax: 'z', a: [.25, 3.354], c: [2.32, 2.44], y: Y, ...t, ops: [D(.3, 1.1), D(1.32, 2.12), D(2.36, 3.16)] });
-  for (const z of [1.15, 2.17]) wall(L, { ax: 'x', a: [.972, 2.32], c: [z, z + .12], y: Y, ...t });
-  wall(L, { ax: 'x', a: [.972, 2.44], c: [3.354, 3.473], y: Y, ...t });
-  box(L, 'tileW', .25, y, 3.473, .262, y + 2.25, 7.43, { occ: false, col: false });
-  for (const z of [4.32, 4.55, 6.36, 6.58]) leaf(L, 1.6, z, 'w', .76, y, 2, 'doorP'); for (const z of [1.07, 2.09, 3.13]) leaf(L, 2.32, z, 'w', .76, y, 2, 'doorP');
-  for (const z of [3.92, 4.94, 5.96, 6.98]) toilet(L, .28, z, y); for (const z of [.68, 1.7, 2.74]) toilet(L, 1, z, y);
-  // seats 50 cm, channel 41 cm, taps on the hall side
-  box(L, 'marble', 3.721, y, 3.473, 3.79, y + .16, 7.43, { occ: false }); box(L, 'tileF', 3.79, y, 3.473, 4.126, y + .05, 7.43, { occ: false });
-  const f = at(0, 0, 0, y), n5 = [0, 1, 2, 3, 4].map(i => 3.92 + i * .77);
-  for (const z of n5) prop(L, f, [['marble', 3.24, .38, z - .3, 3.7, .45, z + .3], ['tileW', 3.3, 0, z - .22, 3.64, .38, z + .22]]);
-  prop(L, f, [['brass', 4.07, .86, 3.6, 4.11, .9, 7.3], ...n5.flatMap(z => [['brass', 3.96, .84, z - .02, 4.09, .88, z + .02], ['brass', 3.95, .77, z - .02, 3.99, .88, z + .02]])], { col: false, blob: false, px: -.4 });
-  // basins
-  prop(L, f, [['marble', 3.68, .8, 1.5, 4.12, .86, 3.38], ['tileW', 3.74, 0, 1.54, 4.12, .8, 3.34], ...[1.82, 2.44, 3.06].flatMap(z => [['white', 3.74, .86, z - .2, 4.06, .89, z + .2], ['brass', 4.02, .86, z - .02, 4.08, 1.06, z + .02], ['brass', 3.92, 1.04, z - .02, 4.08, 1.07, z + .02]])], { px: -.4 });
-  prop(L, f, [['mirror', 4.1, 1.15, 1.6, 4.122, 1.9, 3.28]], { col: false, blob: false, px: -.5 });
-  for (const [x, z] of [[3.1, 1.9], [1.65, 1.7], [2.45, 4.4], [2.45, 6.5]]) { disc(L + 1, x, z, c, .13); lamp(x, c - .15, z, 1, 7); }
+// a light well 60 cm wide behind every stall, the stalls, a 1.5 m walkway, then wudu seats filling the facing wall and three sinks on the end wall.
+// stalls: how many are kept; from: where the wudu seats start
+function bathroom(L, y, h, stalls, from) {
+  const f0 = at(0, 0, 0, y), t = { n: 'tileW', p: 'tileW', e: 'tileW' }, Y = [y, y + 2.25], c = y + h, D = [[.3, 1.1], [1.32, 2.12], [2.36, 3.16], [3.55, 4.35], [4.51, 5.3], [5.59, 6.39], [6.54, 7.34]].slice(0, stalls), part = [1.15, 2.17, 3.354, 4.371, 5.395, 6.412].slice(0, stalls - 1), end = stalls === 7 ? 7.43 : 5.395;
+  wall(L, { ax: 'z', a: [.25, stalls === 7 ? 7.43 : 5.517], c: [.85, .972], y: [y, c], n: 'plaster', p: 'tileW', ops: D.map(q => ({ a: (q[0] + q[1]) / 2 - .3, b: (q[0] + q[1]) / 2 + .3, y0: 1.7, y1: 2.3, win: 1, in: 1 })) });
+  wall(L, { ax: 'z', a: [.25, end], c: [2.32, 2.44], y: Y, ...t, ops: D.map(q => ({ a: q[0], b: q[1], y1: 2.05 })) });
+  for (const z of part) wall(L, { ax: 'x', a: [.972, 2.32], c: [z, z + .12], y: Y, ...t });
+  D.forEach((q, i) => { leaf(L, 2.32, i < 3 || i % 2 ? q[1] - .03 : q[0] + .03, 'w', .76, y, 2, 'doorP'); toilet(L, 1, [.68, 1.7, 2.74, 3.92, 4.94, 5.96, 6.98][i], y); });
+  if (stalls < 7) {                                                     // the last two stalls are gone: a door in their place opens onto the space behind
+    wall(L, { ax: 'x', a: [.972, 2.32], c: [5.395, 5.517], y: [y, c], ...t });
+    wall(L, { ax: 'z', a: [5.395, 7.43], c: [2.32, 2.44], y: [y, c], ...t, ops: [{ a: 6.03, b: 6.93, y1: 2.1 }] });
+    const o = { occ: false, col: false, sub: 0 }; for (const x of [2.3, 2.44]) for (const q of [[5.97, 0, 6.03, 2.16], [6.93, 0, 6.99, 2.16], [6.03, 2.1, 6.93, 2.16]]) box(L, 'woodD', x, y + q[1], q[0], x + .02, y + q[3], q[2], o);
+    swing(L, y, 2.38, 6.03, 6.93, 2.1, 1, -1, 'doorP');
+    for (const z of [1.2, 3.6, 5.6]) { prop(L, f0, [['brass', .25, 2.5, z - .14, .27, 2.66, z + .14], ['glow', .27, 2.52, z - .12, .33, 2.64, z + .12]], { col: false, blob: false, px: .2 }); lamp(.5, 2.55, z, .75, 5); }
+  }
+  // seats 50 cm, channel 41 cm, taps along the whole wall facing the stalls
+  const X = BX, f = at(0, 0, 0, y), n = Math.floor((7.43 - from) / .74), gap = (7.43 - from) / n, zs = Array.from({ length: n }, (_, i) => from + (i + .5) * gap);
+  box(L, 'marble', X - .405, y, from, X - .336, y + .16, 7.43, { occ: false }); box(L, 'marble', X - .405, y, from - .07, X, y + .16, from, { occ: false }); box(L, 'tileF', X - .336, y, from, X, y + .05, 7.43, { occ: false });
+  for (const z of zs) prop(L, f, [['marble', X - .886, .38, z - .29, X - .426, .45, z + .29], ['tileW', X - .826, 0, z - .21, X - .486, .38, z + .21]]);
+  prop(L, f, [['brass', X - .056, .86, from + .1, X - .016, .9, 7.33], ...zs.flatMap(z => [['brass', X - .166, .84, z - .02, X - .036, .88, z + .02], ['brass', X - .176, .77, z - .02, X - .136, .88, z + .02]])], { col: false, blob: false, px: -.4 });
+  // three sinks on the end wall
+  box(L, 'tileW', .972, y, .25, X, y + 2.25, .2545, { occ: false, col: false });
+  const s0 = 3.1, s1 = X - .03, sx = [0, 1, 2].map(i => s0 + (s1 - s0) * (i + .5) / 3);
+  prop(L, f, [['marble', s0, .8, .255, s1, .86, .7], ['tileW', s0 + .04, 0, .255, s1 - .04, .8, .64], ...sx.flatMap(x => [['white', x - .2, .86, .32, x + .2, .89, .64], ['brass', x - .02, .86, .29, x + .02, 1.06, .35], ['brass', x - .02, 1.04, .29, x + .02, 1.07, .45]])], { pz: .5 });
+  prop(L, f, [['mirror', s0 + .06, 1.15, .255, s1 - .06, 1.9, .275]], { col: false, blob: false, pz: .5 });
+  for (const [x, z] of [[3.2, 1.8], [3.2, 4.2], [3.2, 6.5], [1.65, 1.7], [1.65, 4.1], [1.65, 6.45]]) { disc(L + 1, x, z, c, .13); lamp(x, c - .15, z, .9, 7); }
 }
 
 // ---------- Ground floor ----------
@@ -296,28 +308,28 @@ function ground() {
   blind(L, 0, c);
   // inner walls, 12 cm
   const P = (ax, a, cc, ops, x = {}) => wall(L, Object.assign({ ax, a, c: cc, y: Y, n: 'plaster', p: 'plaster', ops }, x));
-  P('z', [.25, 14.75], [4.126, 4.249], [{ a: .27, b: 1.27, y1: 2.15 }], { n: 'tileW', dh: 1.15, dp: 'dado', dn: 'tileW' });
-  P('x', [.25, 4.126], [7.43, 7.55], [{ a: 1.97, b: 2.967, y1: 2.15 }], { n: 'tileW' });
-  bathroom(L, 0, c);
+  const hall = { dh: 1.15, dp: 'dado' };
+  P('z', [.25, 7.55], [BX, BX + .123], [], { n: 'tileW', dn: 'tileW', ...hall }); P('z', [7.55, 14.75], [4.126, 4.249], [], { dn: 'plaster', ...hall });
+  P('x', [.25, 4.249], [7.43, 7.55], [{ a: 2.93, b: 3.93, y1: 2.15 }], { n: 'tileW' }); P('x', [4.249, BX], [7.43, 7.55], [], { n: 'tileW', dn: 'tileW', ...hall });
+  bathroom(L, 0, c, 5, 1.35);
   P('x', [1.57, 2.118], [10.31, 10.43], []);
   P('z', [10.43, 14.75], [1.995, 2.118], []);
   // floors
   const F = (m, r) => box(L, ['trim', 'trim', 'trim', m, 'trim', 'trim'], r[0], -.15, r[1], r[2], 0, r[3]);
   const mats = [[4.249, 13.35, 6.5, 14.75], [21.2, .25, 22.75, 2.5]];
-  for (const r of rectsMinus([[4.249, .25, 22.75, 14.75]], mats)) F('carpet', r);
+  for (const r of rectsMinus([[4.249, .25, 22.75, 14.75]], [...mats, [4.249, .25, BX + .123, 7.55]])) F('carpet', r);
   mats.forEach(r => F('marble', r));
-  F('tileF', [.25, .25, 4.249, 10.43]); F('marble', [.25, 10.43, 4.249, 14.75]);
+  F('tileF', [.25, .25, BX + .123, 7.55]); F('tileF', [.25, 7.55, 4.249, 10.43]); F('marble', [.25, 10.43, 4.249, 14.75]);
   for (const r of [[0, 0, 23, .25], [0, .25, .25, 15], [.25, 14.75, 23, 15], [22.75, .25, 23, 14.75]]) F('marble', r);
   pillars(0, 0, c);
   qiblaWall(H, c);
   // doors, leaning open the way the sheet shows them
   for (const [a, b] of [[.32, 1.92], [2.23, 4.02], [4.33, 6.12]]) { const w = (b - a) / 2 - .06; leaf(L, a + .07, 14.75, 'n', w, 0, 2.1); leaf(L, b - .07, 14.75, 'n', w, 0, 2.1); }
   leaf(L, 22.75, .5, 'w', .84, 0); leaf(L, 22.75, 2.16, 'w', .84, 0);
-  leaf(L, 4.12, .3, 'w', .95, 0, 2.1, 'doorP');
   // shoes, Qur'an shelves, stands
   shoes(L, 4.43, 11.9, 90); shoes(L, 22.55, 3.0, 270, 1);
   for (const x of [6.3, 10.9, 16.1]) books(L, x, .42, 0);
-  books(L, 4.42, 5.4, 90); books(L, 4.42, 9.2, 90);
+  books(L, BX + .295, 5.2, 90); books(L, 4.42, 9.2, 90);
   for (const [x, z] of [[16.4, 12.6], [17.2, 11.8], [19.6, 8.4], [20.4, 7.6]]) prop(L, at(x, z, 45), [['woodL', -.16, .2, -.12, .16, .24, .12], ['woodL', -.14, 0, -.03, .14, .2, .03], ['paper', -.13, .24, -.09, .13, .27, .09]], { col: false });
   // light fittings hang in the group above, so they lift off with the ceiling
   const bx = [6.25, 10.856, 16.067, 20.7], bz = [2.75, 7.98, 12.72];
@@ -416,17 +428,20 @@ function upper(k) {
   P('x', [0, 23], [0, .25], [], { n: 'stone' }); P('z', [.25, 11.627], [0, .25], [], { n: 'stone' });
   blind(L, y, h);
   P('x', [0, 4.249], [11.627, 11.753], [], { p: 'stone' }); P('z', [11.753, 14.75], [4.126, 4.249], [], { n: 'stone' });
-  P('z', [.25, 7.55], [4.126, 4.249], [{ a: .27, b: 1.27, y1: 2.15 }], { n: 'tileW' }); P('x', [.25, 4.126], [7.43, 7.55], [], { n: 'tileW' });
-  bathroom(L, y, h); leaf(L, 4.12, .3, 'w', .95, y, 2.1, 'doorP');
-  for (const r of [[.972, .25, 4.126, 3.473], [.25, 3.473, 4.126, 7.43]]) box(L, 'tileF', r[0], y, r[1], r[2], y + .012, r[3], { occ: false });
-  pillars(L, y, h);
+  P('z', [.25, 7.55], [BX, BX + .123], [{ a: .95, b: 1.95, y1: 2.15 }], { n: 'tileW' }); P('x', [.25, BX], [7.43, 7.55], [], { n: 'tileW' });
+  bathroom(L, y, h, 7, 2.15); leaf(L, BX - .006, 1.92, 'w', .95, y, 2.1, 'doorP');
+  box(L, 'tileF', .972, y, .25, BX, y + .012, 7.43, { occ: false });
+  // a full wall on the line of the two pillars by the stairs, with one closed double door in the middle
+  P('z', [.25, 14.75], [8.124, 8.374], [{ a: 6.7, b: 8.3, y1: 2.25 }]); swing(L, y, 8.249, 6.7, 8.3, 2.25, 2, 1, 'door');
+  for (const s of [-1, 1]) archTrim(L, 'woodD', mapper('z'), direr('z'), 7.5, y, y + 2.25, .8, 0, s < 0 ? 8.124 : 8.374, s, .1, .03);
+  pillars(L, y, h, M.cols.filter(q => q[0] > 9));
   for (const x of [6.25, 10.856, 16.067, 20.7]) for (const z of [2.75, 7.98, 12.72]) { disc(L + 1, x, z, y + h, .22); lamp(x, y + h - .15, z, 1.55, 10); }
   disc(L + 1, 2.1, 11, y + h, .13); lamp(2.1, y + h - .15, 11, .9, 7);
   band(k, y);
 }
 function band(k, y) { for (const q of [[-.04, 15, 23.07, 15.07], [23, 0, 23.07, 15]]) box(k, 'trim', q[0], y - .28, q[1], q[2], y + .08, q[3], { occ: false, col: false }); }
 function slab(k) {
-  const y = baseY(k, M.cfg), T = k === M.top ? 'roof' : 'terrazzo', holes = [[.25, 7.55, 4.126, 10.43], [.25, .25, .85, 3.354]], rs = [[0, 0, 23, 11.753], [4.126, 11.753, 23, 15]]; if (k === 1) rs.push([0, 11.753, 4.126, 15]);
+  const y = baseY(k, M.cfg), T = k === M.top ? 'roof' : 'terrazzo', holes = [[.25, 7.55, 4.126, 10.43], [.25, .25, .85, 7.43]], rs = [[0, 0, 23, 11.753], [4.126, 11.753, 23, 15]]; if (k === 1) rs.push([0, 11.753, 4.126, 15]);
   for (const r of rectsMinus(rs, holes)) box(k, ['trim', 'trim', 'ceil', T, 'trim', 'trim'], r[0], y - SL, r[1], r[2], y, r[3], { slab: 1 });
   box(k, 'plaster', 1.45, y - SL, 8.75, 2.928, y, 10.43, { slab: 1 });
 }
@@ -435,7 +450,7 @@ function roof() {
   const k = M.top, y = M.roofY, p = (x0, z0, x1, z1, f, h = .95) => box(k, ['stone', f === 'e' ? 'ablaq' : 'stone', 'trim', 'trim', 'stone', f === 's' ? 'ablaq' : 'stone'], x0, y, z0, x1, y + h, z1, { wall: true });
   slab(k);
   p(0, 0, 23, .18); p(0, .18, .18, 7.43); p(22.84, .18, 23, 15, 'e'); p(4.126, 14.84, 22.84, 15, 's');
-  p(.85, .18, .99, 3.47); p(.18, 3.354, .85, 3.47);
+  p(.85, .18, .99, 7.43);
   const b = (x0, y0, z0, x1, y1, z1, m = 'trim') => box(k, m, x0, y0, z0, x1, y1, z1, { occ: false, col: false });
   band(k, y); b(-.02, y + .86, 14.8, 23.05, y + .98, 15.06); b(22.8, y + .86, 0, 23.06, y + .98, 14.8);
   const crest = (x, z, ns) => { for (const [w, h0, h1] of [[.3, .98, 1.2], [.19, 1.2, 1.4], [.08, 1.4, 1.58]]) ns ? b(22.87, y + h0, z - w, 22.98, y + h1, z + w, 'trim') : b(x - w, y + h0, 14.87, x + w, y + h1, 14.98, 'trim'); };
@@ -605,8 +620,8 @@ function tracer(M) {
 }
 function indoorAt(M, x, y, z) {
   const c = M.cfg; if (y < -.02) return false;
-  if (y < c.h - .01) return x > .2 && x < 22.8 && z > .2 && z < 14.8 && !(x < .86 && z < 3.36);
-  if (y < M.roofY - .01) return x > .2 && x < 22.8 && z > .2 && z < 14.8 && !(x < 4.12 && z > 11.7) && !(x < .86 && z < 3.36);
+  if (y < c.h - .01) return x > .2 && x < 22.8 && z > .2 && z < 14.8 && !(x < .86 && z < 7.44);
+  if (y < M.roofY - .01) return x > .2 && x < 22.8 && z > .2 && z < 14.8 && !(x < 4.12 && z > 11.7) && !(x < .86 && z < 7.44);
   return y < M.roofY + 2.56 && x > .2 && x < 4.2 && z > 7.5 && z < 11.68;
 }
 function lighter(M) {
@@ -781,6 +796,14 @@ function build() {
     g.setAttribute('position', new T3.Float32BufferAttribute(V.flat(), 3)); g.setAttribute('normal', new T3.Float32BufferAttribute(b.nor, 3)); g.setAttribute('uv', new T3.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2)); g.setIndex([0, 1, 2, 0, 2, 3]); g.setAttribute('bk', new T3.BufferAttribute(new Float32Array(16).map((_, j) => [.1, .04, .2, .5][j % 4]), 4)); jobs.push({ b, g }); const m = new T3.Mesh(g, artM[i]); m.receiveShadow = true; grp(0).add(m);
   }
   for (const f of model.fans) { const g = new T3.Group(); g.position.set(...f); const part = (geo, m) => { geo.setAttribute('bk', new T3.BufferAttribute(new Float32Array(geo.attributes.position.count * 4).map((_, i) => [.02, .01, .16, .7][i % 4]), 4)); const q = new T3.Mesh(geo, m); g.add(q); return q; }; part(new T3.CylinderGeometry(.1, .12, .12, 16), mats.white); for (let i = 0; i < 4; i++) { const b = part(new T3.BoxGeometry(.52, .012, .13).translate(.36, 0, 0), mats.woodL); b.rotation.set(.16, i * Math.PI / 2, 0, 'YXZ'); } grp(1).add(g); fans.push(g); }
+  for (const d of model.doors) for (const l of d.leaves) {
+    const g = new T3.Group(), geo = new T3.BoxGeometry(.045, d.h - .004, l.w - .002), hz = l.d * l.w / 2, p = geo.attributes.position, n = geo.attributes.normal, b = { L: d.L, prb: [], smp: [], nor: Array.from(n.array) };
+    for (let i = 0; i < p.count; i++) { b.prb.push(-1); b.smp.push(d.x + p.getX(i) + n.getX(i) * .06, d.y + d.h / 2 + p.getY(i) * .9, l.z + hz + p.getZ(i) * .85); } geo.setAttribute('bk', new T3.BufferAttribute(new Float32Array(p.count * 4).fill(.2), 4)); jobs.push({ b, g: geo });
+    const m = new T3.Mesh(geo, mats[d.m]); m.position.set(0, d.h / 2, hz); m.castShadow = m.receiveShadow = true; g.add(m);
+    const hg = new T3.BoxGeometry(.13, .16, .035); hg.setAttribute('bk', new T3.BufferAttribute(new Float32Array(hg.attributes.position.count * 4).map((_, i) => [.03, .01, .25, .7][i % 4]), 4)); const k = new T3.Mesh(hg, mats.brass); k.position.set(0, 1.02, l.d * (l.w - .1)); g.add(k);
+    if (d.leaves.length === 2 && l.d > 0) { const sg = new T3.BoxGeometry(.075, d.h - .004, .05); sg.setAttribute('bk', new T3.BufferAttribute(new Float32Array(sg.attributes.position.count * 4).map((_, i) => [.02, .01, .14, .6][i % 4]), 4)); const q = new T3.Mesh(sg, mats.woodD); q.position.set(0, d.h / 2, l.w); g.add(q); }   // cover strip where the two leaves meet
+    g.position.set(d.x, d.y, l.z); l.g = g; grp(d.L).add(g);
+  }
   scene.add(root); root.updateMatrixWorld(true);
   colGrid = gridOf(model.rec.filter(r => r.col && r.L !== 'n' || r.L === 'n' && r.col && r.x1 - r.x0 > 1)); setCut(cut !== null && cut > model.N ? null : cut); shadows(); floorsUI(); drawMap(true);
   relight(run, jobs);
@@ -813,8 +836,8 @@ function mood() {
 function setCut(k) { cut = k; for (const L in groups) { const q = isNaN(+L) ? null : +L; groups[L].visible = q === null ? L === 'x' || (cut === null && (L === 'm' || cfg.near)) : cut === null || q <= cut; } R.shadowMap.needsUpdate = true; dirty = 3; }
 
 // ---------- Rooms, named as on the drawings ----------
-const G = [['قاعة الصلاة', 4.249, .25, 22.75, 14.75], ['الميضة والحمامات', .25, .25, 4.126, 7.49], ['مدخل الميضة', 2.06, 7.49, 4.126, 15], ['مدخل السلم', 0, 7.49, 2.06, 15]],
-  F = [['الميضة والحمامات', .25, .25, 4.19, 7.49], ['السلم', .25, 7.49, 4.19, 11.69], ['القاعة المفتوحة', 4.19, .2, 22.8, 14.8]];
+const G = [['مساحة التنظيف خلف الحمامات', .25, 5.46, 2.38, 7.49], ['مساحة التنظيف خلف الحمامات', .25, .25, .91, 5.46], ['الميضة والحمامات', .91, .25, 4.91, 7.49], ['مدخل الميضة', 2.06, 7.49, 4.19, 15], ['مدخل السلم', 0, 7.49, 2.06, 15], ['قاعة الصلاة', 4.19, .25, 22.75, 14.75]],
+  F = [['الميضة والحمامات', .25, .25, 4.91, 7.49], ['السلم', .25, 7.49, 4.19, 11.69], ['الردهة', 4.19, .2, 8.25, 14.8], ['القاعة الداخلية', 8.25, .2, 22.8, 14.8]];
 const ORD = ['الأرضي', 'الأول', 'الثاني', 'الثالث'], ord = k => ORD[k] && k < model.top ? 'الدور ' + ORD[k] : 'السطح';
 const lvlOf = y => { let k = 0; while (k < model.top && y > baseY(k + 1, cfg) - .9) k++; return k; };
 function roomAt(x, y, z) {
@@ -829,12 +852,12 @@ function roomAt(x, y, z) {
 
 // ---------- Walking ----------
 const me = { x: 5.2, y: -.15, z: 19.5, yaw: 0, pitch: .05, v: 0, bob: 0 }, EYE = 1.62, RAD = .22, keys = new Set(); let mode = 'over', stick = [0, 0], turn = [0, 0];
-function floorAt(x, z, y) { let b = -.5; for (const [ox, oz] of [[0, 0], [.1, 0], [-.1, 0], [0, .1], [0, -.1]]) for (const s of cellAt(colGrid, x + ox, z + oz)) { if (s.y1 > y + .43 || s.y1 <= b) continue; const p = s.fr ? fi(s.fr, x + ox, z + oz) : [x + ox, z + oz]; if (p[0] > s.x0 && p[0] < s.x1 && p[1] > s.z0 && p[1] < s.z1) b = s.y1; } return b; }
+function floorAt(x, z, y) { let b = -.5; for (const [ox, oz] of [[0, 0], [.1, 0], [-.1, 0], [0, .1], [0, -.1]]) for (const s of cellAt(colGrid, x + ox, z + oz)) { if (s.off || s.y1 > y + .43 || s.y1 <= b) continue; const p = s.fr ? fi(s.fr, x + ox, z + oz) : [x + ox, z + oz]; if (p[0] > s.x0 && p[0] < s.x1 && p[1] > s.z0 && p[1] < s.z1) b = s.y1; } return b; }
 function pushOut(p) {
   for (let it = 0; it < 4; it++) {
     let moved = false; const seen = new Set();
     for (const [ox, oz] of [[0, 0], [RAD, 0], [-RAD, 0], [0, RAD], [0, -RAD]]) for (const s of cellAt(colGrid, p.x + ox, p.z + oz)) {
-      if (seen.has(s)) continue; seen.add(s); if (s.y1 < p.y + .43 || s.y0 > p.y + 1.45) continue;
+      if (s.off || seen.has(s)) continue; seen.add(s); if (s.y1 < p.y + .43 || s.y0 > p.y + 1.45) continue;
       const q = s.fr ? fi(s.fr, p.x, p.z) : [p.x, p.z], cx = Math.max(s.x0, Math.min(s.x1, q[0])), cz = Math.max(s.z0, Math.min(s.z1, q[1])); let dx = q[0] - cx, dz = q[1] - cz, d = Math.hypot(dx, dz);
       if (d >= RAD) continue; if (d < 1e-6) { const e = [q[0] - s.x0, s.x1 - q[0], q[1] - s.z0, s.z1 - q[1]], i = e.indexOf(Math.min(...e)); dx = i === 0 ? -1 : i === 1 ? 1 : 0; dz = i === 2 ? -1 : i === 3 ? 1 : 0; d = -e[i]; } else { dx /= d; dz /= d; }
       const k = RAD - d + 1e-4; let wx = dx * k, wz = dz * k; if (s.fr) { const a = wx * s.fr.c + wz * s.fr.s; wz = -wx * s.fr.s + wz * s.fr.c; wx = a; } p.x += wx; p.z += wz; moved = true;
@@ -847,8 +870,17 @@ function step(dx, dz, dt) {
   me.x = Math.max(-11.5, Math.min(44, me.x)); me.z = Math.max(-26, Math.min(44, me.z));
   const f = floorAt(me.x, me.z, me.y); if (f < me.y - .002) { me.v += 9.8 * dt; me.y = Math.max(f, me.y - Math.max(me.v * dt, Math.min(me.y - f, 2.2 * dt))); } else { me.y = f; me.v = 0; }
 }
-function headroom() { let h = 9; for (const [ox, oz] of [[0, 0], [RAD, 0], [-RAD, 0], [0, RAD], [0, -RAD]]) for (const s of cellAt(colGrid, me.x + ox, me.z + oz)) { if (s.y0 < me.y + 1.4 || s.y0 - me.y > h) continue; const p = s.fr ? fi(s.fr, me.x + ox, me.z + oz) : [me.x + ox, me.z + oz]; if (p[0] > s.x0 && p[0] < s.x1 && p[1] > s.z0 && p[1] < s.z1) h = s.y0 - me.y; } return h; }
+function headroom() { let h = 9; for (const [ox, oz] of [[0, 0], [RAD, 0], [-RAD, 0], [0, RAD], [0, -RAD]]) for (const s of cellAt(colGrid, me.x + ox, me.z + oz)) { if (s.off || s.y0 < me.y + 1.4 || s.y0 - me.y > h) continue; const p = s.fr ? fi(s.fr, me.x + ox, me.z + oz) : [me.x + ox, me.z + oz]; if (p[0] > s.x0 && p[0] < s.x1 && p[1] > s.z0 && p[1] < s.z1) h = s.y0 - me.y; } return h; }
 let eyeY = null, eyeH = EYE;
+// doors: solid and closed until someone opens them
+const doorNear = r => { let q = null, best = r; for (const d of model.doors) { if (Math.abs(me.y - d.y) > 1.2) continue; const s = Math.hypot(me.x - d.x, Math.max(d.a - me.z, 0, me.z - d.b)); if (s < best) { best = s; q = d; } } return q; };
+const inDoorway = d => Math.abs(me.x - d.x) < .55 && me.z > d.a - .3 && me.z < d.b + .3 && Math.abs(me.y - d.y) < 1.2;
+function useDoor(d, open) { if (!d) return; if (open === undefined) open = !d.open; if (open === !!d.open || !open && inDoorway(d)) return; d.open = open; d.rec.off = true; dirty = 3; }
+function doorTick(dt) {
+  for (const d of model.doors) { const to = d.open ? 1 : 0; d.k = d.k || 0; if (d.k === to) continue; d.k = calm ? to : to > d.k ? Math.min(1, d.k + dt * 1.5) : Math.max(0, d.k - dt * 1.5); const e = d.k * d.k * (3 - 2 * d.k); for (const l of d.leaves) l.g.rotation.y = l.t * e * 1.53; if (d.k === to) { d.rec.off = !!d.open; R.shadowMap.needsUpdate = true; } dirty = 2; }
+  if (mode === 'tour') for (const d of model.doors) { const s = Math.hypot(me.x - d.x, me.z - (d.a + d.b) / 2), on = Math.abs(me.y - d.y) < 1.2 && s < 2.1 && tour && tour.path.length; if (on) useDoor(d, true); else if (s > 2.8) useDoor(d, false); }
+  const b = $('#act'), d = mode === 'walk' ? doorNear(2.3) : null; if (!d !== b.hidden) b.hidden = !d; if (d) { const t = (d.open ? 'أغلق الباب' : 'افتح الباب') + (touch ? '' : ' (E)'); if (b.textContent !== t) b.textContent = t; }
+}
 function walkCam(dt) { const k = eyeY === null || Math.abs(eyeY - me.y) > 1 ? 1 : 1 - Math.exp(-dt * 14); eyeY = eyeY === null ? me.y : eyeY + (me.y - eyeY) * k; eyeH += (Math.min(EYE, headroom() - .16) - eyeH) * k; return { p: new T3.Vector3(me.x, eyeY + eyeH + (calm ? 0 : Math.sin(me.bob) * .018), me.z), e: new T3.Euler(me.pitch, me.yaw, 0, 'YXZ') }; }
 const place = (x, y, z, yaw, pitch = 0) => { Object.assign(me, { x, y: y + .02, z, v: 0 }); if (yaw !== undefined) me.yaw = yaw; me.pitch = pitch; eyeY = null; pushOut(me); dirty = 2; };
 
@@ -863,17 +895,17 @@ function tourStops() {
   const S = [
     { at: [19.5, 24.4], look: [7.5, 5.6, 14.5], t: 'واجهة الشارع الرئيسي بطول ٢٣ متراً. كل الأدوار بالمقاس نفسه والخطوط نفسها والشبابيك نفسها: خمسة هنا وثلاثة على الشارع الفرعي.', via: [] },
     { at: [6.7, 18.4], look: [5.3, 1.7, 15], t: 'المدخل الرئيسي. اسم المسجد مكتوب على جانبي الباب، وكذلك على جانبي مدخل الشارع الفرعي.', via: [[9, 21]] },
-    { at: [10.9, 9.2], look: [21.2, 1.9, 13.2], t: 'قاعة الصلاة مقاسها ١٨٫٥٠ × ١٤٫٥٠ متراً، وفيها ستة أعمدة دائرية قطر كل منها ٦٠ سم. صفوف السجاد موازية لجدار القبلة، لذلك تبدو مائلة.', via: [[5.22, 17.5], [5.22, 13.6], [6.6, 11.8]] },
+    { at: [10.9, 9.2], look: [21.2, 1.9, 13.2], t: 'قاعة الصلاة مقاسها ١٨٫٥٠ × ١٤٫٥٠ متراً في أوسع أجزائها، وفيها ستة أعمدة دائرية قطر كل منها ٦٠ سم. صفوف السجاد موازية لجدار القبلة، لذلك تبدو مائلة.', via: [[5.22, 17.5], [5.22, 13.6], [6.6, 11.8]] },
     { at: [19.15, 11.15], look: [21.25, 2.2, 13.25], t: 'المحراب، وعن يمينه المنبر، وعن يساره باب الصعود إلى المنبر، وارتفاع كل منها ٣ أمتار. وفوقها الآية ١٠٣ من سورة النساء.', via: [[16, 9.4]] },
-    { at: [2.5, 6.4], look: [2.6, .9, 1], t: 'الميضة والحمامات: سبعة حمامات وخمسة مقاعد للوضوء وثلاثة أحواض. ويؤدي إليها باب في آخر قاعة الصلاة.', via: [[16, 8], [7, 4], [5, .8], [3.3, .8], [3.05, 1.9], [3.05, 3.3], [2.5, 4.2]] },
-    { at: [5.6, 11.2], lv: 1, look: [17, 1.2, 6], t: 'الدور الأول قاعة واحدة مفتوحة مقاسها ١٨٫٥٠ × ١٤٫٥٠ متراً، مثل قاعة الصلاة التي تحتها تماماً.', via: [[2.62, 7.1], [2.72, 8.1], [3.5, 8.7], [3.5, 10.4], [3.12, 13], [3.12, 16.2], [1.12, 16.2], [1.12, 13], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.6, 11.1], [5, 11.1]] },
-    { at: [21, 3.2], lv: 1, look: [7, 1.4, 10.5], t: 'ليس فيها إلا الأعمدة الستة الممتدة من الدور الأرضي. والحمامات والسلم في الجهة المقابلة.', via: [[11, 8], [19, 6.8]] },
+    { at: [3.25, 6.9], look: [3.6, .8, 1], t: 'الميضة والحمامات: مقاعد الوضوء على طول الجدار، وثلاثة أحواض في آخره، وخمسة حمامات. والباب الذي على اليسار يؤدي إلى مساحة التنظيف الممتدة خلفها كلها.', via: [[16, 8.4], [7, 9], [5.22, 13.6], [5.22, 16.2], [3.12, 16.2], [3.12, 13], [3.43, 10.4], [3.43, 7.7]] },
+    { at: [5.5, 9.4], lv: 1, look: [8.2, 1.3, 7.5], t: 'بعد صعود السلم إلى الدور الأول تدخل ردهة يفصلها جدار كامل عن القاعة، فلا ترى القاعة ولا تدخلها إلا بعد فتح الباب.', via: [[3.43, 7.7], [3.43, 10.4], [3.12, 13], [3.12, 16.2], [1.12, 16.2], [1.12, 13], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.6, 11.1], [5, 11.1]] },
+    { at: [21, 3.2], lv: 1, look: [9, 1.3, 9.5], t: 'القاعة الداخلية مقاسها نحو ١٤٫٤٠ × ١٤٫٥٠ متراً، وليس فيها إلا أربعة أعمدة.', via: [[6.6, 7.5], [9.8, 7.5], [19, 7.6]] },
     { at: [17.4, 12.4], lv: 'roof', look: [2, 0, 13.4], t: 'السطح، والمئذنة في الركن الجنوبي الغربي. لا يوجد مخطط للسطح، لذلك هذا الجزء مقترح.', via: 'up' }];
   return S;
 }
 function tourPath(i) {
   const S = tour.S, s = S[i]; if (s.via !== 'up') return [...s.via, s.at];
-  const p = [[19, 6.8], [11, 8], [5, 11.1], [3.6, 11.1]]; for (let k = 1; k <= model.N; k++) p.push([.85, 11.1], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.5, 11.1]); p.push([5, 11.1], [8.5, 12.8], s.at); return p;
+  const p = [[19, 7.6], [9.8, 7.5], [6.6, 7.5], [5, 11.1], [3.6, 11.1]]; for (let k = 1; k <= model.N; k++) p.push([.85, 11.1], [.85, 10.8], [.85, 8.15], [3.5, 8.15], [3.5, 10.9], [3.5, 11.1]); p.push([5, 11.1], [8.5, 12.8], s.at); return p;
 }
 function tourGo(i, jump) {
   const s = tour.S[i]; tour.i = i; tour.hold = 0; tour.path = tourPath(i); $('#cap').textContent = s.t; $('#prev').disabled = i === 0; $('#next').textContent = i === tour.S.length - 1 ? 'إنهاء' : 'التالي';
@@ -897,9 +929,10 @@ function setMode(m) {
   mode = m; document.body.dataset.mode = m; for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', b.dataset.m === m); if (m !== 'over') setCut(null); floorsUI(); tour = null;
   if (m === 'tour') { tour = { S: tourStops() }; tourGo(0, true); } if (m === 'walk') hint(); else $('#hint').hidden = true; eyeY = null; fly = calm ? null : { ...from, t: 0 }; dirty = 3; view.focus({ preventScroll: true });
 }
-let hintT; function hint() { const h = $('#hint'); h.hidden = false; h.textContent = touch ? 'الدائرة للمشي، وادفعها إلى آخرها لتسرع. اسحب الشاشة لتنظر حولك.' : 'امشِ بالأسهم أو بالأزرار W A S D، واسحب لتنظر حولك، واضغط Shift لتسرع. انقر على المشهد للتحكم بالماوس، واضغط Esc للخروج.'; clearTimeout(hintT); hintT = setTimeout(() => h.hidden = true, 9000); }
+let hintT; function hint() { const h = $('#hint'); h.hidden = false; h.textContent = touch ? 'الدائرة للمشي، وادفعها إلى آخرها لتسرع. اسحب الشاشة لتنظر حولك.' : 'امشِ بالأسهم أو بالأزرار W A S D، واسحب لتنظر حولك، واضغط Shift لتسرع وE لفتح الأبواب. انقر على المشهد للتحكم بالماوس، واضغط Esc للخروج.'; clearTimeout(hintT); hintT = setTimeout(() => h.hidden = true, 9000); }
 let rim = 0, last = 0, slow = 0, frames = 0, placeName = '', expo = 1;
 function tick(dt) {
+  doorTick(dt);
   if (mode === 'walk') {
     let f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) - stick[1], s = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0) + stick[0]; const r = (keys.has('ArrowLeft') ? 1 : 0) - (keys.has('ArrowRight') ? 1 : 0), l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; } me.yaw += r * 1.9 * dt; if (r) dirty = 2;
     rim = Math.hypot(stick[0], stick[1]) > .93 ? rim + dt : 0; const v = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 4.6 : rim > .7 ? 3.8 : 2.2) * dt, c = Math.cos(me.yaw), q = Math.sin(me.yaw), oy = me.y; step((-q * f + c * s) * v, (-c * f - q * s) * v, dt); if (l > .05) { me.bob += v * Math.min(1, l) * 4.6; dirty = 2; } if (Math.abs(oy - me.y) > 1e-4 || eyeY !== null && Math.abs(eyeY - me.y) > 1e-3 || Math.abs(eyeH - Math.min(EYE, headroom() - .16)) > .002) dirty = 2;
@@ -922,9 +955,10 @@ function drawMap(force) {
   if (force || !mapPic) {
     const d = Math.min(2, devicePixelRatio || 1); map.width = 236 * d; map.height = 236 * d * 19.4 / 27; mapPic = document.createElement('canvas'); mapPic.width = map.width; mapPic.height = map.height; const g = mapPic.getContext('2d'), s = MS(), y = baseY(mapL, cfg) + 1.0, P = (x, z) => [(x - MX) * s, (z - MZ) * s]; g.fillStyle = '#fff'; g.fillRect(0, 0, map.width, map.height);
     const fill = (c, x0, z0, x1, z1) => { g.fillStyle = c; const a = P(x0, z0), b = P(x1, z1); g.fillRect(a[0], a[1], b[0] - a[0], b[1] - a[1]); };
-    if (mapL === model.top) { fill('#eee6d6', 0, 0, 23, 11.75); fill('#eee6d6', 4.13, 11.75, 23, 15); } else { fill('#d9ecea', 4.25, .25, 22.75, 14.75); fill('#eee6d6', .25, .25, 4.2, mapL ? 11.7 : 14.75); }
+    if (mapL === model.top) { fill('#eee6d6', 0, 0, 23, 11.75); fill('#eee6d6', 4.13, 11.75, 23, 15); } else { fill('#d9ecea', mapL ? 8.25 : 4.25, .25, 22.75, 14.75); if (mapL) fill('#eef6f5', 4.2, .25, 8.25, 14.75); fill('#eee6d6', .25, .25, 4.2, mapL ? 11.7 : 14.75); fill('#eee6d6', 4.2, .25, 4.91, 7.49); }
     g.fillStyle = '#0e3a3f'; const lo = mapL === model.top ? baseY(mapL, cfg) + .5 : y; for (const r of model.rec) if (r.wall && r.L === mapL && r.y0 < lo && r.y1 > lo) { const c = [[r.x0, r.z0], [r.x1, r.z0], [r.x1, r.z1], [r.x0, r.z1]].map(q => P(...(r.fr ? fw(r.fr, q[0], q[1]) : q))); g.beginPath(); c.forEach((q, i) => g[i ? 'lineTo' : 'moveTo'](q[0], q[1])); g.fill(); }
-    if (mapL < model.top) for (const c of model.cols) { const q = P(...c); g.beginPath(); g.arc(q[0], q[1], .3 * s, 0, 7); g.fill(); } if (mapL > 0) { const q = P(0, 11.753); g.fillStyle = '#c8643c'; g.fillRect(q[0], q[1], 4.126 * s, 3.247 * s); }
+    if (mapL < model.top) for (const c of model.cols.filter(c => !mapL || c[0] > 9)) { const q = P(...c); g.beginPath(); g.arc(q[0], q[1], .3 * s, 0, 7); g.fill(); } if (mapL > 0) { const q = P(0, 11.753); g.fillStyle = '#c8643c'; g.fillRect(q[0], q[1], 4.126 * s, 3.247 * s); }
+    for (const d of model.doors) if (d.L === mapL) fill('#c8643c', d.x - .09, d.a, d.x + .09, d.b);
     g.strokeStyle = 'rgba(14,58,63,.5)'; g.lineWidth = Math.max(1, s * .05); if (mapL < model.top) for (let i = 0; i <= 6; i++) for (const x of i && mapL === 0 ? [.25] : [.25, 2.928]) { const a = P(x, 8.75 + i * .28), b = P(x + 1.2, 8.75 + i * .28); g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); }
     force = true;
   }
@@ -948,14 +982,15 @@ $('#prev').addEventListener('click', () => tour && tour.i > 0 && tourGo(tour.i -
 for (const n of ['floors', 'h']) document.querySelectorAll(`input[name=${n}]`).forEach(i => i.addEventListener('change', () => { cfg[n] = n === 'h' ? +i.value + SL : +i.value; rebuild(); }));
 $('#dome').addEventListener('change', e => { cfg.dome = e.target.checked; rebuild(); }); $('#near').addEventListener('change', e => { cfg.near = e.target.checked; setCut(cut); });
 function rebuild() { const L = lvlOf(me.y); build(); orb0.t.y = 6.2 + model.N * 2.1; if (cut === null) orb.t.y = orb0.t.y; if (mode !== 'over') { if (L > 0) place(6, baseY(Math.min(L, model.top), cfg), 8.5); else place(me.x, me.y, me.z, me.yaw, me.pitch); } if (tour) setMode('over'); }
-addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return; if (/^(Key[WASD]|Arrow|Shift)/.test(e.code)) { if (e.target.tagName === 'BUTTON' || e.target === view || e.target === document.body) e.preventDefault(); keys.add(e.code); if (mode === 'tour' && !/Shift/.test(e.code)) setMode('walk'); } });
+$('#act').addEventListener('click', () => { useDoor(doorNear(2.3)); view.focus({ preventScroll: true }); });
+addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyE' && mode === 'walk' && !e.repeat) useDoor(doorNear(2.3)); if (/^(Key[WASD]|Arrow|Shift)/.test(e.code)) { if (e.target.tagName === 'BUTTON' || e.target === view || e.target === document.body) e.preventDefault(); keys.add(e.code); if (mode === 'tour' && !/Shift/.test(e.code)) setMode('walk'); } });
 addEventListener('keyup', e => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 const shutOpts = () => { document.body.classList.remove('opts'); $('#optb').setAttribute('aria-expanded', false); };
 addEventListener('pointerdown', e => { if (e.pointerType === 'touch' && !touch) { touch = true; document.body.classList.add('touch'); } }, true);
 for (const t of ['gesturestart', 'dblclick']) document.addEventListener(t, e => e.preventDefault(), { passive: false });
 const ptr = new Map(); let moved = 0, pinch = 0;
 const look = (dx, dy, k) => { me.yaw -= dx * k; me.pitch = Math.max(-1.45, Math.min(1.45, me.pitch - dy * k)); dirty = 2; };
-view.addEventListener('pointerdown', e => { view.focus({ preventScroll: true }); view.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY, e.button]); moved = 0; pinch = 0; shutOpts(); if (innerWidth < 640) document.body.classList.remove('mapped'); });
+view.addEventListener('pointerdown', e => { if (document.pointerLockElement === view && mode === 'walk') useDoor(doorNear(2.3)); view.focus({ preventScroll: true }); view.setPointerCapture(e.pointerId); ptr.set(e.pointerId, [e.clientX, e.clientY, e.button]); moved = 0; pinch = 0; shutOpts(); if (innerWidth < 640) document.body.classList.remove('mapped'); });
 view.addEventListener('pointermove', e => {
   if (document.pointerLockElement === view) { if (mode === 'walk') look(e.movementX, e.movementY, .0022); return; } const p = ptr.get(e.pointerId); if (!p) return; const dx = e.clientX - p[0], dy = e.clientY - p[1]; moved += Math.abs(dx) + Math.abs(dy); p[0] = e.clientX; p[1] = e.clientY;
   if (mode === 'walk') { look(dx, dy, touch ? .0052 : .0036); return; } if (mode === 'tour') { if (moved > 12) setMode('walk'); return; }
@@ -976,7 +1011,7 @@ if (touch) document.body.classList.add('touch'); if (innerWidth >= 900 && innerH
 
 size(); orb.r = orb0.r = home(); build(); mood(); drawSign(); if (document.fonts) { Promise.all([document.fonts.load('600 138px "Reem Kufi"', NAME.join(' ')), document.fonts.load('700 138px "Amiri"', AYAH), document.fonts.ready]).then(drawSign, () => { }); }
 document.body.dataset.mode = 'over'; $('#load').remove(); requestAnimationFrame(loop);
-window.walk = { me, orb, cfg, cam, tick, place, setMode, setCut, mood, rebuild, roomAt, get tour() { return tour; }, get model() { return model; }, R, draw: () => { dirty = 1; fly = null; tick(5); dirty = 1; tick(0); }, floorAt, pushOut, step };
+window.walk = { me, orb, cfg, cam, tick, place, setMode, setCut, mood, rebuild, roomAt, get tour() { return tour; }, get model() { return model; }, R, draw: () => { dirty = 1; fly = null; tick(5); dirty = 1; tick(0); }, floorAt, pushOut, step, useDoor };
 
 
 }
